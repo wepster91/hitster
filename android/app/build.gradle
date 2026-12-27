@@ -10,10 +10,29 @@ android {
         applicationId 'nl.deskequip.hitster'
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
         // Standaardadres; op het toestel te wijzigen.
         buildConfigField 'String', 'DEFAULT_URL', '"http://deskequip.nl:3001/speel"'
+    }
+    // Vaste sleutel uit GitHub Secrets; zonder sleutel bouwt alleen de testversie (debug).
+    def keystore = System.getenv('KEYSTORE_FILE')
+    signingConfigs {
+        if (keystore) {
+            release {
+                storeFile file(keystore)
+                storeType 'PKCS12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias 'hitster'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystore) signingConfig signingConfigs.release
+        }
     }
     buildFeatures { buildConfig true }
     compileOptions {

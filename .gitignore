@@ -3,3 +3,6 @@ dist/
 server/public/
 .env
 server/data/
+android-sleutel/
+*.p12
+KEYSTORE_*.txt

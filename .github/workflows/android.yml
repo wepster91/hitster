@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
+    inputs:
+      publiceren:
+        description: Openbaar zetten als release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,6 +17,9 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    outputs:
+      signed: ${{ steps.bouw.outputs.signed }}
+      version: ${{ steps.bouw.outputs.version }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -22,12 +30,52 @@ jobs:
         with:
           gradle-version: 8.10.2
       - name: APK bouwen
+        id: bouw
         working-directory: android
-        run: gradle --no-daemon assembleDebug
-      - name: Bestandsnaam
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk hitster.apk
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            export KEYSTORE_FILE="$RUNNER_TEMP/hitster.p12"
+            printf %s "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            gradle --no-daemon assembleRelease
+            rm -f "$KEYSTORE_FILE"
+            cp app/build/outputs/apk/release/app-release.apk ../hitster.apk
+            echo signed=true >> "$GITHUB_OUTPUT"
+          else
+            echo "Geen vaste sleutel ingesteld: dit is een testversie."
+            gradle --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../hitster.apk
+            echo signed=false >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v6
         with:
           name: hitster-apk
           path: hitster.apk
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publiceren
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Vaste sleutel vereist
+        if: needs.apk.outputs.signed != 'true'
+        run: |
+          echo "::error::Stel eerst KEYSTORE_BASE64 en KEYSTORE_PASSWORD in bij de repository secrets."
+          exit 1
+      - uses: actions/download-artifact@v7
+        with:
+          name: hitster-apk
+      - name: Release maken
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.apk.outputs.version }}
+        run: |
+          gh release create "app-v$VERSION" hitster.apk -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Hitster voor Android $VERSION" \
+            --notes "Download hitster.apk, open het bestand op je Android-toestel en sta installeren uit deze bron toe. De app heeft de Hitster-server nodig."
