@@ -98,6 +98,7 @@ const STYLE = {
   aaaa0012: ['cocktail', '#6ff0d0', '#6cc6ff'],
   aaaa0015: ['heart', '#d9a6ff', '#ff9ec7'],
   aaaa0020: ['bingo', '#a8f06a', '#4fdc9a'],
+  aaaa0029: ['noteStar', '#ffb14d', '#8fc7ff'],
   aaaa0036: ['rock', '#ff9a6b', '#ff7d7d'],
   aaaa0060: ['boombox', '#c8b4ff', '#8fb0ff'],
   aaaa0063: ['vinyl', '#ffb36b', '#ff8cc0'],

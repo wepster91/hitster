@@ -11,7 +11,11 @@ De editie (SKU) komt uit de bestandsnaam. Staat die er niet in, of plak je JSON,
 
 ## Kaartlijsten
 
-De kaartlijsten (`<SKU>.json`) staan in `server/gamesets/` en komen uit [Webster](https://codeberg.org/derkades/webster).
+De kaartlijsten (`<SKU>.json`) staan in `server/gamesets/`. De meeste komen uit [Webster](https://codeberg.org/derkades/webster); nieuwe edities voeg je toe zoals hieronder.
+
+## Editie toevoegen
+
+Start `voeg-editie-toe.bat` en vul de SKU in, bijvoorbeeld `aaaa0029`. Kaartnummers en Spotify-id's komen uit de database van Hitster, titels en artiesten van de openbare Spotify-pagina's. Zoek daarna de jaartallen op met `zoek-jaartallen.bat`.
 
 ## Mobiel spelen
 

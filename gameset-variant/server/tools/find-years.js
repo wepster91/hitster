@@ -40,7 +40,10 @@ for (const f of fs.readdirSync(GAMESETS).sort()) {
 }
 const songs = [...todo.values()].slice(0, LIMIT);
 for (const s of songs) {
-  const old = result[s.id];
+  let old = result[s.id];
+  // Staan de artiesten er nu anders in, dan opnieuw zoeken; het Spotify-jaar blijft.
+  if (old && old.artists?.join() !== s.artists?.join() && old.artists?.length !== s.artists?.length)
+    old = { sources: old.sources?.spotify ? { spotify: old.sources.spotify } : {} };
   result[s.id] = { title: s.title, artists: s.artists, album: s.album, cards: s.cards, otherVersion: isOtherVersion(s.title), sources: old?.sources || {}, wikiTitles: old?.wikiTitles || false };
 }
 

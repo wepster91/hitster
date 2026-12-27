@@ -12,6 +12,7 @@ export const GAMESET_NAMES = {
   aaaa0012: 'Summer Party (Duits)',
   aaaa0015: 'Guilty Pleasures (Duits)',
   aaaa0020: 'Bingo',
+  aaaa0029: '100% NL',
   aaaa0036: 'Rock',
   aaaa0060: 'Urban & Hip-Hop',
   aaaa0063: 'Battle of the Generations',
