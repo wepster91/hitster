@@ -140,7 +140,7 @@ public class MainActivity extends Activity {
         box.addView(field);
         show(new AlertDialog.Builder(this)
                 .setTitle("Adres van de Hitster-server")
-                .setMessage("Bijvoorbeeld hitster.deskequip.nl, of thuis 192.168.2.38:3001")
+                .setMessage("Bijvoorbeeld deskequip.nl:3001, of thuis 192.168.2.38:3001")
                 .setView(box)
                 .setPositiveButton("Opslaan", (d, w) -> {
                     String url = normalize(field.getText().toString());
@@ -173,6 +173,8 @@ public class MainActivity extends Activity {
         if (!t.contains("://")) {
             String host = t.split("[:/]", 2)[0];
             boolean local = host.matches("\\d{1,3}(\\.\\d{1,3}){3}") || !host.contains(".") || host.endsWith(".local") || host.endsWith(".lan");
+            // Een eigen poort, zoals deskequip.nl:3001, is de Hitster-server zelf en die kent geen https.
+            if (t.matches("[^/]*:\\d+(/.*)?") && !t.matches("[^/]*:443(/.*)?")) local = true;
             t = (local ? "http://" : "https://") + t;
         }
         Uri uri = Uri.parse(t);

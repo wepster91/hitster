@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- http is nodig voor een server op het thuisnetwerk; deskequip.nl alleen via https. -->
+<!-- De Hitster-server op poort 3001 werkt via http, thuis en op deskequip.nl. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true" />
-    <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">deskequip.nl</domain>
-    </domain-config>
 </network-security-config>

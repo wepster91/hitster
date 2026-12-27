@@ -10,10 +10,10 @@ android {
         applicationId 'nl.deskequip.hitster'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
         // Standaardadres; op het toestel te wijzigen.
-        buildConfigField 'String', 'DEFAULT_URL', '"https://hitster.deskequip.nl/speel"'
+        buildConfigField 'String', 'DEFAULT_URL', '"http://deskequip.nl:3001/speel"'
     }
     buildFeatures { buildConfig true }
     compileOptions {
