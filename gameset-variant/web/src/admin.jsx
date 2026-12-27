@@ -72,6 +72,7 @@ function Session({ game, onRemove }) {
 function Login({ first, onDone }) {
   const [password, setPassword] = useState('');
   const [again, setAgain] = useState('');
+  const [code, setCode] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   async function submit(e) {
@@ -81,7 +82,7 @@ function Login({ first, onDone }) {
     setBusy(true);
     setError(null);
     try {
-      await (first ? api.adminSetup(password) : api.adminLogin(password));
+      await (first ? api.adminSetup(password, code.trim()) : api.adminLogin(password));
       return onDone();
     } catch (err) {
       setError(err.status ? err.message : 'Geen verbinding met de server.');
@@ -94,12 +95,19 @@ function Login({ first, onDone }) {
     <main className="admin login">
       <h1>{first ? 'Kies een wachtwoord' : 'Beheer'}</h1>
       <p className="muted">
-        {first ? 'Hiermee beveilig je deze pagina. Gebruik minstens 8 tekens, en geen wachtwoord dat je ergens anders gebruikt.' : 'Meld je aan om de lopende spellen te zien.'}
+        {first ? 'Hiermee beveilig je deze pagina. Gebruik minstens 8 tekens, en geen wachtwoord dat je ergens anders gebruikt.' : 'Meld je aan om spellen te beheren en kaarten te maken.'}
       </p>
       <form onSubmit={submit}>
         <input type="text" name="username" value="beheer" autoComplete="username" readOnly hidden />
+        {first && (
+          <>
+            <label htmlFor="code">Eenmalige code</label>
+            <input id="code" type="text" inputMode="numeric" value={code} maxLength={8} required autoFocus autoComplete="off" onChange={(e) => setCode(e.target.value)} />
+            <p className="muted hint">De code van 8 cijfers staat in het venster van de app, of op je server in het bestand admin-code.txt.</p>
+          </>
+        )}
         <label htmlFor="password">Wachtwoord</label>
-        <input id="password" type="password" value={password} maxLength={200} required autoFocus autoComplete={first ? 'new-password' : 'current-password'} onChange={(e) => setPassword(e.target.value)} />
+        <input id="password" type="password" value={password} maxLength={200} required autoFocus={!first} autoComplete={first ? 'new-password' : 'current-password'} onChange={(e) => setPassword(e.target.value)} />
         {first && (
           <>
             <label htmlFor="again">Wachtwoord herhalen</label>
@@ -125,7 +133,10 @@ function Admin() {
   async function check() {
     setError(null);
     try {
-      setAuth(await api.adminStatus());
+      const status = await api.adminStatus();
+      // De kaartengenerator stuurt je hierheen om aan te melden.
+      if (status.loggedIn && new URLSearchParams(window.location.search).has('kaarten')) return window.location.replace('/');
+      setAuth(status);
     } catch (e) {
       setError(e.status === 404 ? 'De server draait nog een oudere versie. Start de app opnieuw en ververs deze pagina.' : e.status ? e.message : 'Geen verbinding met de server. Ververs de pagina om het opnieuw te proberen.');
     }
@@ -208,9 +219,14 @@ function Sessions({ onLogout }) {
     <main className="admin">
       <header>
         <h1>Actieve spellen{games && ` (${active.length})`}</h1>
-        <button type="button" className="link" onClick={logout}>
-          Afmelden
-        </button>
+        <div>
+          <a className="link" href="/">
+            Kaarten maken
+          </a>
+          <button type="button" className="link" onClick={logout}>
+            Afmelden
+          </button>
+        </div>
       </header>
       {error && (
         <p className="notice" role="alert">

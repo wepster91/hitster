@@ -14,10 +14,15 @@ export const GAMESET_NAMES = {
   aaaa0020: 'Bingo',
   aaaa0029: '100% NL',
   aaaa0036: 'Rock',
+  aaaa0037: 'Kerst',
+  aaaa0054: 'Platinum Edition',
   aaaa0060: 'Urban & Hip-Hop',
+  aaaa0062: 'Summer Party (Scandinavië)',
   aaaa0063: 'Battle of the Generations',
   aaaa0069: 'Standaard (vernieuwd)',
   aaaa0078: 'Flying mic',
+  aaaa0082: 'Flying mic (België)',
+  aaaa0103: 'Bingo (Mexico)',
 };
 
 /** "aaaa0078.json" of "aaaa0078 (1).json" -> "aaaa0078" */

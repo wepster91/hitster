@@ -66,6 +66,28 @@ const ICONS = {
       <path d="M18 39h.01M46 39h.01" {...line} strokeWidth="5" />
     </>
   ),
+  santaHat: (
+    <>
+      <path d="M10 46C11 25 21 8 36 8c13 0 21 11 21 27-5-7-10-10-15-10 4 6 6 13 6 21z" fill="#f0394b" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M42 25c-3-4-7-6-11-6" {...line} strokeWidth="3" />
+      <rect x="4" y="43" width="50" height="14" rx="7" fill="#fff" stroke={INK} strokeWidth="4" />
+      <circle cx="56" cy="37" r="6" fill="#fff" stroke={INK} strokeWidth="4" />
+    </>
+  ),
+  tulip: (
+    <>
+      <path d="M32 36v23" {...line} />
+      <path d="M32 58C31 47 24 42 14 41c0 10 7 17 18 17zM32 58c1-11 8-16 18-17 0 10-7 17-18 17z" fill="#4fdc7a" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M16 8l8 8 8-11 8 11 8-8v14a16 16 0 0 1-32 0z" fill="#ff7a1a" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+    </>
+  ),
+  platinum: (
+    <>
+      <circle cx="32" cy="32" r="27" fill="#eef2f9" stroke={INK} strokeWidth="4" />
+      <circle cx="32" cy="32" r="20.500" fill="none" stroke={INK} strokeOpacity="0.35" strokeWidth="2" />
+      <path d="M32 16l4.700 10.200 11.100 1.300-8.200 7.600 2.200 11L32 40.600l-9.800 5.500 2.200-11-8.200-7.600 11.100-1.300z" fill="#ffd23f" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+    </>
+  ),
   vinyl: (
     <>
       <circle cx="32" cy="32" r="27" fill={INK} />
@@ -98,12 +120,17 @@ const STYLE = {
   aaaa0012: ['cocktail', '#6ff0d0', '#6cc6ff'],
   aaaa0015: ['heart', '#d9a6ff', '#ff9ec7'],
   aaaa0020: ['bingo', '#a8f06a', '#4fdc9a'],
-  aaaa0029: ['noteStar', '#ffb14d', '#8fc7ff'],
+  aaaa0029: ['tulip', '#ffb14d', '#8fc7ff'],
   aaaa0036: ['rock', '#ff9a6b', '#ff7d7d'],
+  aaaa0037: ['santaHat', '#8ff0b0', '#5cc9c0'],
+  aaaa0054: ['platinum', '#dfe5f2', '#a9b9dc'],
   aaaa0060: ['boombox', '#c8b4ff', '#8fb0ff'],
+  aaaa0062: ['sun', '#8fe3ff', '#ffe14d'],
   aaaa0063: ['vinyl', '#ffb36b', '#ff8cc0'],
   aaaa0069: ['noteStar', '#5fe3c0', '#c6f36b'],
   aaaa0078: ['mic', '#7fd0ff', '#ff9ee0'],
+  aaaa0082: ['mic', '#ffe14d', '#ff8f8f'],
+  aaaa0103: ['bingo', '#ffc04d', '#7fe08a'],
 };
 
 export const editionName = (sku) => GAMESET_NAMES[sku] || `Editie ${sku}`;

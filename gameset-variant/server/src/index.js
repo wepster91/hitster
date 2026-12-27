@@ -5,9 +5,10 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
 import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
-import { createSharedGame, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
-import { admin } from './admin.js';
-import { SPOTIFY_ID, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
+import { createSharedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { admin, requireAdmin, setupCode } from './admin.js';
+import { allow, tooMany } from './limit.js';
+import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
@@ -18,6 +19,10 @@ const MAX_TRACKS = Number(process.env.MAX_TRACKS) || 1000;
 export const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
+app.use((_req, res, next) => {
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'same-origin' });
+  next();
+});
 
 /** Adressen op het thuisnetwerk; virtuele netwerkkaarten achteraan. */
 function lanAddresses() {
@@ -37,9 +42,13 @@ const wrap = (fn) => (req, res) =>
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-app.get('/api/config', (_req, res) =>
-  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, lan: lanAddresses().map((a) => a.address) }),
+// De netwerkadressen zijn alleen nodig op de pc zelf (QR-code om mee te doen).
+app.get('/api/config', (req, res) =>
+  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, lan: /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(req.hostname || '') ? lanAddresses().map((a) => a.address) : [] }),
 );
+
+// De kaartengenerator (/) en het wijzigen van jaartallen: alleen na aanmelden.
+app.use(['/api/resolve', '/api/track', '/api/year', '/api/years', '/api/apple', '/api/debug'], requireAdmin);
 
 // Turn pasted text into a flat, de-duplicated list of track ids.
 app.post(
@@ -129,8 +138,11 @@ app.post(
   '/api/card-year/:id',
   wrap(async (req, res) => {
     if (!SPOTIFY_ID.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
-    const { title = '', artist = '' } = req.body || {};
-    res.json(await yearFor(req.params.id, String(title), String(artist)));
+    if (!allow('year', req, 120, 60_000)) return tooMany(res);
+    // Titel en artiest uit de kaartlijst zelf, niet uit het verzoek.
+    const card = cardFor(req.params.id);
+    if (!card) return res.status(404).json({ error: 'Deze kaart zit in geen enkele editie' });
+    res.json(await yearFor(card.spotify, card.title, card.artists?.[0] || ''));
   }),
 );
 
@@ -143,6 +155,8 @@ const notFound = (res) => res.status(404).json({ error: 'Geen spel gevonden met 
 app.post(
   '/api/games',
   wrap(async (req, res) => {
+    if (!allow('new', req, 30, 600_000)) return tooMany(res);
+    if (gamesFull()) return res.status(503).json({ error: 'Er zijn te veel spellen bewaard op deze server' });
     const game = createSharedGame(req.body?.state);
     if (!game) return res.status(400).json({ error: 'Ongeldig spel' });
     res.json(publicGame(game));
@@ -154,7 +168,7 @@ app.get(
   wrap(async (req, res) => {
     const code = normalizeCode(req.params.code);
     const game = code && getGame(code);
-    if (!game) return notFound(res);
+    if (!game) return allow('code', req, 30, 60_000) ? notFound(res) : tooMany(res); // geen codes raden
     res.set('Cache-Control', 'no-store').json(publicGame(game));
   }),
 );
@@ -165,6 +179,10 @@ app.put(
     const code = normalizeCode(req.params.code);
     if (!code) return notFound(res);
     const { rev, state, client } = req.body || {};
+    if (!getGame(code)) {
+      if (!allow('new', req, 30, 600_000)) return tooMany(res);
+      if (gamesFull()) return res.status(503).json({ error: 'Er zijn te veel spellen bewaard op deze server' });
+    }
     const r = updateSharedGame(code, rev, state, client);
     if (r.status === 400) return res.status(400).json({ error: 'Ongeldig spel' });
     res.status(r.status).json(r.status === 200 ? { code, rev: r.game.rev } : publicGame(r.game));
@@ -174,9 +192,14 @@ app.put(
 app.use('/api/admin', admin);
 
 // Live meekijken (server-sent events).
+const MAX_STREAMS = 500;
+let streams = 0;
 app.get('/api/games/:code/events', (req, res) => {
   const code = normalizeCode(req.params.code);
   if (!code) return notFound(res);
+  if (streams >= MAX_STREAMS || !allow('events', req, 300, 60_000)) return tooMany(res);
+  if (!getGame(code) && !allow('code', req, 30, 60_000)) return tooMany(res);
+  streams++;
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   const send = (game) => res.write(`data: ${JSON.stringify(publicGame(game))}\n\n`);
   const game = getGame(code);
@@ -185,6 +208,7 @@ app.get('/api/games/:code/events', (req, res) => {
   const stop = listen(code, String(req.query.client || ''), send);
   const beat = setInterval(() => res.write(': ok\n\n'), 25_000);
   req.on('close', () => {
+    streams--;
     clearInterval(beat);
     stop();
   });
@@ -223,6 +247,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log('\nMobiel spelen, op hetzelfde wifi-netwerk:');
       for (const { name, address } of lanAddresses()) console.log(`  http://${address}:${PORT}/speel   (${name})`);
       console.log(`\nBeheer (lopende spellen en codes):\n  http://localhost:${PORT}/admin`);
+      const code = setupCode();
+      if (code) console.log(`  Eenmalige code om een wachtwoord te kiezen: ${code}`);
     })
     .on('error', (e) => {
       if (e.code === 'EADDRINUSE') {

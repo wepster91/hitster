@@ -2911,6 +2911,10 @@
   "year": 2009,
   "source": "MusicBrainz"
  },
+ "3ApXJOhhJIsI43w7sb89FM": {
+  "year": 1987,
+  "source": "Manual"
+ },
  "59VR9MekNIMRLxQYfSn3Qr": {
   "year": 1975,
   "source": "Handmatig beoordeeld",
@@ -13128,7 +13132,7 @@
  },
  "6nqMWzjqiJCn8VdkwNsuet": {
   "year": 1995,
-  "source": "MusicBrainz+Spotify",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "24lSXVTdpi6UsPRGZt3mQg": {
@@ -13253,7 +13257,7 @@
  },
  "18W9I2wA2gvfzpo4Oqc04O": {
   "year": 2024,
-  "source": "MusicBrainz+Spotify",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "17Ph3lPJTrq5t7esgouyFv": {
@@ -13333,7 +13337,7 @@
  },
  "4xTjO1NgHBEbINFUQ9Kgao": {
   "year": 2023,
-  "source": "MusicBrainz+Spotify",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4g6m1iaAsgdgDqgxGtvY0C": {
@@ -13383,7 +13387,7 @@
  },
  "3k9LdosLHcyy4kE5J6pV2p": {
   "year": 2024,
-  "source": "MusicBrainz+Spotify",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "3MrtadqfvO2VrIfiCCBVo6": {
@@ -13501,6 +13505,11 @@
   "source": "Wikipedia+Spotify",
   "research": true
  },
+ "3QksrtI9VFCBHWA4rgvcV8": {
+  "year": 1980,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
  "5qyq1H5OPMlfuvZQ1wQNo7": {
   "year": 1967,
   "source": "Wikipedia+Spotify",
@@ -13553,7 +13562,7 @@
  },
  "0F7FA14euOIX8KcbEturGH": {
   "year": 2018,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4d4yVNYVwxrNsy5ukJ4QTJ": {
@@ -13578,7 +13587,7 @@
  },
  "6HMvJcdw6qLsyV1b5x29sa": {
   "year": 1983,
-  "source": "Spotify, single later",
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "0XSTOKFdWPXlAEliq17XRw": {
@@ -13598,17 +13607,17 @@
  },
  "7kWaNdfYcumoC1cgFmhkSo": {
   "year": 1971,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "6Q2pkSKuM08SDOuAS5amQD": {
   "year": 1955,
-  "source": "Wikipedia",
+  "source": "Wikipedia, album later",
   "research": true
  },
  "4ZiDhG5Ift5I6reAEOBBec": {
   "year": 1959,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4h4AEqy0iBbjdlbtWvIx5O": {
@@ -13623,12 +13632,12 @@
  },
  "1lqMLr9Wj7SM2F9AikGcxN": {
   "year": 1975,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "7A0apkTSTvMbSI7yplcmlh": {
   "year": 1999,
-  "source": "Spotify, single later",
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "1hGy2eLcmC8eKx7qr1tOqx": {
@@ -13648,7 +13657,12 @@
  },
  "7JZHsMxhcaRKug5kA0DmDE": {
   "year": 1982,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0UERoCKd24PKovd4BwRzBQ": {
+  "year": 1966,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "2IfE8FhnPPEBSS4rL1qhBb": {
@@ -13663,162 +13677,182 @@
  },
  "4vOo9fdrahQHyfdyE1J06w": {
   "year": 1989,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0qRR9d89hIS0MHRkQ0ejxX": {
+  "year": 1976,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "3SJPRPwpF0MTFKPrshBeKM": {
   "year": 1970,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "5SIVWg2sHKAuHAXOelNS0m": {
   "year": 1997,
-  "source": "Wikipedia",
+  "source": "Wikipedia, album later",
   "research": true
  },
  "1OxDEvjPoQrNhZ5c3tTxSu": {
   "year": 1976,
-  "source": "Wikipedia",
+  "source": "Wikipedia, album later",
+  "research": true
+ },
+ "7CHi4DtfK4heMlQaudCuHK": {
+  "year": 2019,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "0m4jVVZrsv0bLkAr1uM6UG": {
   "year": 1979,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3X2DWkLXNVGCMxB23Zeg7I": {
   "year": 1980,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "3bNv3VuUOKgrf5hu3YcuRo": {
   "year": 2011,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3vZMkLS1jP7NdNhzqGfUSW": {
   "year": 1972,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "53W8npbWVQo61IR8R88pra": {
   "year": 2013,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "09OpntwPHuNICsyEt1ETpE": {
   "year": 1989,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "0AH6WMe3OlAlUb5miXt2FQ": {
   "year": 2010,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "265Anh9hGoozFigjUVLUeD": {
   "year": 2007,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "5VsGMpbqdtvCY2G080KdcH": {
   "year": 1990,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4pkb8SbRGeHAvdb87v9rpf": {
   "year": 2024,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4fixebDZAVToLbUCuEloa2": {
   "year": 2008,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0dRcFOOCdwbEMFLeibJhxV": {
   "year": 1957,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "527BVezmvYjbc4JlVJW4Xj": {
   "year": 2020,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "1jzWQHcMT8rxvgUjUiqGIH": {
   "year": 2002,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3XTefle3zvDkjgS1Fiq14A": {
   "year": 1995,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "2NQhQlcVAcDRN3jf6FDTlm": {
   "year": 1976,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "6h5PAsRni4IRlxWr6uDPTP": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0yJvWbn8xQKiDZ84VN5lQG": {
   "year": 1980,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3b1L5YvC0jtVtVwZJGpxIh": {
-  "year": 1971,
-  "source": "Wikipedia",
+  "year": 1970,
+  "source": "Handmatig beoordeeld",
   "research": true
  },
  "78Ao7RI6XcqQLVA4UaFv8d": {
   "year": 2015,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "57RGKNBUbfIBqMFEfE8CxK": {
+  "year": 1956,
+  "source": "Handmatig beoordeeld",
   "research": true
  },
  "6pWzCKTrKrwbUPzY8RLCoP": {
   "year": 2003,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "1nrackcWUBo87xecPgry2G": {
   "year": 1998,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "34GmTxmlK3TGlmqYCbcQKT": {
   "year": 2010,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4lLtanYk6tkMvooU0tWzG8": {
   "year": 2010,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "1Ehdm1PDlKrdfyBsjwEvd1": {
-  "year": 1973,
-  "source": "Wikipedia",
+  "year": 1972,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "0zjB7ewBWnMgQDMQpFzt92": {
-  "year": 2003,
-  "source": "Wikipedia",
+  "year": 2002,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "2bzBI23EJWHjXmGj3xlYaM": {
   "year": 1982,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "7JJmb5XwzOO8jgpou264Ml": {
   "year": 2017,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0mflMxspEfB0VbI1kyLiAv": {
   "year": 2022,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "7BD50ATrF3Vab5FQy7vtK8": {
@@ -13826,29 +13860,34 @@
   "source": "Wikipedia",
   "research": true
  },
+ "1BbZJplex0pifLjhuhoaK5": {
+  "year": 1958,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
  "5MVW8uIuNuL7CQ0RyyogHI": {
   "year": 1973,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4mBL2cHJBZDQ303gcpP9H6": {
   "year": 1986,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "2L93TdW2GMue1H2zlkt30F": {
-  "year": 1968,
-  "source": "Wikipedia",
+  "year": 1967,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "0ZWYwiWvH6fjRo2ie519Sj": {
-  "year": 1983,
-  "source": "Wikipedia",
+  "year": 1982,
+  "source": "Handmatig beoordeeld",
   "research": true
  },
  "4poybupy26pTWPr9zY1i7h": {
   "year": 2019,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6w0ZI7XTlUq9fsrNLxfjNX": {
@@ -13858,42 +13897,47 @@
  },
  "6Vh03bkEfXqekWp7Y1UBRb": {
   "year": 2012,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4l0RmWt52FxpVxMNni6i63": {
   "year": 2020,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "3swiDsJoKHqkmd1Ty0eQ9o": {
   "year": 1985,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "1u0l8zWpQeMYStFkc2mLD7": {
   "year": 2001,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "5p9XWUdvbUzmPCukOmwoU3": {
   "year": 2005,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6V50MyHPGhEmwYu0Wdyf0t": {
   "year": 1986,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "5ZSl6gDoV6bPPxzmLeneV9": {
   "year": 2018,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0PDUDa38GO8lMxLCRc4lL1": {
   "year": 2016,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "04bQwUsZXNj8iFPg67orvF": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "279x1F6k9RLQ6qtCAgQTV7": {
@@ -13903,167 +13947,462 @@
  },
  "2GgxS8bUT5G25QJTsfSv0R": {
   "year": 2013,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4oPNN7syJYSjzDhRerF966": {
   "year": 2000,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "2UbVnbE5FH6008mAm6Mmgw": {
   "year": 2021,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6kEpjptnAwt11Atr4cEMe1": {
   "year": 2006,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4Vqd7MuPVrciqRS3EzhKWb": {
   "year": 2004,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6sby78fghipoXHQLeeZFFH": {
   "year": 1984,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "4RCWB3V8V0dignt99LZ8vH": {
-  "year": 2006,
-  "source": "Wikipedia",
+  "year": 2005,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "3e9HZxeyfWwjeyPAMmWSSQ": {
   "year": 2018,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "53QF56cjZA9RTuuMZDrSA6": {
   "year": 2012,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3WSyYBhLZRLbQo2tJgFvSR": {
   "year": 1992,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "26p6GNIQfv9koDVD4rTouu": {
   "year": 1963,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "3Ik70XpNvyJ3wV3dxPw90w": {
   "year": 1980,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "7FDV5ELOJHCGLe52AnttEd": {
-  "year": 2001,
-  "source": "Wikipedia",
+  "year": 2000,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "73141J8lIcoG8hw3IJVIpi": {
   "year": 1993,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "53tPmr0FCq9hDWnBTUCa0d": {
   "year": 1980,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4N5s8lPTsjI9EGP7K4SXzB": {
   "year": 2022,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0ctgmKdlPY8xx41wY339Da": {
   "year": 1978,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "31er9IGsfFbwqy1pH4aiTP": {
-  "year": 1993,
-  "source": "Wikipedia",
+  "year": 1992,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "7J9pHOGy2F7KwIXAvqFB0p": {
   "year": 1994,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "6tNQ70jh4OwmPGpYy6R2o9": {
   "year": 2024,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "7LqjznQwfrax7MjQXmxqdQ": {
   "year": 2002,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "57ct8jKi6trntXiRV0NnXi": {
   "year": 1970,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0C3Q3ifKJXdvfzNISw6JXK": {
   "year": 1982,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "2ltpYs0O8uNesHFgGHg0bt": {
   "year": 1959,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "1jc24HfkDT31GLKlxesuZl": {
   "year": 1981,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6ucR4KfvsBFWCMVFDvyKKl": {
   "year": 2006,
-  "source": "Wikipedia",
+  "source": "Wikipedia, album later",
   "research": true
  },
  "7ziHnshbknkpFLDW5yGBjO": {
   "year": 1997,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "2194qvQmG0I2yFuSKdDdi4": {
-  "year": 1998,
-  "source": "Wikipedia",
+  "year": 1997,
+  "source": "Handmatig beoordeeld",
   "research": true
  },
  "4ypMF4LbWGUbnamCqJc5RO": {
   "year": 1996,
-  "source": "Wikipedia",
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "1jUA4rb6ZCv4gby4YU53xq": {
-  "year": 2008,
-  "source": "Wikipedia",
+  "year": 2007,
+  "source": "MusicBrainz+Spotify",
   "research": true
  },
  "0TMrV95mP7sDlvbE4iVfKP": {
   "year": 1956,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "5OhwfIapBiHdIkxscQAcmq": {
   "year": 1976,
-  "source": "Wikipedia",
+  "source": "Wikipedia+MusicBrainz",
   "research": true
  },
  "4oJxJpFIGUHlX6limr6rH1": {
   "year": 1973,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "5HrVgmO1govSOrPUehW1VV": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5w40ZYhbBMAlHYNDaVJIUu": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1Dr1fXbc2IxaK1Mu8P8Khz": {
+  "year": 1994,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1FQ0ecMZMI3ArhcJQPROFP": {
+  "year": 1988,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3QPbpts7SUadpe02WjdLPH": {
+  "year": 1973,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "6mz1fBdKATx6qP4oP1I65G": {
+  "year": 1996,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4u7ZqpIkq2sDdQD22JOFLZ": {
+  "year": 1970,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4LiJE6pqgsTX3FtukW6bNh": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3XG7bMVcMWLIn2k9jLAaAt": {
+  "year": 1965,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6D8y7Bck8h11byRY88Pt2z": {
+  "year": 2023,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1r9xUipOqoNwggBpENDsvJ": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3CBgnToo7AtvvgdxiVvUz6": {
+  "year": 2000,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "3aJlgysR26p6rToB9zBi69": {
+  "year": 1988,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "27QvYgBk0CHOVHthWnkuWt": {
+  "year": 1990,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7KWoeBqSdZHEloYKVxssfG": {
+  "year": 1969,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1PYpdnXFzFO4VM5K8G4PCu": {
+  "year": 1964,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "02XnQdf7sipaKBBHixz3Zp": {
+  "year": 2008,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "46xkXPGjR9Ig9BcaTUNus3": {
+  "year": 2017,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1H4idkmruFoJBg1DvUv2tY": {
+  "year": 1973,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "3Dq2FHZ73hBUG815MoapQu": {
+  "year": 1997,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7ofV2J7Ndzo2s5NBEgfpxl": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5zCJvrT3C7cIfHsR5iG95l": {
+  "year": 1972,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1QQiyD0aFC9h0UrNBdm1yX": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6VnpKLtfNH4Dk09YSGPSyR": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "27u7t9d7ZQoyjsCROHuZJ3": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2EBCVPNAG46nbgs6jXPGvv": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4t1fWWJQs5V9YErfsrDslC": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5tf1VVWniHgryyumXyJM7w": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0yfNXxlyXdmP0ue1iJijx1": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5eTaQYBE1yrActixMAeLcZ": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5AhRNIjYPBleR1lfHphcrE": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5QTxFnGygVM4jFQiBovmRo": {
+  "year": 1976,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6PbJ1H3yLkRLrQRsRbQOso": {
+  "year": 1978,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7bYZBVrnRfqeaPbhRyEvK3": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3yfqSUWxFvZELEM4PmlwIR": {
+  "year": 2000,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "08GOw3NsrJ0LsCCeyqzt3b": {
+  "year": 1977,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "5LFzj73ZwSep0377OQj4bp": {
+  "year": 1994,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "11LmqTE2naFULdEP94AUBa": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2PlI7o2iEjMytXSVPPiKbl": {
+  "year": 1972,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3SFXsFpeGmBTtQvKiwYMDA": {
+  "year": 1998,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "70eDxAyAraNTiD6lx2ZEnH": {
+  "year": 2014,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3qjXFLKMp4zfMmugEGPaBx": {
+  "year": 2002,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7GZim9NjDWBBzSOIqSd0Hp": {
+  "year": 1991,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "3dkIE8P7hvl3tHl9KSb6dA": {
+  "year": 1960,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "623ZeL2lWuz5v03TVkRBZa": {
+  "year": 1984,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3hb2ScEVkGchcAQqrPLP0R": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4QHfFzsVXbLewUmI2UMel5": {
+  "year": 1981,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1NXHwS75sCmkMZAE0zvwl0": {
+  "year": 1981,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3gIwZZv9V6tgtwCcCkw6Z6": {
+  "year": 1992,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "5w1ingzqrsJka9nlnEFB64": {
+  "year": 1967,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "5UU5FbITNm5OunvHQdsKME": {
+  "year": 1985,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4BbxSTDqfnX76DtwZLHuJb": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0A9mHc7oYUoCECqByV8cQR": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3jGTua1brraVUrUOioMqLS": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "06JokgprGDKrtZ1eP6z2CQ": {
+  "year": 1961,
   "source": "Wikipedia",
+  "research": true
+ },
+ "1lbXEepatjRVjoG8pZMtdp": {
+  "year": 1977,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0bMbDctzMmTyK2j74j3nF3": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "359CiGkSa8dE8vsqd67IWL": {
+  "year": 1953,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1r9QBciQVM1BnW72cQUA4R": {
+  "year": 1977,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0OsWMTxDjtpmJjX43113oq": {
@@ -14071,9 +14410,474 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "1HLegA4MSL8HYheQaZLefi": {
+  "year": 1972,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1lZSR5NKeNGuCPSTNL7BhW": {
+  "year": 1952,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3PzsbWSQdLCKDLxn7YZfkM": {
+  "year": 1984,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "5T0FdfvcOuzsRsQhcbWAH8": {
+  "year": 1985,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "2zZXUgdUq99K7ifkhMxgsI": {
+  "year": 1971,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "37R0bQOQj5a7DOqh1TGzvB": {
+  "year": 2015,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7982sGZuvo5OXsY6REzgIn": {
+  "year": 2014,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3YVPpVJvJG2EauXurPA90F": {
+  "year": 1987,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1058fW9H3fZA6QjYCdOBad": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0n2nEtLP3OzDdi12ziIekx": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4n8iSiSWRdaSeSpJMbdk9O": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
  "0YN4BbP8czMk6QiL62qnWT": {
   "year": 1991,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "6kTakcO9wwXh8tEqmJSV8h": {
+  "year": 1996,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "6RX5iL93VZ5fKmyvNXvF1r": {
+  "year": 2006,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1KZyVnyptQcPzkx7ELCnZC": {
+  "year": 2014,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4F2t297QK40XFcIHqkmLHs": {
+  "year": 1989,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5CdJveJgiGXoGwDFqF6afp": {
+  "year": 1992,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "4f4RRYN3R7glPElFjeoUnC": {
+  "year": 1974,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3nqQXoyQOWXiESFLlDF1hG": {
+  "year": 2022,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4bO6DljpuAeQh6HS20i0I5": {
+  "year": 1985,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5eZcaAVCwEAmqP4b9cZAZf": {
+  "year": 1999,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2QsoVMTKj5m5kgztTOep98": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "76E0QcBrJSXr9wzAA8Xzgi": {
+  "year": 1965,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4I7DV3MIgxJGlObiy9s6nx": {
+  "year": 1997,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "6y0Etr2KJr0sdcEp7ajoUK": {
+  "year": 1996,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5UIq2zbapMbSU7Z2SEq8j0": {
+  "year": 1961,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5AoBNJQDXXEnIJGjJjZu3y": {
+  "year": 1992,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6diFcq4UcYDlBeRVqOCWY1": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5uQ7de4EWjb3rkcFxyEOpu": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0EUhmjEAQApjjbss7S8h1F": {
+  "year": 1999,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1789Nv2WZXHDuhwdZ0jqHZ": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4LJcNiq2pBb8OeqrGdBJQw": {
+  "year": 1960,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1I6q6nwNjNgik1Qe8Oi0Y7": {
+  "year": 1982,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5E4jBLx4P0UBji68bBThSw": {
+  "year": 2012,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4qu63nuBpdn0qHUHuObEj1": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5K52YrogiliMuDnh8uYNOc": {
+  "year": 1973,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1BkY0N8ChFk2mdLbAUu8ZK": {
+  "year": 1982,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1A6Kwtsg3JWKU2KWM2udpM": {
+  "year": 1975,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7DH5dXVuQaqcKf9oTy9oUN": {
+  "year": 1959,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6bLopGnirdrilrpdVB6Um1": {
+  "year": 2016,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7kUyEpjTz8Q1loiC1xlF07": {
+  "year": 1975,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "41L3O37CECZt3N7ziG2z7l": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1bWrJnsvHCo8vsXWaatWIs": {
+  "year": 1985,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0UaMYEvWZi0ZqiDOoHU3YI": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5o0osRx8kYJTOqlOSggr9Z": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4vl2zwXsTmAxgu9iY0g6UK": {
+  "year": 2003,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6nek1Nin9q48AVZcWs9e9D": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5xl5582IihbEZAnfj0xyso": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1ctdfJSzp6qF2iDAVdDrfl": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3Gf5nttwcX9aaSQXRWidEZ": {
+  "year": 2000,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5tmkX2fJ7KUAnMz3W1ibEr": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2yBVeksU2EtrPJbTu4ZslK": {
+  "year": 1978,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "18QuuMKFKOBZPRtt2G2qBU": {
+  "year": 1979,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4Dq749x2QP6OXTURJ9GGY8": {
+  "year": 1967,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "49sFew6AZ9ItgmIHCcabm0": {
+  "year": 1983,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4hQ6UGyWQIGJmHSo0J88JW": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "22VdIZQfgXJea34mQxlt81": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6ZNw9Cnc85OeHZrjMAZJfY": {
+  "year": 1998,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1RmgLVx1f90AuMnqRHZS5j": {
+  "year": 1983,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6tCe4Te0w9dtIDO68FpFUA": {
+  "year": 1977,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "17OqI90oTFZ3J8PVu6j07V": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0e9yNhxYfJul6sQ8Cizr1B": {
+  "year": 2009,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0G21yYKMZoHa30cYVi1iA8": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6HxweNytuEQdmGeVtZPZz3": {
+  "year": 2002,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "4DEAiNBvq5yBy7NzpVc02h": {
+  "year": 1960,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4dT3qLUU6fFUmomLzk2cUA": {
+  "year": 1990,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "18GiV1BaXzPVYpp9rmOg0E": {
+  "year": 1963,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "40bm28QcJT5My540ymSQ2y": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1DFdbWXLe4D2MHvBfIPQKQ": {
+  "year": 1974,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "62eAoNfrrS84177LOzJMQx": {
+  "year": 1954,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5WfyQanwCqp5Qc6TkTfyoO": {
+  "year": 1985,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4PLRzGDnoCp7zQP2w6nwIY": {
+  "year": 1962,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4E6cwWJWZw2zWf7VFbH7wf": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0v9kGNjkKdQUdDoBIuiph4": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5vVZaiK2mIL9WE1GWikOE6": {
+  "year": 1974,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2AtBXRPCZhtIqSGF5ap33B": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0hiUOCWNdPefjaEAjcJ8Cq": {
+  "year": 1993,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "4P0osvTXoSYZZC2n8IFH3c": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4zoZQvmST8gliv9S9L8lUw": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4W5RTgMacKQ42dloD2nAul": {
+  "year": 2002,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7ytR5pFWmSjzHJIeQkgog4": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1xxPQaR29dAf3yxaafByeD": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3qyHjQ1zTLvPeA99CP3K9N": {
+  "year": 1976,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1wZ7o1mZysv1l26ZWawVfW": {
+  "year": 1990,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6lV2MSQmRIkycDScNtrBXO": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7FSzJQV6thyoQptFCUTV9c": {
+  "year": 1994,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "02VBYrHfVwfEWXk5DXyf0T": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "285pBltuF7vW8TeWk8hdRR": {
+  "year": 2017,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4j2non7vSAI1dZwsBIdGLz": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5FFAqdNj7SAzVCOpPp3QZI": {
+  "year": 1981,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "627teoJpK7qZOxRRY8TNnv": {
+  "year": 1973,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1qyJ6XpMHdsJD8pkiA7Qww": {
+  "year": 1985,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7ooheiWgbyNtGOBTPbjNoq": {
+  "year": 1978,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "4wBcEq9lBQo8TR7CgKdf0i": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6Tsu3OsuMz4KEGKbOYd6A0": {
@@ -14081,9 +14885,144 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "13s6dCsNpSZflwVu2uzzPi": {
+  "year": 1986,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6jGnykaS6TkWp15utXSAeI": {
+  "year": 2002,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6ztstiyZL6FXzh4aG46ZPD": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4lsEHglVsLzILTDQ3CNESV": {
+  "year": 1993,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7kXmJwrZGIhDaLT9sNo3ut": {
+  "year": 1999,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "03aENfSuuy3VS0sbgH7u1D": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6kPJZM97LwdG9QIsT7khp6": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3K0SJUQNbOkUprTFcwwAKN": {
+  "year": 1973,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
  "7J1uxwnxfQLu4APicE5Rnj": {
   "year": 1982,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "19fYhk0wzXqUOoBqkPsYCP": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4lDKORchTM8Rd0PFQFXTLX": {
+  "year": 1994,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "7FNIEfhhBlzsZFxCwI5Nwh": {
+  "year": 2002,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "4nFNJmjfgBF7jwv2oBC45b": {
+  "year": 1985,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0DXm5n7SBxCED9ssTvrx2J": {
+  "year": 1956,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "5KjdQIrQD3UBJNZfx5Qp1v": {
+  "year": 1995,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6fkvIT9KFKxO8poBeKfaEf": {
+  "year": 1985,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1oFiPGBafH9Woo9AMwgBSl": {
+  "year": 1978,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3uqinR4FCjLv28bkrTdNX5": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "35keiknicSk7ZiEl1Wa4Hg": {
+  "year": 1990,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0BfySEp4LJTvZfxxlfaaOU": {
+  "year": 2010,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "24Yi9hE78yPEbZ4kxyoXAI": {
+  "year": 2019,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "3X7uFMzJrEE0sxn62qd8Ch": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2Bxt2qamL6iu0XN0Td484J": {
+  "year": 1996,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0bRXwKfigvpKZUurwqAlEh": {
+  "year": 1977,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "72qwRwnHNGCnn8sFlVOwr4": {
+  "year": 1997,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "7x8dCjCr0x6x2lXKujYD34": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "79EAVfOpzgfHx3IE2BVFQv": {
+  "year": 1999,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6Mcoqi1iK28djC2EClVwDj": {
+  "year": 1992,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "0YOasUp8fxPk3FXEa3fZ9z": {
@@ -14091,9 +15030,819 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "7zMUCLm1TN9o9JlLISztxO": {
+  "year": 1972,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0lBwoEOqZNwm07Pd8Hwj3L": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0jQvysmjtBMRNjmHLe3gZK": {
+  "year": 2013,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5H6vrJalX2shkiXVEqklgQ": {
+  "year": 1975,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4N0TP4Rmj6QQezWV88ARNJ": {
+  "year": 1972,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5uuJruktM9fMdN9Va0DUMl": {
+  "year": 1976,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6MQOIEl0hPBaMf4r521xJR": {
+  "year": 1977,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6MYYN85MjM7TARWshRwjyW": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4buDeg67vos7KP1yHrS9wl": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1oHClQEgDmmbcEx12Kc5nZ": {
+  "year": 2008,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6JZYMxvcoeLD4IifJPvDux": {
+  "year": 1987,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "1efXUbx5gsLd2sqjszBtx1": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4W4wYHtsrgDiivRASVOINL": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7B2eFoaBjo2kCEh6V81xdx": {
+  "year": 2003,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1IMbmQCnl3h4m8NXqKee0g": {
+  "year": 2002,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6ERaJuSVPZmYvesOOQyRJO": {
+  "year": 2003,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "3Um9toULmYFGCpvaIPFw7l": {
+  "year": 1971,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4wJ5Qq0jBN4ajy7ouZIV1c": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2gThkoApt6B7ajBWZRLAVv": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2ekn2ttSfGqwhhate0LSR0": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4kOTDj4SiZPkW1p96WMDNv": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "59NraMJsLaMCVtwXTSia8i": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5W3cjX2J3tjhG8zb6u0qHn": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3H1nEYMvH7yMkE9Qr4uhHa": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0PXw9NKvolWTo7U9JkNzmc": {
+  "year": 1984,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6n5lHdpuBDdA7pYDpiKzEI": {
+  "year": 1974,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "52gvlDnre9craz9dKGObp8": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2NwXOuYLEbyhlQzDtoANul": {
+  "year": 1999,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2CPqh63wRVscbceKcPxwvv": {
+  "year": 2016,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5XX9oGZfgKMXdHnEp4t2JB": {
+  "year": 2014,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2GxrNKugF82CnoRFbQfzPf": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0bLPAuVTardAaPBcoQOQJG": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4AVRF0HQlBh62hgE3s3R75": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0Bo5fjMtTfCD8vHGebivqc": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0sNKiz82ATCvT3f3XVVUUj": {
+  "year": 1998,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "79CUrU5o2KAVDTNm4x3eGU": {
+  "year": 1996,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5nIrdpo8eXQU3YgZelEXkd": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2iXH35MhsqO5Ry8a7iptpJ": {
+  "year": 1987,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "57uNXnf4ciHYP4HktbIbzC": {
+  "year": 2020,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "30R6QDPKZCeepPj3hSmQvp": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "73SpzrcaHk0RQPFP73vqVR": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3eXI3pYpiY1nRwhvW0c8Qi": {
+  "year": 2000,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1AWQoqb9bSvzTjaLralEkT": {
+  "year": 2002,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "0HgDGw5QDBIfDCTIrdV1Tx": {
+  "year": 1992,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6MPTmoLt4IaL1XKRgKER4I": {
+  "year": 1999,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5r2OXBrMdXIBk3BQemVUGJ": {
+  "year": 1981,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0DnGfA1r8pAssJCuq4ojla": {
+  "year": 1990,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1x5sYLZiu9r5E43kMlt9f8": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4BpPvEi38kvfLKA1qBBX5J": {
+  "year": 1970,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3AznTGybdNhTBJWoZgx9tg": {
+  "year": 1998,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1NpW5kyvO4XrNJ3rnfcNy3": {
+  "year": 2011,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4tWe3Fr8HrQPq2iFOpEGZs": {
+  "year": 1987,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5O6JuXxnhwG3W5YClY2mEb": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "029NqmIySn1kOY305AAhxT": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6UXXeFqMBGiqjkzQzkMT3E": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "41nT1Sp6ChR65FbsdLlFHW": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6DmfWj5kOa1fX8AwN9byOn": {
+  "year": 1971,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0TDLuuLlV54CkRRUOahJb4": {
+  "year": 2011,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1YuXoPqkTQOXpFJtjf5GWd": {
+  "year": 2006,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0VNDOpBbUYtSpCFY7HUA3D": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5d3yDjhsVPibfJcAih0bQZ": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0SxFyA4FqmEQqZVuAlg8lf": {
+  "year": 1969,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "2QnAg9u1MmoNpm4O7zrYA4": {
+  "year": 2004,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5ITV0zqzjOYfFWpW0xBmRa": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0b8MRnjacbgVQlvLcg8JGQ": {
+  "year": 2023,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3Iba59sFmGhQ4kbCY5L8AX": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4Gn4b1qJ12rowCNRw5DHM9": {
+  "year": 1976,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6SsZQnr1yog4u3tITR4P6N": {
+  "year": 2004,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5xfHxpIGtUUPibew9W5gBJ": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0CAfXk7DXMnon4gLudAp7J": {
+  "year": 2007,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5RX8T3EoTuXcybAxe6oPAw": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "70C4NyhjD5OZUMzvWZ3njJ": {
+  "year": 1973,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5fy4vfEtv6lzqLx2Mt7stF": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7s3FSodLpnKMzeMj17G5d0": {
+  "year": 1975,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1sUQJeihi2iSAQOXtxRjkz": {
+  "year": 1984,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "18uYa5AUoKNqdrR6pdMBFI": {
+  "year": 1979,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0TQMrN1R7JNixCnjrNJsLd": {
+  "year": 2009,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2SiXAy7TuUkycRVbbWDEpo": {
+  "year": 1980,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0GRc3eGTg8HBdWLRGYgqIc": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0Z9UkcT1pnrmLciUJPcMMS": {
+  "year": 1983,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "05p7wWoGLZIhU0xqWnc9rJ": {
+  "year": 2012,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6AI3ezQ4o3HUoP6Dhudph3": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4RAR8g8fZNB106ezUurnE0": {
+  "year": 2022,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1IqFh00G2kvvMm8pRMpehA": {
+  "year": 1971,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4gSMuI5TqvCKk0s0iY3I7I": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5MzjQ95rdB2xt9DNa2IzaC": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "29wJiSQcze8HEmxkUQykyp": {
+  "year": 1986,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "2mlNgAeIBnL78ZriXgrRHz": {
+  "year": 2022,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0q5giEtY4wsFTwjWqswLwx": {
+  "year": 1973,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4T5Y25pWs2pVZVcFIqFuf8": {
+  "year": 1976,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2AixJnPYZY3oaiWKS4YvAi": {
+  "year": 1978,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4cIPLtg1avt2Jm3ne9S1zy": {
+  "year": 1974,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5T8EDUDqKcs6OSOwEsfqG7": {
+  "year": 1978,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6vkS2KTb49T8ONg7wkD8Pg": {
+  "year": 2016,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "15XYdD283tK9iyJzL738bn": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6GyFP1nfCDB8lbD2bG0Hq9": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5Pl4OxV9RGWNMO8MGmAoDP": {
+  "year": 2021,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5QDLhrAOJJdNAmCTJ8xMyW": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6YsLTpkcQU8Ec0Ym74qfEx": {
+  "year": 2001,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5lu4L7DP5K8h8XIZuqnUWn": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5oO3drDxtziYU2H1X23ZIp": {
+  "year": 2016,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7e7i9vFIGKhYWbPQG3TjlF": {
+  "year": 1995,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5XcZRgJv3zMhTqCyESjQrF": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6zxJh3RIzm6Qk7HauhCg9j": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7ixCRBD0FZMRBeOBhTu2KD": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "22HYEJveCvykVDHDiEEmjZ": {
+  "year": 1997,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6WzRpISELf3YglGAh7TXcG": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0jHBAPWVAZIwW67hg0XHnh": {
+  "year": 2022,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7mNErWes3YegbRLgZuILl5": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5z7mYFfhw6N6f23VwrokJD": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5H5MjtyxnicEGOQfRoHapg": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3ibKnFDaa3GhpPGlOUj7ff": {
+  "year": 2004,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6GtX0jaNL8IjVQfrDBx81z": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3GNJih2SdNQl8XzbJ9Jp1V": {
+  "year": 1988,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "07VyIZXNfVS13AbebQDQWy": {
+  "year": 2002,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "62LJFaYihsdVrrkgUOJC05": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "57InPX86dWSiQexyA7xx5i": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4i2qxFEVVUi8yOYoxB8TCX": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "65uoaqX5qcjXZRheAj1qQT": {
+  "year": 2013,
+  "source": "Wikipedia",
+  "research": true
+ },
  "3d0WouFnFmr0K3kjeza3fF": {
   "year": 2006,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "1CPZ5BxNNd0n0nF4Orb9JS": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2VEZx7NWsZ1D0eJ4uv5Fym": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2QOMGq8wVTZbLmh7McrvgF": {
+  "year": 1999,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7mfvOqsvzZaUl7sfbcNk4E": {
+  "year": 1996,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5ggahGz2YaiwNXY1PLzGPe": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1L5tZi0izXsi5Kk5OJf4W0": {
+  "year": 2006,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "68lFIc15ERgDaM1SVTMWTc": {
+  "year": 2005,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "65fpYBrI8o2cfrwf2US4gq": {
+  "year": 2017,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5bxQHscWvyaQbm37igKP4K": {
+  "year": 1993,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0u2P5u6lvoDfwTYjAADbn4": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0DVC2pMTkDmkoAW3XyIdYe": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3DQVgcqaP3iSMbaKsd57l5": {
+  "year": 2005,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2ygMBIctKIAfbEBcT9065L": {
+  "year": 2005,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5r5cp9IpziiIsR6b93vcnQ": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2EqlS6tkEnglzr7tkKAAYD": {
+  "year": 1969,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "33HucJaMg7OBQLqmaVx58p": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2bXhu2dDWNq2Cn2KwPM17Q": {
+  "year": 2005,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "1hGuqFSgIqe3wyyJRVyjk4": {
+  "year": 2015,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "4VZDv8sASBS8UruUBGTFdk": {
+  "year": 1990,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1N4ixxhbBH1ClnPdTTsRzz": {
+  "year": 1965,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3Cx4yrFaX8CeHwBMReOWXI": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "301e5NlZjS5o5Z8BXO1AXS": {
+  "year": 1987,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "1P37gwlsx2ghfr8tGzJsRE": {
+  "year": 2009,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2T8yuUKl1nhmtaIocqWo4i": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4QlC4HmIyo2nO0l0bRrgdm": {
+  "year": 1995,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1z3ugFmUKoCzGsI6jdY4Ci": {
+  "year": 1989,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1x5MjCffpcdHLf65eR9r3T": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0jsANwwkkHyyeNyuTFq2XO": {
+  "year": 1999,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5d7DgLzM0FfxxHLN9E2tt8": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0DWdj2oZMBFSzRsi2Cvfzf": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "734dz1YaFITwawPpM25fSt": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4bR5Cql3mUD08nuQpwmAys": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3dFwpxh2yH7C7p9BGEKLVB": {
+  "year": 2004,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1h2xVEoJORqrg71HocgqXd": {
+  "year": 1972,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0DwClY2t9YAWHBROMIgrXb": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "61b2b1LRUmsa8xProFY8xv": {
+  "year": 1993,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0YJjl4SSIBx3h7L5M9OgiG": {
+  "year": 1989,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1wOp7yTVyH176bW1z9WAiv": {
+  "year": 2024,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5yOzooBiKBfiyjAfDpuRdZ": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6RRNNciQGZEXnqk8SQ9yv5": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3RRf5KNBCzK3uxWKRAC67q": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5WZDLZVCvY1rEyNir6k8Pg": {
+  "year": 1991,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "73oVDoxJHbqOIkZ0C9ir31": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "28UMiBhn383n9S7GL4tsxD": {
@@ -14101,9 +15850,39 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "1MUsWVRPLaC7ANKcEiMRCl": {
+  "year": 1956,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6ocbgoVGwYJhOv1GgI9NsF": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3ZE3wv8V3w2T2f7nOCjV0N": {
+  "year": 1971,
+  "source": "Spotify, single later",
+  "research": true
+ },
  "2LlQb7Uoj1kKyGhlkBf9aC": {
   "year": 1982,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "1WN4uNclrDuczTO3bCr8s1": {
+  "year": 1963,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2iuZJX9X9P0GKaE93xcPjk": {
+  "year": 2014,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5G3o1jScllBpuCxVRlsDDI": {
+  "year": 2006,
+  "source": "Wikipedia",
   "research": true
  },
  "5Nj8kBJdpJJ4I9wxQyp8JH": {
@@ -14111,9 +15890,174 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "2wyreldlNuoBG7ju3fUynK": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2oWt0SAy9XKwrCufC4yCwX": {
+  "year": 1985,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "33wtOrINFmeERJsRPfoSVw": {
+  "year": 2009,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7xapw9Oy21WpfEcib2ErSA": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1UZGVlCoNGQ6ps64QDvydQ": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4AAwQy6zMT18yh73S4CZvU": {
+  "year": 1991,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "63T7DJ1AFDD6Bn8VzG6JE8": {
+  "year": 1966,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "27kV1kvGUacbiRpf1VsQWe": {
+  "year": 2004,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "0EdMqiKs9LKXhspeQhl4RZ": {
+  "year": 2003,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "09nEPqqMCJ5gNioi7M2dth": {
+  "year": 2007,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "3yWuTOYDztXjZxdE2cIRUa": {
+  "year": 2025,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "6cZDf3mpynxrZbnx95j0tp": {
+  "year": 2016,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4bsSygJynZCIoU5xje0KQA": {
+  "year": 2006,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0XKTCQiiJpW9GfQa9eh4Wi": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "32OlwWuMpZ6b0aN2RZOeMS": {
+  "year": 2014,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5KReHDo8W8w9bKTY3KxPy3": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6ic8OlLUNEATToEFU3xmaH": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5dUMh0ugelpKfoFp3qChuK": {
+  "year": 1961,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6VObnIkLVruX4UVyxWhlqm": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0DiWol3AO6WpXZgp0goxAV": {
+  "year": 2000,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7lrVEKB5tZdDciy1PZaf4z": {
+  "year": 1985,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0HEmnAUT8PHznIAAmVXqFJ": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3skn2lauGk7Dx6bVIt5DVj": {
+  "year": 2006,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
  "0SARtM2035y7DaoQg2HFl1": {
   "year": 2000,
   "source": "Eigen kennis",
+  "research": true
+ },
+ "6DCZcSspjsKoFjzjrWoCdn": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3whrwq4DtvucphBPUogRuJ": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5xTEkzHycz81QTcqCS9oVv": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7w87IxuO7BDcJ3YUqCyMTT": {
+  "year": 2010,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7ygpwy2qP3NbrxVkHvUhXY": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "70LcF31zb1H0PyJoS1Sx1r": {
+  "year": 1992,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "72Z17vmmeQKAg8bptWvpVG": {
+  "year": 1969,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1KxwZYyzWNyZSRyErj2ojT": {
+  "year": 2012,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6L89mwZXSOwYl76YXfX13s": {
+  "year": 1994,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0j2T0R9dR9qdJYsB7ciXhf": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "67iAlVNDDdddxqSD2EZhFs": {
@@ -14121,9 +16065,219 @@
   "source": "Handmatig beoordeeld",
   "research": true
  },
+ "3ErsOxqe2RmXkR65wkygDz": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5GQPBzoRBDxcAjwSSluQXD": {
+  "year": 1962,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "225xvV8r1yKMHErSWivnow": {
+  "year": 1998,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7JNh1cfm0eXjqFVOzKLyau": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7lMIJ4EFWRVoAIPDpeGyM3": {
+  "year": 1998,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7DD7eSuYSC5xk2ArU62esN": {
+  "year": 1965,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2Hw6aeRgNpEyOyGv0CltND": {
+  "year": 1981,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2LHNTC9QZxsL3nWpt8iaSR": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "67A8bOJJ4hsIJRKJqk0pkQ": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7iAXEpyYmNpEDBtALzxbMm": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6KgBpzTuTRPebChN0VTyzV": {
+  "year": 2016,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4JNdwEfqwFRiAeEISC8RU8": {
+  "year": 2023,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "4JGKZS7h4Qa16gOU3oNETV": {
+  "year": 1992,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2TdDRjNiF1HuRvnclprnce": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "27XboT5Wb8VOn7A0heo3Ei": {
+  "year": 1990,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4UKJUbcuStnnxLeJmVJsSc": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0ECZ5rta27stj0q4SNuM0D": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0ifSeVGUr7py5GggttDhXw": {
+  "year": 2014,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6AxCr5G75R5rqyNCYWVpTo": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5YSI1311X8t31PBjkBG4CZ": {
+  "year": 1978,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6Vjk8MNXpQpi0F4BefdTyq": {
+  "year": 1975,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2MnLkFqY9Rpg9s3Zv6ZJdK": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6aU6a9tdn2vHhnPGlboFZX": {
+  "year": 1966,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5QLHGv0DfpeXLNFo7SFEy1": {
+  "year": 1995,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "0815caqt2Lytro5EIzMufT": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "29U7stRjqHU6rMiS8BfaI9": {
+  "year": 1967,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4OROzZUy6gOWN4UGQVaZMF": {
+  "year": 1983,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
  "1TfqLAPs4K3s2rJMoCokcS": {
   "year": 1983,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "5n6RDaGFSN88oRWuGtYAIN": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1VrfLrBviw9A6JzRoo3t2C": {
+  "year": 1983,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "53iuhJlwXhSER5J2IYYv1W": {
+  "year": 2025,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6XLobzCdi98lFcxG3eGYNr": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6F5c58TMEs1byxUstkzVeM": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0ll8uFnc0nANY35E0Lfxvg": {
+  "year": 2004,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5EJ2THuhAapEIeQOtXUQ0x": {
+  "year": 1992,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2VxeLyX666F8uXCJ0dZF8B": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "28P5HAF0Kll9Xd9dX4qw7A": {
+  "year": 1982,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2cGxRwrMyEAp8dEbuZaVv6": {
+  "year": 2013,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2aEpBu1eLXTziWWLl4t1o7": {
+  "year": 2011,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5R9a4t5t5O0IsznsrKPVro": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0wQCKR9OFjYu5Kzrk7WivJ": {
+  "year": 1997,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3t1TAfnoXfnMclelI70UaX": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2MuWTIM3b0YEAskbeeFE1i": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
   "research": true
  },
  "6dnco8haegnJYtylV26cBq": {
@@ -14134,6 +16288,686 @@
  "7rIovIsXE6kMn629b7kDig": {
   "year": 1978,
   "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "3grxgV6Ot8KqtysApjYLs1": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1XvfncS1t4BNkh37klHeqj": {
+  "year": 1986,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0XinBYhf1X3kdvKQHOX971": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0TjLndVJk03f4fg3hRs7Yz": {
+  "year": 1993,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "2JPLbjOn0wPCngEot2STUS": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0vLwL4xuJ3s7SeaCdvMqkY": {
+  "year": 1980,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2PzU4IB8Dr6mxV3lHuaG34": {
+  "year": 1965,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6NG2IIXZfC5Notpz0GIODU": {
+  "year": 2002,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3lGMtkONrZdJ8kTCg6KIFf": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4ruHS8PIYMhRD9D5FXYgqM": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "38zsOOcu31XbbYj9BIPUF1": {
+  "year": 1970,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3AJwUDP919kvQ9QcozQPxg": {
+  "year": 2000,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7kzKAuUzOITUauHAhoMoxA": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4hObp5bmIJ3PP3cKA9K9GY": {
+  "year": 1988,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0d28khcov6AiegSCpG5TuT": {
+  "year": 2005,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1Eb90nmqTrxylKFhcUzW8P": {
+  "year": 1991,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3dYD57lRAUcMHufyqn9GcI": {
+  "year": 2013,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3wE4fvPhhScUAhY37TDc1D": {
+  "year": 2000,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7arHM2KZ0KzIZXFVDRGClI": {
+  "year": 1983,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "46eu3SBuFCXWsPT39Yg3tJ": {
+  "year": 1979,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2q4rjDy9WhaN3o9MvDbO21": {
+  "year": 2008,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3dnP0JxCgygwQH9Gm7q7nb": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0bYg9bo50gSsH3LtXe2SQn": {
+  "year": 1994,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0tgjnOlps2Hc798rOYGpvi": {
+  "year": 1995,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "5v2HaVFTu9pFOXtD907W1R": {
+  "year": 1993,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6QyWVCLASvvtpKD0KJZs5e": {
+  "year": 1987,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0wwPcA6wtMf6HUMpIRdeP7": {
+  "year": 2015,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0iCrjwLMTjWsdOKdOAZ0FC": {
+  "year": 2004,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "45hOioMDJktr86iKDHC8gr": {
+  "year": 2007,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2NHSYwGkAvPHzCinY0KwXo": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "19VeWKoRdsfNeiqZjyahWI": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2WBNM7msjP3xo8cOGGeiAf": {
+  "year": 2006,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4llK75pXNWZz6KAho2Gp16": {
+  "year": 2002,
+  "source": "Spotify, single later",
+  "research": true
+ },
+ "7o4HtESXicUqk3oRqngIsS": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3hScEmuagcQ0TvoJa5oFyI": {
+  "year": 1942,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2jMp2Gd6ASs6GYA5NVZQrH": {
+  "year": 1949,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7uoFMmxln0GPXQ0AcCBXRq": {
+  "year": 2017,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0OT0cgd702jNs5N8ejqQQB": {
+  "year": 1980,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7jIUGfIXGhynzkW8CFCnnV": {
+  "year": 1985,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "3C2Hgznk2u3DijmCd8FdKT": {
+  "year": 1995,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "55k81Sv1beBPBdfU1c4F2g": {
+  "year": 1998,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "2O3MQ6H3gjrIWDcpeTrikT": {
+  "year": 2021,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "0lizgQ7Qw35od7CYaoMBZb": {
+  "year": 2014,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7wC5eZcFS1Q1BsQ35DU6H4": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "2qqZ5fOGuNvYVzgPFDLQ4l": {
+  "year": 1978,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "2X52KrYNzuCRhzXoW4u8QU": {
+  "year": 1989,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0SvD6EdetxVtXei2JhkV4B": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3AgiRs3oxc2dFh0CPUHXJs": {
+  "year": 1988,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "47pNnxBCldnanuusnicSuA": {
+  "year": 2013,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "2mvabkN1i2gLnGAPUVdwek": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3VpY2SUf41sVpVYwLO4uyg": {
+  "year": 2021,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "1OjmlSFuzYflWjSMTCyTJv": {
+  "year": 2019,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7xQmVmSfCt4LD9H2uFoWOO": {
+  "year": 1970,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "5ZXc11zN1Er2oleBlljUU1": {
+  "year": 2019,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "6sSzHqqEYj3iHbCckchnxi": {
+  "year": 1993,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "2fCtjxEqTdCGizJtF65Xim": {
+  "year": 2020,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "7f4zVC7NpraLjXjFx9DNDt": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0QtJZpyfZF67QF32p41NXa": {
+  "year": 1984,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "7tsWdPHVsMrpCQYCxj4Ekr": {
+  "year": 2013,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "2u1LRzjVPmAdmU9V8D4ERE": {
+  "year": 1978,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "7uyIOiGyIpOR6OGz8UHBuq": {
+  "year": 1986,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "5zqzV32ifPJ9XhqfyjYrBy": {
+  "year": 2023,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "615AG06dFtktRXxsT4VTrK": {
+  "year": 1998,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "7LoFMtL7hxP9tr5HYyyUrJ": {
+  "year": 1985,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "1Umw3vhysHBodpBFpFsVgK": {
+  "year": 1966,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4Yg2w0P29BBBMixyeNjDtj": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3E7lUMdZK5H52CHFemrTt7": {
+  "year": 1978,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "4GX4BuYcFiLw75vJjOIWQG": {
+  "year": 1952,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "6zlY4xmlgqvn4LxjzoS2mz": {
+  "year": 1998,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "69ozbSmiU02mwqhxaqymNC": {
+  "year": 1958,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4lftz0V8DZhWSVtL4GrzMH": {
+  "year": 1943,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0cwealcvftIKDBFJh1X014": {
+  "year": 1960,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "3wV9G5BhrJ1ntlCQYko0if": {
+  "year": 1987,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "77khP2fIVhSW23NwxrRluh": {
+  "year": 1964,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "0z5jr9YE1siursT3dJUwDV": {
+  "year": 1973,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5t24nshFUVmDJp8IYEOg14": {
+  "year": 2022,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0cmsqrKB3J96EHDE020pAW": {
+  "year": 1990,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "7d8QLPRntvLJAykHGyBjza": {
+  "year": 2004,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "27RYrbL6S02LNVhDWVl38b": {
+  "year": 1971,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6yAFbVqLLB4CHLMr73Nq2n": {
+  "year": 1983,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "6wK35dLj3fBL9OXbWsXjPr": {
+  "year": 2023,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "1nQfnLRh4MZv8rfhOdIrFb": {
+  "year": 1966,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0OdTRhhGt8aq4UXh67CKQg": {
+  "year": 1966,
+  "source": "Wikipedia, album later",
+  "research": true
+ },
+ "78bDGxqn2KF2VU1G3Kz6J0": {
+  "year": 1989,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5gC7cwZNKqaNLlvHlLjjqE": {
+  "year": 1996,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "2FRnf9qhLbvw8fu4IBXx78": {
+  "year": 1984,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0M4DYvoG4oDKzub8j48AsG": {
+  "year": 2006,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "5hslUAKq9I9CG2bAulFkHN": {
+  "year": 1963,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5DlR0BZUWHZ07U84UJ8hjs": {
+  "year": 2002,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "4fzyvSu73BhGvi96p2zwjL": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7asEcsd7iTWAwYlOegmsX5": {
+  "year": 1976,
+  "source": "Wikipedia, album later",
+  "research": true
+ },
+ "18f32hJ93bPYhEe3dy3q7W": {
+  "year": 2006,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "1kCMRwtyaXZRWhe2scYcBL": {
+  "year": 2013,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "4wYCe9tSmUolNU4WmJKbZy": {
+  "year": 1994,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "6lC7PGSkhtnEykKakCYhUY": {
+  "year": 2014,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "38xhBO2AKrJnjdjVnhJES6": {
+  "year": 1970,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "12HWTqP3GWqzyyKrpkhojF": {
+  "year": 1995,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3i8j2dKXChkErfi8jsDDuH": {
+  "year": 1950,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "3bH2Eu9A9ymI4UnGHRmoXg": {
+  "year": 2021,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "7H36edyR2mNd1Fr6tDDMUg": {
+  "year": 2014,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "632gXr9GJAsy7UBd7Dg7G4": {
+  "year": 2019,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "1NghHeg0wE32eBYrQBVQXL": {
+  "year": 2010,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "0LXwJFtBFYnglsSNxxI4up": {
+  "year": 2001,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5xGgJRgmqE8YaWZ548Gat4": {
+  "year": 1971,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "4HhWKMSr1VvAjUwcflwwNn": {
+  "year": 2020,
+  "source": "MusicBrainz+Spotify",
+  "research": true
+ },
+ "0LJeYKW6TA2Om5ZBZ9wG7e": {
+  "year": 1973,
+  "source": "Wikipedia+MusicBrainz",
+  "research": true
+ },
+ "46w8k81V0eSBx64XuVHxT2": {
+  "year": 2003,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1QLZKzC2pjP4ySf4ALrNhm": {
+  "year": 2020,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1QZTVx3jXqMGVA1R5mSVe7": {
+  "year": 2009,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "4v8uXWtFns5JciNfdtIcs6": {
+  "year": 1992,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0wDKteaNLe3xkaFtj6tH5h": {
+  "year": 2000,
+  "source": "Handmatig beoordeeld",
+  "research": true
+ },
+ "5LcXgvFrPx26X8ZexNMT0s": {
+  "year": 1992,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "25leEEaz1gIpp7o21Fqyjo": {
+  "year": 1947,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5zqJlEJcn0EfnvAScH8swK": {
+  "year": 1967,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "02FaKXXL7KUtRc7K0k54tL": {
+  "year": 2018,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "5DMItYJluCFc7YtFdP4aXo": {
+  "year": 1974,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5pkZIlms2sef2ek4G7bapm": {
+  "year": 1963,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2ZFHIBeuhi0zpB43k6ZcGn": {
+  "year": 2007,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "27qAMKrDdKEs8HDXcvR24R": {
+  "year": 1986,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "0uTVChzibEWKrXojPaJ9y1": {
+  "year": 1982,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "6JRVgGubYFxk9zHPSlZtrL": {
+  "year": 1975,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "4uiATJ7kvp79R30tsOfTX5": {
+  "year": 2006,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3VXnZxQ2dGhxwIxiMGxIj9": {
+  "year": 1951,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "5xjj2WjQVC4Ar8UNIvSUiL": {
+  "year": 2015,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "1msuiw6pnXYfxZ7Edyit9U": {
+  "year": 2000,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3BCm3udamUhdr48vTGjZWE": {
+  "year": 1953,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2pnPe4pJtq7689i5ydzvJJ": {
+  "year": 1958,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1pztMwju9F3oI9vdmCcd2t": {
+  "year": 1979,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2OQ6a4CfUeYskpTTgyawyJ": {
+  "year": 2017,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "73ye7F9Ub51dQ3CrnCHFhr": {
+  "year": 2022,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "1mH6tZC6iXIHPI6EixCwxw": {
+  "year": 1973,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "3nhzTOc939C4v4ecTEZTPl": {
+  "year": 1981,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7xZsOJBebpV9lsX3XUV7x3": {
+  "year": 1967,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "7vQbuQcyTflfCIOu3Uzzya": {
+  "year": 1957,
+  "source": "Wikipedia+Spotify",
+  "research": true
+ },
+ "3OOVf70oWhCKTGTDNLfcXL": {
+  "year": 1985,
+  "source": "Wikipedia",
+  "research": true
+ },
+ "2MZg8AD2iw6XR2BsIZqOvf": {
+  "year": 1982,
+  "source": "Wikipedia",
   "research": true
  }
 }

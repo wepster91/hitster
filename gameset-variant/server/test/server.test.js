@@ -2,6 +2,9 @@
 // iTunes / MusicBrainz responses.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { sanitizeName } from '../src/sanitize.js';
 import { parseInput } from '../src/spotify.js';
 
@@ -63,7 +66,11 @@ https://open.spotify.com/playlist/${PL}?si=x`);
 });
 
 test('API: resolve playlist + fetch tracks with year logic', async () => {
+  const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'hitster-api-'));
+  process.env.DATA_DIR = DATA;
   const { app } = await import('../src/index.js');
+  const { setupCode } = await import('../src/admin.js');
+  let cookie = '';
   const server = app.listen(0);
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
@@ -71,7 +78,8 @@ test('API: resolve playlist + fetch tracks with year logic', async () => {
     const local = async (path, opts = {}) => {
       const http = await import('node:http');
       return new Promise((resolve, reject) => {
-        const req = http.request(base + path, { method: opts.method || 'GET', headers: { 'content-type': 'application/json' } }, (res) => {
+        const req = http.request(base + path, { method: opts.method || 'GET', headers: { 'content-type': 'application/json', cookie } }, (res) => {
+          if (res.headers['set-cookie']) cookie = res.headers['set-cookie'][0].split(';')[0];
           let body = '';
           res.on('data', (c) => (body += c));
           res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(body) }));
@@ -81,6 +89,10 @@ test('API: resolve playlist + fetch tracks with year logic', async () => {
         req.end();
       });
     };
+
+    // de kaartengenerator werkt alleen na aanmelden
+    assert.equal((await local(`/api/track/${T1}`)).status, 401);
+    assert.equal((await local('/api/admin/setup', { method: 'POST', body: { password: 'test-wachtwoord', code: setupCode() } })).status, 200);
 
     const r = await local('/api/resolve', { method: 'POST', body: { input: `https://open.spotify.com/playlist/${PL}` } });
     assert.equal(r.status, 200);

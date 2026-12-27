@@ -106,6 +106,13 @@ for _ in $(seq 30); do
 done
 [ -n "$OK" ] || die "de app reageert niet. Bekijk de log met: $LOGS"
 
+# Eenmalige code voor het beheerwachtwoord; bestaat niet meer als er al een wachtwoord is.
+if [ -n "${DOCKER:-}" ]; then
+  CODE=$("${DOCKER[@]}" exec hitster-cards-gameset cat data/admin-code.txt 2>/dev/null || true)
+else
+  CODE=$(cat server/data/admin-code.txt 2>/dev/null || true)
+fi
+
 IP=$(echo "${SSH_CONNECTION:-}" | awk '{print $3}')
 [ -n "$IP" ] || IP=$(hostname -I | awk '{print $1}')
 cat <<DONE
@@ -114,4 +121,6 @@ Klaar. De app start voortaan vanzelf mee met de server.
 
   Spelen:           http://$IP:$PORT/speel
   Kaarten printen:  http://$IP:$PORT
+  Beheer:           http://$IP:$PORT/admin
 DONE
+if [ -n "$CODE" ]; then printf '\n  Kies nu een beheerwachtwoord op /admin. Eenmalige code: %s\n' "$CODE"; fi

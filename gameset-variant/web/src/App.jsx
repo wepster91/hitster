@@ -52,6 +52,7 @@ export default function App() {
   const songsRef = useRef(songs);
   songsRef.current = songs;
   const pdfAbort = useRef(null);
+  const signedOut = useRef(false);
   const importRef = useRef();
 
   useEffect(() => {
@@ -77,7 +78,13 @@ export default function App() {
       const list = songs
         .filter((s) => s.cardNumber && s.spotifyId && s.year >= 1900)
         .map((s) => ({ id: s.spotifyId, year: s.year, source: s.yearSource, edited: editedYears.current.has(s.id) }));
-      if (list.length) api.storeYears(list).catch(() => {});
+      if (list.length)
+        api.storeYears(list).catch((e) => {
+          if (e.status === 401 && !signedOut.current) {
+            signedOut.current = true;
+            alert('Je bent afgemeld, dus je wijzigingen in jaartallen worden niet meer op de server bewaard. Ververs de pagina om opnieuw aan te melden. Je lijst blijft staan.');
+          }
+        });
     }, 1500);
     return () => clearTimeout(t);
   }, [songs]);

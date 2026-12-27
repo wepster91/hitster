@@ -21,14 +21,26 @@ test('beheer: wachtwoord, aanmelden en opruimen', async () => {
   try {
     assert.deepEqual((await call('GET', '/api/admin/status')).body, { configured: false, loggedIn: false });
     assert.equal((await call('GET', '/api/admin/games')).status, 401);
-    assert.equal((await call('POST', '/api/admin/setup', { password: 'kort' })).status, 400);
-    const setup = await call('POST', '/api/admin/setup', { password: 'test-wachtwoord' });
+    assert.equal((await call('POST', '/api/admin/setup', { password: 'test-wachtwoord' })).status, 403, 'zonder code');
+    const code = fs.readFileSync(path.join(process.env.DATA_DIR, 'admin-code.txt'), 'utf8').trim();
+    assert.equal((await call('POST', '/api/admin/setup', { password: 'kort', code })).status, 400);
+    const setup = await call('POST', '/api/admin/setup', { password: 'test-wachtwoord', code });
     assert.equal(setup.status, 200);
     assert.match(setup.set, /HttpOnly/);
     assert.match(setup.set, /SameSite=Strict/);
     cookie = setup.set.split(';')[0];
     assert.equal(fs.readFileSync(path.join(process.env.DATA_DIR, 'admin.json'), 'utf8').includes('test-wachtwoord'), false);
     assert.equal((await call('POST', '/api/admin/setup', { password: 'een-ander-wachtwoord' }, false)).status, 409);
+
+    assert.equal(fs.existsSync(path.join(process.env.DATA_DIR, 'admin-code.txt')), false);
+
+    const V = '79O0nzD3RmRExfkBIdVrT5'; // aaaa0063 / 00001
+    const change = [{ id: V, year: 1901, source: 'Manual', edited: true }];
+    for (const [m, p, b] of [['POST', '/api/years', change], ['POST', '/API/Years/', change], ['POST', '/api/year', {}], ['GET', '/api/track/x'], ['GET', '/api/debug/track/x'], ['POST', '/api/apple', {}], ['POST', '/api/resolve', {}]])
+      assert.equal((await call(m, p, b, false)).status, 401, `${p} zonder aanmelden`);
+    assert.equal((await call('GET', '/api/gamesets/aaaa0063', undefined, false)).body.years[V], 1983);
+    assert.equal((await call('POST', '/api/years', change)).body.changed, 1);
+    assert.equal((await call('POST', '/api/card-year/TestTestTestTestTest22', { title: 'x', artist: 'y' }, false)).status, 404, 'onbekende kaart');
 
     const a = (await call('POST', '/api/games', { state })).body.code;
     const b = (await call('POST', '/api/games', { state })).body.code;
@@ -43,6 +55,11 @@ test('beheer: wachtwoord, aanmelden en opruimen', async () => {
     assert.deepEqual(r.body.games.map((g) => g.code), [b]);
     assert.equal(fs.existsSync(path.join(process.env.DATA_DIR, 'games', `${a}.json`)), false);
     assert.equal((await call('GET', `/api/games/${a}`)).status, 404);
+
+    const made = [];
+    for (let i = 0; i < 30; i++) made.push((await call('POST', '/api/games', { state }, false)).status);
+    assert.equal(made.filter((s) => s === 200).length, 28, 'limiet op nieuwe spellen');
+    assert.equal((await call('PUT', '/api/games/ZZZZ', { rev: 1, state }, false)).status, 429, 'ook niet via bijwerken');
 
     assert.equal((await call('POST', '/api/admin/logout')).status, 200);
     assert.equal((await call('GET', '/api/admin/games')).status, 401, 'oude cookie werkt niet meer');

@@ -12,6 +12,7 @@ const LETTERS = 'BCDFGHJKMNPQRSTVWXZ'; // geen klinkers of letters die op elkaar
 const CODE = /^[BCDFGHJKMNPQRSTVWXZ]{4}$/;
 const MAX_AGE = 30 * 24 * 3600 * 1000;
 const MAX_BYTES = 300_000;
+const MAX_GAMES = 2000;
 
 const games = new Map(); // code -> { code, rev, updated, state }
 const listeners = new Map(); // code -> Set<{ client, send }>
@@ -21,6 +22,16 @@ export const normalizeCode = (c) => {
   return CODE.test(code) ? code : null;
 };
 const file = (code) => path.join(DIR, `${code}.json`);
+
+/** Zit de opslag vol met spellen? */
+export function gamesFull() {
+  cleanUp();
+  try {
+    return fs.readdirSync(DIR).length >= MAX_GAMES;
+  } catch {
+    return false;
+  }
+}
 
 function cleanUp() {
   let names = [];

@@ -66,6 +66,18 @@ export function listGamesets() {
   return out;
 }
 
+/** Kaart van een van de edities bij dit Spotify-id; null als geen editie hem heeft. */
+let cardIndex = new Map();
+let indexedAt = 0;
+export function cardFor(id) {
+  if (!cardIndex.has(id) && Date.now() - indexedAt > 10_000) {
+    cardIndex = new Map();
+    indexedAt = Date.now();
+    for (const { sku } of listGamesets()) for (const c of readGameset(sku)) cardIndex.set(c.spotify, c);
+  }
+  return cardIndex.get(id) || null;
+}
+
 /** Kaarten plus de al bekende jaartallen; null als de editie niet bestaat. */
 export function getGameset(sku) {
   if (!SKU.test(sku) || !fs.existsSync(path.join(GAMESETS_DIR, `${sku}.json`))) return null;
