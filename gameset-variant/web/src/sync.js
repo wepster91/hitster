@@ -23,11 +23,13 @@ export function writeMeta(meta) {
 }
 
 /**
- * @returns {[object, Function, 'local'|'ok'|'offline']} spel, setter en verbinding
+ * @returns {[object, Function, 'local'|'ok'|'offline', object]} spel, setter, verbinding en
+ *   antwoorden die spelers op hun eigen telefoon gaven (Bingo)
  */
 export function useSync(initial, { readOnly = false, rev: startRev } = {}) {
   const [game, setGame] = useState(initial);
   const [status, setStatus] = useState(initial.code ? 'ok' : 'local');
+  const [answers, setAnswers] = useState({});
   const code = initial.code;
   const meta = useRef(null);
   if (!meta.current) meta.current = readOnly ? { rev: startRev, dirty: false } : readMeta(code);
@@ -76,6 +78,7 @@ export function useSync(initial, { readOnly = false, rev: startRev } = {}) {
   }
 
   function receive(remote) {
+    setAnswers(remote.answers || {});
     setStatus('ok');
     if (remote.rev <= rev.current) return dirty() && push();
     if (busy.current) return undefined; // het lopende verzoek lost dit op
@@ -115,5 +118,5 @@ export function useSync(initial, { readOnly = false, rev: startRev } = {}) {
     };
   }, []);
 
-  return [game, setGame, status];
+  return [game, setGame, status, answers];
 }

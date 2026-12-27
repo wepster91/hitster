@@ -6,7 +6,8 @@
         "artists": [
             "Genesis"
         ],
-        "title": "I Can't Dance - 2007 Remaster"
+        "title": "I Can't Dance - 2007 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00002",
@@ -15,7 +16,8 @@
         "artists": [
             "Radiohead"
         ],
-        "title": "Karma Police"
+        "title": "Karma Police",
+        "artist_type": "group"
     },
     {
         "card_number": "00003",
@@ -24,7 +26,8 @@
         "artists": [
             "Ike Turner"
         ],
-        "title": "Rocket 88"
+        "title": "Rocket 88",
+        "artist_type": "group"
     },
     {
         "card_number": "00004",
@@ -42,7 +45,8 @@
         "artists": [
             "Racoon"
         ],
-        "title": "No Mercy"
+        "title": "No Mercy",
+        "artist_type": "group"
     },
     {
         "card_number": "00006",
@@ -51,7 +55,8 @@
         "artists": [
             "The Doors"
         ],
-        "title": "Riders on the Storm"
+        "title": "Riders on the Storm",
+        "artist_type": "group"
     },
     {
         "card_number": "00007",
@@ -60,7 +65,8 @@
         "artists": [
             "The All-American Rejects"
         ],
-        "title": "Gives You Hell"
+        "title": "Gives You Hell",
+        "artist_type": "group"
     },
     {
         "card_number": "00008",
@@ -69,7 +75,8 @@
         "artists": [
             "Pink Floyd"
         ],
-        "title": "Another Brick In The Wall, Pt. 2 - 2011 Remastered Version"
+        "title": "Another Brick In The Wall, Pt. 2 - 2011 Remastered Version",
+        "artist_type": "group"
     },
     {
         "card_number": "00009",
@@ -78,7 +85,8 @@
         "artists": [
             "Europe"
         ],
-        "title": "Rock the Night"
+        "title": "Rock the Night",
+        "artist_type": "group"
     },
     {
         "card_number": "00010",
@@ -96,7 +104,8 @@
         "artists": [
             "Tom Petty and the Heartbreakers"
         ],
-        "title": "Refugee"
+        "title": "Refugee",
+        "artist_type": "group"
     },
     {
         "card_number": "00012",
@@ -141,7 +150,8 @@
         "artists": [
             "Imagine Dragons"
         ],
-        "title": "Radioactive"
+        "title": "Radioactive",
+        "artist_type": "group"
     },
     {
         "card_number": "00017",
@@ -150,7 +160,8 @@
         "artists": [
             "KISS"
         ],
-        "title": "I Was Made For Lovin' You"
+        "title": "I Was Made For Lovin' You",
+        "artist_type": "group"
     },
     {
         "card_number": "00018",
@@ -159,7 +170,8 @@
         "artists": [
             "Pixies"
         ],
-        "title": "Where Is My Mind?"
+        "title": "Where Is My Mind?",
+        "artist_type": "group"
     },
     {
         "card_number": "00019",
@@ -168,7 +180,8 @@
         "artists": [
             "The Offspring"
         ],
-        "title": "The Kids Aren't Alright"
+        "title": "The Kids Aren't Alright",
+        "artist_type": "group"
     },
     {
         "card_number": "00020",
@@ -186,7 +199,8 @@
         "artists": [
             "My Chemical Romance"
         ],
-        "title": "Welcome to the Black Parade"
+        "title": "Welcome to the Black Parade",
+        "artist_type": "group"
     },
     {
         "card_number": "00022",
@@ -195,7 +209,8 @@
         "artists": [
             "Eagles"
         ],
-        "title": "One of These Nights - 2013 Remaster"
+        "title": "One of These Nights - 2013 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00023",
@@ -204,7 +219,8 @@
         "artists": [
             "Alice In Chains"
         ],
-        "title": "Would?"
+        "title": "Would?",
+        "artist_type": "group"
     },
     {
         "card_number": "00024",
@@ -231,7 +247,8 @@
         "artists": [
             "Elvis Presley"
         ],
-        "title": "Hound Dog"
+        "title": "Hound Dog",
+        "artist_type": "solo"
     },
     {
         "card_number": "00027",
@@ -240,7 +257,8 @@
         "artists": [
             "Rammstein"
         ],
-        "title": "Deutschland"
+        "title": "Deutschland",
+        "artist_type": "group"
     },
     {
         "card_number": "00028",
@@ -258,7 +276,8 @@
         "artists": [
             "Bachman-Turner Overdrive"
         ],
-        "title": "You Ain't Seen Nothing Yet"
+        "title": "You Ain't Seen Nothing Yet",
+        "artist_type": "group"
     },
     {
         "card_number": "00030",
@@ -267,7 +286,8 @@
         "artists": [
             "INXS"
         ],
-        "title": "Never Tear Us Apart"
+        "title": "Never Tear Us Apart",
+        "artist_type": "group"
     },
     {
         "card_number": "00031",
@@ -285,7 +305,8 @@
         "artists": [
             "Iron Maiden"
         ],
-        "title": "Fear of the Dark - 2015 Remaster"
+        "title": "Fear of the Dark - 2015 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00033",
@@ -312,7 +333,8 @@
         "artists": [
             "Muse"
         ],
-        "title": "Uprising"
+        "title": "Uprising",
+        "artist_type": "group"
     },
     {
         "card_number": "00036",
@@ -330,7 +352,8 @@
         "artists": [
             "Fall Out Boy"
         ],
-        "title": "Sugar, We're Goin Down"
+        "title": "Sugar, We're Goin Down",
+        "artist_type": "group"
     },
     {
         "card_number": "00038",
@@ -339,7 +362,8 @@
         "artists": [
             "Van Halen"
         ],
-        "title": "Runnin' with the Devil"
+        "title": "Runnin' with the Devil",
+        "artist_type": "group"
     },
     {
         "card_number": "00039",
@@ -348,7 +372,8 @@
         "artists": [
             "Bon Jovi"
         ],
-        "title": "You Give Love A Bad Name"
+        "title": "You Give Love A Bad Name",
+        "artist_type": "group"
     },
     {
         "card_number": "00040",
@@ -366,7 +391,8 @@
         "artists": [
             "Alanis Morissette"
         ],
-        "title": "Ironic"
+        "title": "Ironic",
+        "artist_type": "solo"
     },
     {
         "card_number": "00042",
@@ -375,7 +401,8 @@
         "artists": [
             "Bruce Springsteen"
         ],
-        "title": "Born in the U.S.A."
+        "title": "Born in the U.S.A.",
+        "artist_type": "solo"
     },
     {
         "card_number": "00043",
@@ -384,7 +411,8 @@
         "artists": [
             "Free"
         ],
-        "title": "All Right Now"
+        "title": "All Right Now",
+        "artist_type": "group"
     },
     {
         "card_number": "00044",
@@ -402,7 +430,8 @@
         "artists": [
             "The Scene"
         ],
-        "title": "Iedereen Is Van De Wereld"
+        "title": "Iedereen Is Van De Wereld",
+        "artist_type": "group"
     },
     {
         "card_number": "00046",
@@ -411,7 +440,8 @@
         "artists": [
             "Ozzy Osbourne"
         ],
-        "title": "Crazy Train"
+        "title": "Crazy Train",
+        "artist_type": "solo"
     },
     {
         "card_number": "00047",
@@ -420,7 +450,8 @@
         "artists": [
             "The Beatles"
         ],
-        "title": "She Loves You - Remastered 2009"
+        "title": "She Loves You - Remastered 2009",
+        "artist_type": "group"
     },
     {
         "card_number": "00048",
@@ -429,7 +460,8 @@
         "artists": [
             "Sheryl Crow"
         ],
-        "title": "If It Makes You Happy"
+        "title": "If It Makes You Happy",
+        "artist_type": "solo"
     },
     {
         "card_number": "00049",
@@ -447,7 +479,8 @@
         "artists": [
             "Chuck Berry"
         ],
-        "title": "Roll Over Beethoven"
+        "title": "Roll Over Beethoven",
+        "artist_type": "solo"
     },
     {
         "card_number": "00051",
@@ -465,7 +498,8 @@
         "artists": [
             "Eddie Cochran"
         ],
-        "title": "C\u2019Mon Everybody"
+        "title": "C’Mon Everybody",
+        "artist_type": "solo"
     },
     {
         "card_number": "00053",
@@ -474,7 +508,8 @@
         "artists": [
             "Queen"
         ],
-        "title": "I Want To Break Free"
+        "title": "I Want To Break Free",
+        "artist_type": "group"
     },
     {
         "card_number": "00054",
@@ -492,7 +527,8 @@
         "artists": [
             "Led Zeppelin"
         ],
-        "title": "Whole Lotta Love - 1990 Remaster"
+        "title": "Whole Lotta Love - 1990 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00056",
@@ -501,7 +537,8 @@
         "artists": [
             "Ramones"
         ],
-        "title": "Blitzkrieg Bop"
+        "title": "Blitzkrieg Bop",
+        "artist_type": "group"
     },
     {
         "card_number": "00057",
@@ -510,7 +547,8 @@
         "artists": [
             "Avenged Sevenfold"
         ],
-        "title": "Nightmare"
+        "title": "Nightmare",
+        "artist_type": "group"
     },
     {
         "card_number": "00058",
@@ -519,7 +557,8 @@
         "artists": [
             "mgk"
         ],
-        "title": "bloody valentine"
+        "title": "bloody valentine",
+        "artist_type": "solo"
     },
     {
         "card_number": "00059",
@@ -528,7 +567,8 @@
         "artists": [
             "Guns N' Roses"
         ],
-        "title": "November Rain"
+        "title": "November Rain",
+        "artist_type": "group"
     },
     {
         "card_number": "00060",
@@ -537,7 +577,8 @@
         "artists": [
             "Alannah Myles"
         ],
-        "title": "Black Velvet"
+        "title": "Black Velvet",
+        "artist_type": "solo"
     },
     {
         "card_number": "00061",
@@ -546,7 +587,8 @@
         "artists": [
             "Limp Bizkit"
         ],
-        "title": "Rollin' (Air Raid Vehicle)"
+        "title": "Rollin' (Air Raid Vehicle)",
+        "artist_type": "group"
     },
     {
         "card_number": "00062",
@@ -555,7 +597,8 @@
         "artists": [
             "Heart"
         ],
-        "title": "Crazy On You"
+        "title": "Crazy On You",
+        "artist_type": "group"
     },
     {
         "card_number": "00063",
@@ -573,7 +616,8 @@
         "artists": [
             "Nickelback"
         ],
-        "title": "San Quentin"
+        "title": "San Quentin",
+        "artist_type": "group"
     },
     {
         "card_number": "00065",
@@ -591,7 +635,8 @@
         "artists": [
             "T. Rex"
         ],
-        "title": "Get It On"
+        "title": "Get It On",
+        "artist_type": "group"
     },
     {
         "card_number": "00067",
@@ -609,7 +654,8 @@
         "artists": [
             "Garbage"
         ],
-        "title": "Stupid Girl"
+        "title": "Stupid Girl",
+        "artist_type": "group"
     },
     {
         "card_number": "00069",
@@ -627,7 +673,8 @@
         "artists": [
             "System Of A Down"
         ],
-        "title": "Chop Suey!"
+        "title": "Chop Suey!",
+        "artist_type": "group"
     },
     {
         "card_number": "00071",
@@ -636,7 +683,8 @@
         "artists": [
             "Evanescence"
         ],
-        "title": "Bring Me To Life"
+        "title": "Bring Me To Life",
+        "artist_type": "group"
     },
     {
         "card_number": "00072",
@@ -645,7 +693,8 @@
         "artists": [
             "The Band"
         ],
-        "title": "The Weight"
+        "title": "The Weight",
+        "artist_type": "group"
     },
     {
         "card_number": "00073",
@@ -654,7 +703,8 @@
         "artists": [
             "Shinedown"
         ],
-        "title": "DEVIL"
+        "title": "DEVIL",
+        "artist_type": "group"
     },
     {
         "card_number": "00074",
@@ -663,7 +713,8 @@
         "artists": [
             "Stone Temple Pilots"
         ],
-        "title": "Plush"
+        "title": "Plush",
+        "artist_type": "group"
     },
     {
         "card_number": "00075",
@@ -681,7 +732,8 @@
         "artists": [
             "Green Day"
         ],
-        "title": "American Idiot"
+        "title": "American Idiot",
+        "artist_type": "group"
     },
     {
         "card_number": "00077",
@@ -699,7 +751,8 @@
         "artists": [
             "Sum 41"
         ],
-        "title": "In Too Deep"
+        "title": "In Too Deep",
+        "artist_type": "group"
     },
     {
         "card_number": "00079",
@@ -708,7 +761,8 @@
         "artists": [
             "Lordi"
         ],
-        "title": "Hard Rock Hallelujah"
+        "title": "Hard Rock Hallelujah",
+        "artist_type": "group"
     },
     {
         "card_number": "00080",
@@ -726,7 +780,8 @@
         "artists": [
             "The Hives"
         ],
-        "title": "Tick Tick Boom"
+        "title": "Tick Tick Boom",
+        "artist_type": "group"
     },
     {
         "card_number": "00082",
@@ -735,7 +790,8 @@
         "artists": [
             "David Bowie"
         ],
-        "title": "Rebel Rebel (Original Single Mix) - 2019 Remaster"
+        "title": "Rebel Rebel (Original Single Mix) - 2019 Remaster",
+        "artist_type": "solo"
     },
     {
         "card_number": "00083",
@@ -744,7 +800,8 @@
         "artists": [
             "3 Doors Down"
         ],
-        "title": "Kryptonite"
+        "title": "Kryptonite",
+        "artist_type": "group"
     },
     {
         "card_number": "00084",
@@ -753,7 +810,8 @@
         "artists": [
             "Bush"
         ],
-        "title": "Glycerine - Remastered 2014"
+        "title": "Glycerine - Remastered 2014",
+        "artist_type": "group"
     },
     {
         "card_number": "00085",
@@ -762,7 +820,8 @@
         "artists": [
             "Uriah Heep"
         ],
-        "title": "Easy Livin'"
+        "title": "Easy Livin'",
+        "artist_type": "group"
     },
     {
         "card_number": "00086",
@@ -780,7 +839,8 @@
         "artists": [
             "ZZ Top"
         ],
-        "title": "Gimme All Your Lovin'"
+        "title": "Gimme All Your Lovin'",
+        "artist_type": "group"
     },
     {
         "card_number": "00088",
@@ -789,7 +849,8 @@
         "artists": [
             "Dion"
         ],
-        "title": "Runaround Sue"
+        "title": "Runaround Sue",
+        "artist_type": "solo"
     },
     {
         "card_number": "00089",
@@ -807,7 +868,8 @@
         "artists": [
             "Black Sabbath"
         ],
-        "title": "Paranoid"
+        "title": "Paranoid",
+        "artist_type": "group"
     },
     {
         "card_number": "00091",
@@ -816,7 +878,8 @@
         "artists": [
             "The Goo Goo Dolls"
         ],
-        "title": "Iris"
+        "title": "Iris",
+        "artist_type": "group"
     },
     {
         "card_number": "00092",
@@ -835,7 +898,8 @@
             "Buddy Holly",
             "The Crickets"
         ],
-        "title": "Peggy Sue"
+        "title": "Peggy Sue",
+        "artist_type": "solo"
     },
     {
         "card_number": "00094",
@@ -853,7 +917,8 @@
         "artists": [
             "Kings of Leon"
         ],
-        "title": "Sex on Fire"
+        "title": "Sex on Fire",
+        "artist_type": "group"
     },
     {
         "card_number": "00096",
@@ -862,7 +927,8 @@
         "artists": [
             "Pop Evil"
         ],
-        "title": "Footsteps"
+        "title": "Footsteps",
+        "artist_type": "group"
     },
     {
         "card_number": "00097",
@@ -871,7 +937,8 @@
         "artists": [
             "Franz Ferdinand"
         ],
-        "title": "Take Me Out"
+        "title": "Take Me Out",
+        "artist_type": "group"
     },
     {
         "card_number": "00098",
@@ -880,7 +947,8 @@
         "artists": [
             "Everlast"
         ],
-        "title": "What It's Like"
+        "title": "What It's Like",
+        "artist_type": "solo"
     },
     {
         "card_number": "00099",
@@ -916,7 +984,8 @@
         "artists": [
             "Red Hot Chili Peppers"
         ],
-        "title": "Californication"
+        "title": "Californication",
+        "artist_type": "group"
     },
     {
         "card_number": "00103",
@@ -925,7 +994,8 @@
         "artists": [
             "Nothing But Thieves"
         ],
-        "title": "Amsterdam"
+        "title": "Amsterdam",
+        "artist_type": "group"
     },
     {
         "card_number": "00104",
@@ -934,7 +1004,8 @@
         "artists": [
             "The Killers"
         ],
-        "title": "Mr. Brightside"
+        "title": "Mr. Brightside",
+        "artist_type": "group"
     },
     {
         "card_number": "00105",
@@ -943,7 +1014,8 @@
         "artists": [
             "R.E.M."
         ],
-        "title": "Losing My Religion"
+        "title": "Losing My Religion",
+        "artist_type": "group"
     },
     {
         "card_number": "00106",
@@ -961,7 +1033,8 @@
         "artists": [
             "Foo Fighters"
         ],
-        "title": "Everlong"
+        "title": "Everlong",
+        "artist_type": "group"
     },
     {
         "card_number": "00108",
@@ -970,7 +1043,8 @@
         "artists": [
             "The White Stripes"
         ],
-        "title": "Seven Nation Army"
+        "title": "Seven Nation Army",
+        "artist_type": "group"
     },
     {
         "card_number": "00109",
@@ -979,7 +1053,8 @@
         "artists": [
             "Metallica"
         ],
-        "title": "Enter Sandman"
+        "title": "Enter Sandman",
+        "artist_type": "group"
     },
     {
         "card_number": "00110",
@@ -988,7 +1063,8 @@
         "artists": [
             "Jerry Lee Lewis"
         ],
-        "title": "Whole Lotta Shakin' Going On - Remastered 2022"
+        "title": "Whole Lotta Shakin' Going On - Remastered 2022",
+        "artist_type": "solo"
     },
     {
         "card_number": "00111",
@@ -997,7 +1073,8 @@
         "artists": [
             "Alice Cooper"
         ],
-        "title": "School's Out"
+        "title": "School's Out",
+        "artist_type": "group"
     },
     {
         "card_number": "00112",
@@ -1015,7 +1092,8 @@
         "artists": [
             "Bastille"
         ],
-        "title": "Pompeii"
+        "title": "Pompeii",
+        "artist_type": "group"
     },
     {
         "card_number": "00114",
@@ -1033,7 +1111,8 @@
         "artists": [
             "Bullet For My Valentine"
         ],
-        "title": "Your Betrayal"
+        "title": "Your Betrayal",
+        "artist_type": "group"
     },
     {
         "card_number": "00116",
@@ -1042,7 +1121,8 @@
         "artists": [
             "Steppenwolf"
         ],
-        "title": "Magic Carpet Ride"
+        "title": "Magic Carpet Ride",
+        "artist_type": "group"
     },
     {
         "card_number": "00117",
@@ -1051,7 +1131,8 @@
         "artists": [
             "Queens of the Stone Age"
         ],
-        "title": "No One Knows"
+        "title": "No One Knows",
+        "artist_type": "group"
     },
     {
         "card_number": "00118",
@@ -1078,7 +1159,8 @@
         "artists": [
             "Survivor"
         ],
-        "title": "Burning Heart - From \"Rocky IV\" Soundtrack"
+        "title": "Burning Heart - From \"Rocky IV\" Soundtrack",
+        "artist_type": "group"
     },
     {
         "card_number": "00121",
@@ -1087,7 +1169,8 @@
         "artists": [
             "The Presidents Of The United States Of America"
         ],
-        "title": "Peaches"
+        "title": "Peaches",
+        "artist_type": "group"
     },
     {
         "card_number": "00122",
@@ -1096,7 +1179,8 @@
         "artists": [
             "Stevie Nicks"
         ],
-        "title": "Edge of Seventeen"
+        "title": "Edge of Seventeen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00123",
@@ -1123,7 +1207,8 @@
         "artists": [
             "blink-182"
         ],
-        "title": "What's My Age Again?"
+        "title": "What's My Age Again?",
+        "artist_type": "group"
     },
     {
         "card_number": "00126",
@@ -1132,7 +1217,8 @@
         "artists": [
             "Scorpions"
         ],
-        "title": "Wind Of Change"
+        "title": "Wind Of Change",
+        "artist_type": "group"
     },
     {
         "card_number": "00127",
@@ -1141,7 +1227,8 @@
         "artists": [
             "Booker T. & the M.G.'s"
         ],
-        "title": "Green Onions"
+        "title": "Green Onions",
+        "artist_type": "group"
     },
     {
         "card_number": "00128",
@@ -1150,7 +1237,8 @@
         "artists": [
             "The Animals"
         ],
-        "title": "Don't Let Me Be Misunderstood"
+        "title": "Don't Let Me Be Misunderstood",
+        "artist_type": "group"
     },
     {
         "card_number": "00129",
@@ -1159,7 +1247,8 @@
         "artists": [
             "Gossip"
         ],
-        "title": "Heavy Cross"
+        "title": "Heavy Cross",
+        "artist_type": "group"
     },
     {
         "card_number": "00130",
@@ -1186,7 +1275,8 @@
         "artists": [
             "The Kinks"
         ],
-        "title": "You Really Got Me"
+        "title": "You Really Got Me",
+        "artist_type": "group"
     },
     {
         "card_number": "00133",
@@ -1195,7 +1285,8 @@
         "artists": [
             "Halestorm"
         ],
-        "title": "I Miss the Misery"
+        "title": "I Miss the Misery",
+        "artist_type": "group"
     },
     {
         "card_number": "00134",
@@ -1204,7 +1295,8 @@
         "artists": [
             "The Who"
         ],
-        "title": "My Generation"
+        "title": "My Generation",
+        "artist_type": "group"
     },
     {
         "card_number": "00135",
@@ -1222,7 +1314,8 @@
         "artists": [
             "U2"
         ],
-        "title": "Atomic City"
+        "title": "Atomic City",
+        "artist_type": "group"
     },
     {
         "card_number": "00137",
@@ -1231,7 +1324,8 @@
         "artists": [
             "Nirvana"
         ],
-        "title": "Lithium"
+        "title": "Lithium",
+        "artist_type": "group"
     },
     {
         "card_number": "00138",
@@ -1240,7 +1334,8 @@
         "artists": [
             "Status Quo"
         ],
-        "title": "Whatever You Want"
+        "title": "Whatever You Want",
+        "artist_type": "group"
     },
     {
         "card_number": "00139",
@@ -1249,7 +1344,8 @@
         "artists": [
             "Linkin Park"
         ],
-        "title": "In the End"
+        "title": "In the End",
+        "artist_type": "group"
     },
     {
         "card_number": "00140",
@@ -1258,14 +1354,15 @@
         "artists": [
             "The Black Keys"
         ],
-        "title": "Lonely Boy"
+        "title": "Lonely Boy",
+        "artist_type": "group"
     },
     {
         "card_number": "00141",
         "spotify": "4pt5fDVTg5GhEvEtlz9dKk",
         "album": "Teatro d'ira - Vol. I",
         "artists": [
-            "M\u00e5neskin"
+            "Måneskin"
         ],
         "title": "I WANNA BE YOUR SLAVE"
     },
@@ -1285,7 +1382,8 @@
         "artists": [
             "Hozier"
         ],
-        "title": "Too Sweet"
+        "title": "Too Sweet",
+        "artist_type": "solo"
     },
     {
         "card_number": "00144",
@@ -1303,7 +1401,8 @@
         "artists": [
             "Fleetwood Mac"
         ],
-        "title": "Go Your Own Way - 2004 Remaster"
+        "title": "Go Your Own Way - 2004 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00146",
@@ -1319,9 +1418,10 @@
         "spotify": "3CIOopLwvyMvXk97ZEksKO",
         "album": "Ace of Spades (Expanded Edition)",
         "artists": [
-            "Mot\u00f6rhead"
+            "Motörhead"
         ],
-        "title": "Ace of Spades"
+        "title": "Ace of Spades",
+        "artist_type": "group"
     },
     {
         "card_number": "00148",
@@ -1330,7 +1430,8 @@
         "artists": [
             "Bill Haley & His Comets"
         ],
-        "title": "Shake, Rattle And Roll - Single Version"
+        "title": "Shake, Rattle And Roll - Single Version",
+        "artist_type": "group"
     },
     {
         "card_number": "00149",
@@ -1339,7 +1440,8 @@
         "artists": [
             "Deep Purple"
         ],
-        "title": "Smoke on the Water"
+        "title": "Smoke on the Water",
+        "artist_type": "group"
     },
     {
         "card_number": "00150",
@@ -1348,7 +1450,8 @@
         "artists": [
             "The Rolling Stones"
         ],
-        "title": "(I Can't Get No) Satisfaction - Mono"
+        "title": "(I Can't Get No) Satisfaction - Mono",
+        "artist_type": "group"
     },
     {
         "card_number": "00151",
@@ -1357,7 +1460,8 @@
         "artists": [
             "Pat Benatar"
         ],
-        "title": "Love Is A Battlefield"
+        "title": "Love Is A Battlefield",
+        "artist_type": "solo"
     },
     {
         "card_number": "00152",
@@ -1366,7 +1470,8 @@
         "artists": [
             "Joan Jett & the Blackhearts"
         ],
-        "title": "I Love Rock 'N Roll"
+        "title": "I Love Rock 'N Roll",
+        "artist_type": "group"
     },
     {
         "card_number": "00153",
@@ -1375,7 +1480,8 @@
         "artists": [
             "Avril Lavigne"
         ],
-        "title": "Complicated"
+        "title": "Complicated",
+        "artist_type": "solo"
     },
     {
         "card_number": "00154",
@@ -1384,6 +1490,7 @@
         "artists": [
             "Slipknot"
         ],
-        "title": "Duality"
+        "title": "Duality",
+        "artist_type": "group"
     }
 ]

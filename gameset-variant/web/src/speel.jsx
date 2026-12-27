@@ -21,6 +21,7 @@ import {
   createGame,
   dealEras,
   dealStart,
+  finishBingo,
   finishTurn,
   judgeTask,
   placeMicCard,
@@ -33,6 +34,8 @@ import {
   usesTeams,
   usesTimeline,
 } from './game.js';
+import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, spin } from './bingo.js';
+import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall } from './bingo.jsx';
 import { EditionTile, editionName } from './editions.jsx';
 import { readMeta, useSync, writeMeta } from './sync.js';
 import { Celebration, useCelebration } from './fireworks.jsx';
@@ -76,7 +79,7 @@ function useCards(sku) {
       .then((g) => {
         if (off) return;
         setYears(g.years);
-        setSongs(new Map(parseSongsJson(JSON.stringify(g.cards), sku).songs.filter((s) => s.cardNumber).map((s) => [s.cardNumber, s])));
+        setSongs(new Map(parseSongsJson(JSON.stringify(g.cards), sku).songs.filter((s) => s.cardNumber).map((s) => [s.cardNumber, { ...s, artistType: g.types?.[s.spotifyId] }])));
       })
       .catch((e) => !off && setError(e.message));
     return () => {
@@ -335,8 +338,10 @@ function Setup({ sku, hasGame, onBack, onStart }) {
   const [mode, setMode] = useState(MODES[last.mode] ? last.mode : 'timeline');
   const [people, setPeople] = useState(Array.isArray(last.names) && last.names.length ? last.names : ['', '']);
   const [teams, setTeams] = useState(Array.isArray(last.teams) && last.teams.length > 1 ? last.teams : ['', '']);
-  const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, mic: 8, generations: 10, ...last.goals });
+  const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, mic: 8, generations: 10, ...last.goals, bingo: 1 });
   const [micType, setMicType] = useState(last.micType || 'virtual');
+  const [level, setLevel] = useState(LEVELS[last.level] ? last.level : 'easy');
+  const isBingo = mode === 'bingo';
   const isMic = mode === 'mic';
   const isEras = mode === 'generations';
   const isTeams = usesTeams(mode);
@@ -364,8 +369,8 @@ function Setup({ sku, hasGame, onBack, onStart }) {
   function start(e) {
     e.preventDefault();
     if (mode !== 'free' && hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
-    save(SETUP, { mode, names: people, teams, goals, micType, eras: isEras ? eras : chosen });
-    onStart({ mode, names, goal, micType, eras });
+    save(SETUP, { mode, names: people, teams, goals, micType, level, eras: isEras ? eras : chosen });
+    onStart({ mode, names, goal, micType, eras, level });
   }
 
   return (
@@ -403,6 +408,20 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                 <p className="muted small">
                   {micType === 'virtual' ? 'De app kiest willekeurig een team en een kleur.' : 'Jullie geven elke keer aan wie hem ving en welke kleur hij kreeg.'}
                 </p>
+              </fieldset>
+            )}
+            {isBingo && (
+              <fieldset>
+                <legend>Hoe moeilijk?</legend>
+                <div className="choices two">
+                  {Object.entries(LEVELS).map(([k, l]) => (
+                    <button key={k} type="button" aria-pressed={level === k} onClick={() => setLevel(k)}>
+                      {l.name}
+                    </button>
+                  ))}
+                </div>
+                <BingoLegend level={level} />
+                <p className="muted small">Iedereen vult zijn antwoord in op zijn eigen telefoon of op dit toestel; de app kijkt het na. Op papier kan ook. Wie als eerste een volle rij, kolom of diagonaal heeft, wint.</p>
               </fieldset>
             )}
             <fieldset>
@@ -457,16 +476,18 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                 </div>
               ))}
             </fieldset>
-            <fieldset>
-              <legend>{usesTimeline(mode) ? 'Wie wint? Eerste met een tijdlijn van' : 'Wie wint? Eerste met'}</legend>
-              <div className="choices">
-                {(isMic ? [5, 8, 10, null] : [5, 10, 15, null]).map((g) => (
-                  <button key={g ?? 'geen'} type="button" aria-pressed={goal === g} onClick={() => setGoals({ ...goals, [mode]: g })}>
-                    {g ?? 'Geen limiet'}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            {!isBingo && (
+              <fieldset>
+                <legend>{usesTimeline(mode) ? 'Wie wint? Eerste met een tijdlijn van' : 'Wie wint? Eerste met'}</legend>
+                <div className="choices">
+                  {(isMic ? [5, 8, 10, null] : [5, 10, 15, null]).map((g) => (
+                    <button key={g ?? 'geen'} type="button" aria-pressed={goal === g} onClick={() => setGoals({ ...goals, [mode]: g })}>
+                      {g ?? 'Geen limiet'}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            )}
           </>
         )}
         <footer>
@@ -775,7 +796,7 @@ function MicTask({ game, song }) {
             <strong>{song.name}</strong>
             <span>
               {song.artist}
-              {game.mic.color === 'green' && song.artists?.length > 1 && ' (groep: meerdere artiesten)'}
+              {game.mic.color === 'green' && artistTypeText(song) && ` (${artistTypeText(song).toLowerCase()})`}
             </span>
           </>
         ) : (
@@ -795,11 +816,14 @@ const EraTag = ({ era }) => (
   </em>
 );
 
-const winnerDetail = (game) => `${usesTimeline(game.mode) ? 'Kaarten op de tijdlijn' : 'Geraden nummers'}: ${scoreOf(game, game.players[game.winner])}`;
+const goalText = (game) => (!game.goal ? '' : game.mode === 'bingo' ? '1 volle lijn' : `tot ${game.goal}`);
+const names = (game, list) => list.map((i) => game.players[i].name).join(', ').replace(/, ([^,]*)$/, ' en $1');
+
+const winnerDetail = (game) => `${usesTimeline(game.mode) ? 'Kaarten op de tijdlijn' : game.mode === 'bingo' ? 'Bingo! Kruisjes op de kaart' : 'Geraden nummers'}: ${scoreOf(game, game.players[game.winner])}`;
 
 /** Groot scorebord voor een tweede toestel: kijkt live mee, verandert niets. */
 function Board({ initial, onBack }) {
-  const [game, , status] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
   const [party, endParty] = useCelebration(game.winner);
   const { songs, years, lookup } = useCards(game.sku);
   const song = game.winner === null && game.dealt ? songs?.get(game.deck.order[game.deck.pos]) : null;
@@ -810,7 +834,9 @@ function Board({ initial, onBack }) {
   const year = song ? years[song.spotifyId] : undefined;
   const withTimeline = usesTimeline(game.mode);
   const active = activePlayer(game);
+  const bingo = game.mode === 'bingo';
   const waiting = game.mode === 'mic' && !game.mic;
+  const answers = bingo && game.cat ? answersOf(game, sent) : {};
   const to = game.revealed && withTimeline ? receiver(game) : null;
   const color = game.mode === 'mic' && game.mic && !game.revealed && !game.placing ? MIC_COLORS[game.mic.color] : null;
   const name = game.players[active].name;
@@ -825,11 +851,17 @@ function Board({ initial, onBack }) {
           <strong>{MODES[game.mode].name}</strong>
           <CodeButton code={game.code} status={status} />
         </div>
-        <span className="muted">{game.goal ? `Tot ${game.goal}` : ''}</span>
+        <span className="muted">{goalText(game)}</span>
       </header>
       <h1 className="turn">
         {game.winner !== null
           ? `${game.players[game.winner].name} wint!`
+          : bingo
+            ? game.revealed
+              ? 'Wie had het goed?'
+              : game.cat
+                ? 'Wat denken jullie?'
+                : `${name} draait aan de discobal`
           : game.revealed
             ? to !== null
               ? `De kaart gaat naar ${game.players[to].name}`
@@ -840,16 +872,26 @@ function Board({ initial, onBack }) {
               ? 'Wie herkent dit nummer?'
               : `${name} is aan de beurt`}
       </h1>
+      {game.duel && <p className="turn muted">Beslissingsronde: {names(game, game.duel)}</p>}
       <div className="board-body">
         {song && (
           <div className="board-card">
             {game.revealed || game.placing ? (
               <Solution song={song} year={year} hideYear={!game.revealed} />
+            ) : bingo && !game.cat ? (
+              <DiscoBall />
             ) : (
               <div className="face front">
                 <Qr link={hitsterLink(song)} />
               </div>
             )}
+            {bingo && game.cat && (
+              <BingoTask
+                cat={catsOf(game)[game.cat]}
+                answer={game.revealed && (Number.isFinite(year) || !catsOf(game)[game.cat].year) ? answerText(game.cat, catsOf(game)[game.cat], song, year) : undefined}
+              />
+            )}
+            {bingo && game.startedAt && !game.revealed && <Countdown startedAt={game.startedAt} />}
             {color && (
               <div className="task" style={{ background: color.css }}>
                 <span>{color.name}</span>
@@ -858,18 +900,20 @@ function Board({ initial, onBack }) {
             )}
           </div>
         )}
-        <ol className="board-players">
+        <ol className={`board-players ${bingo ? 'cards' : ''}`}>
           {game.players.map((p, i) => (
-            <li key={i} className={game.winner === i || (game.revealed && i === to) ? 'got' : game.winner === null && !game.revealed && !waiting && i === active ? 'on' : ''}>
+            <li key={i} className={game.winner === i || (game.revealed && (bingo ? i in game.right : i === to)) ? 'got' : game.winner === null && !game.revealed && !waiting && i === active ? 'on' : ''}>
               <div>
                 <span>
                   {game.tries.some((t) => t.player === i) && '✕ '}
                   {p.name}
+                  {answers[i] && <small className="board-answer">{game.revealed ? showAnswer(game.cat, answers[i]) : '✓ antwoord binnen'}</small>}
                   {p.era && <EraTag era={p.era} />}
                 </span>
                 <strong>{scoreOf(game, p)}</strong>
               </div>
               {withTimeline && <Timeline cards={p.timeline} />}
+              {bingo && <BingoCard game={game} player={p} chosen={game.right[i] ?? null} />}
             </li>
           ))}
         </ol>
@@ -879,7 +923,7 @@ function Board({ initial, onBack }) {
 }
 
 function Play({ initial, host, onBack, onNew, onChange }) {
-  const [game, setGame, status] = useSync(initial);
+  const [game, setGame, status, sent] = useSync(initial);
   const [party, endParty] = useCelebration(game.winner);
   const [peek, setPeek] = useState(null); // speler waarvan de kaarten openstaan
   const [dealError, setDealError] = useState(false);
@@ -889,6 +933,11 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   const numbers = useMemo(() => (songs ? [...songs.keys()] : []), [songs]);
   const timelineMode = usesTimeline(game.mode);
   const mic = game.mode === 'mic';
+  const bingo = game.mode === 'bingo';
+  const sentNow = useRef(sent);
+  sentNow.current = sent;
+  const answers = bingo && game.cat ? answersOf(game, sent) : {};
+  const cat = bingo && game.cat ? catsOf(game)[game.cat] : null;
   const [flying, setFlying] = useState(null); // worp die nog in de lucht is
   const [pick, setPick] = useState({ team: null, color: null }); // echte microfoon
   const flight = useRef(0);
@@ -946,7 +995,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   const active = activePlayer(game);
   const player = game.players[active];
   const year = song ? years[song.spotifyId] : undefined;
-  const noYear = timelineMode && !game.revealed && year === null;
+  const noYear = (timelineMode || !!cat?.year) && !game.revealed && year === null;
   const to = timelineMode ? receiver(game) : null;
   // Flying Mic: vangen -> opdracht -> leggen. Bij Tijdlijn meteen leggen.
   const catching = mic && !game.revealed && !noYear && !game.mic;
@@ -954,14 +1003,15 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   const canPlace = timelineMode && !game.revealed && !noYear && (!mic || game.placing);
   const patch = (p) => setGame((g) => ({ ...g, ...p }));
 
+  /** De microfoon of de discobal: eerst de animatie, dan de uitkomst. */
   function toss() {
-    const result = throwMic(game);
+    const result = bingo ? { cat: spin(game) } : throwMic(game);
     setFlying(result);
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     flight.current = setTimeout(
       () => {
         setFlying(null);
-        setGame((g) => (g === game ? catchMic(g, result.team, result.color) : g));
+        setGame((g) => (g !== game ? g : bingo ? { ...g, cat: result.cat } : catchMic(g, result.team, result.color)));
       },
       calm ? 600 : 2600,
     );
@@ -982,6 +1032,25 @@ function Play({ initial, host, onBack, onNew, onChange }) {
     setPeek(null);
     setAdjust(false);
     setGame(finishTurn(game, cardOf(song, year), player, numbers));
+    forget(song);
+    window.scrollTo(0, 0);
+  }
+  /** Bingo: kaartje open. Bij een vraag over het jaar moet dat eerst bekend zijn. */
+  async function openCard() {
+    let y = year;
+    if (cat.year) {
+      setChecking(true);
+      y = await lookup(song);
+      setChecking(false);
+      if (!Number.isFinite(y)) return;
+    }
+    // Intussen kan er nog een antwoord zijn binnengekomen; de ronde moet wel dezelfde zijn.
+    setGame((g) => (g.cat && !g.revealed && roundOf(g) === roundOf(game) ? reveal(g, answersOf(g, sentNow.current), song, y) : g));
+    window.scrollTo(0, 0);
+  }
+  function finishRound() {
+    setPeek(null);
+    setGame(finishBingo(game, numbers));
     forget(song);
     window.scrollTo(0, 0);
   }
@@ -1012,9 +1081,9 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   // Bediening met het toetsenbord. De ref houdt de functie actueel.
   const onKey = useRef(null);
   onKey.current = (e) => {
-    if ((e.repeat && e.key === 'Enter') || document.querySelector('.overlay')) return;
+    if (e.target.matches?.('input, select') || (e.repeat && e.key === 'Enter') || document.querySelector('.overlay')) return;
     const placing = song && canPlace && !checking;
-    const guessing = song && !timelineMode && game.revealed;
+    const guessing = song && !timelineMode && !bingo && game.revealed;
     const key = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && key === 'z') undo();
     else if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1039,6 +1108,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   }, []);
 
   const alone = game.players.length === 1;
+  const outcome = cat && game.revealed ? scoreRound(game) : null;
   const wins = to !== null && game.goal !== null && scoreOf(game, game.players[to]) + 1 >= game.goal;
   const tried = game.tries.map((t) => t.player);
   const nameList = tried.map((i) => game.players[i].name).join(', ').replace(/, ([^,]*)$/, ' en $1');
@@ -1055,7 +1125,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           <strong>{MODES[game.mode].name}</strong>
           <span>
             <CodeButton code={game.code} status={status} />
-            {game.goal ? ` tot ${game.goal}` : ''}
+            {game.goal ? ` ${goalText(game)}` : ''}
           </span>
         </div>
         <button
@@ -1075,9 +1145,9 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           <button
             key={i}
             type="button"
-            className={game.winner !== null || game.revealed ? (timelineMode && game.revealed && i === to ? 'got' : '') : i === active && !catching ? 'on' : tried.includes(i) ? 'out' : ''}
-            aria-expanded={timelineMode ? peek === i : undefined}
-            disabled={!timelineMode}
+            className={game.winner !== null || game.revealed ? ((bingo ? i in game.right : timelineMode && i === to) && game.revealed ? 'got' : '') : i === active && !catching ? 'on' : tried.includes(i) ? 'out' : ''}
+            aria-expanded={timelineMode || bingo ? peek === i : undefined}
+            disabled={!timelineMode && !bingo}
             onClick={() => setPeek(peek === i ? null : i)}
           >
             <span className="who">
@@ -1087,7 +1157,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
             </span>
             <strong>
               {scoreOf(game, p)}
-              {game.goal && <em> / {game.goal}</em>}
+              {game.goal && !bingo && <em> / {game.goal}</em>}
             </strong>
             {timelineMode && (
               <span className="mini" aria-hidden>
@@ -1104,7 +1174,8 @@ function Play({ initial, host, onBack, onNew, onChange }) {
 
       {peeked && (
         <section className="peek">
-          <h2>Tijdlijn van {peeked.name}</h2>
+          <h2>{bingo ? 'Bingokaart' : 'Tijdlijn'} van {peeked.name}</h2>
+          {bingo && <BingoCard game={game} player={peeked} />}
           <ol>
             {peeked.timeline.map((c) => (
               <li key={c.n}>
@@ -1142,6 +1213,11 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           <p className="muted">
             {winnerDetail(game)}
           </p>
+          {bingo && (
+            <div className="bingo-cards">
+              <BingoCard game={game} player={game.players[game.winner]} />
+            </div>
+          )}
         </div>
       )}
 
@@ -1149,7 +1225,13 @@ function Play({ initial, host, onBack, onNew, onChange }) {
         <>
           {!(timelineMode && game.revealed) && (
             <h1 className="turn">
-              {catching
+              {bingo
+                ? game.revealed
+                  ? 'Het antwoord'
+                  : cat
+                    ? 'Wat denken jullie?'
+                    : `${player.name} draait aan de discobal`
+                : catching
                 ? 'Wie herkent dit nummer?'
                 : game.placing
                   ? `${player.name} mag de kaart leggen`
@@ -1163,12 +1245,15 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                   {ERAS[player.era].name}, {ERAS[player.era].text}
                 </small>
               )}
+              {game.duel && <small className="era-line">Beslissingsronde: {names(game, game.duel)}</small>}
               {tried.length > 0 && !game.placing && <small>{nameList} had{tried.length > 1 ? 'den' : ''} het fout</small>}
             </h1>
           )}
           <div className="stage">
             {game.revealed || game.placing ? (
               <Solution song={song} year={year} hideYear={!game.revealed} />
+            ) : bingo && !cat ? (
+              <DiscoBall spinning={!!flying} />
             ) : (
               <div className="face front">
                 <Qr link={hitsterLink(song)} />
@@ -1183,6 +1268,19 @@ function Play({ initial, host, onBack, onNew, onChange }) {
 
       {song && (
         <>
+          {cat && !game.revealed && !noYear && (
+            <section className="place bingo-ask">
+              <BingoTask cat={cat} />
+              {game.startedAt && <Countdown startedAt={game.startedAt} />}
+              <AnswerList key={roundOf(game)} game={game} answers={answers} onType={(i, v) => setGame((g) => ({ ...g, typed: { ...g.typed, [i]: v } }))} />
+            </section>
+          )}
+          {cat && game.revealed && (
+            <div className="place bingo-ask bingo-check">
+              <BingoTask cat={cat} answer={answerText(game.cat, cat, song, year)} />
+              <BingoMarks game={game} setGame={setGame} answers={answers} />
+            </div>
+          )}
           {catching && <MicCatch game={game} flying={flying} pick={pick} onPick={setPick} />}
           {judging && <MicTask key={active} game={game} song={song} />}
           {canPlace && (
@@ -1231,7 +1329,34 @@ function Play({ initial, host, onBack, onNew, onChange }) {
             </button>
           </div>
         )}
-        {song && !game.revealed && !catching && !judging && (
+        {song && bingo && !game.revealed && !cat && (
+          <button type="button" className="primary" disabled={!!flying} onClick={toss}>
+            {flying ? 'De discobal draait…' : 'Draai aan de discobal'}
+          </button>
+        )}
+        {song && cat && !game.revealed && (
+          <>
+            {!noYear && !game.startedAt && (
+              <button type="button" className="primary" onClick={() => patch({ startedAt: Date.now() })}>
+                Start {SECONDS} seconden
+              </button>
+            )}
+            {!noYear && (
+              <button type="button" className={game.startedAt ? 'primary' : 'secondary'} disabled={checking} onClick={openCard}>
+                {checking ? 'Jaartal wordt opgezocht…' : 'Toon antwoord'}
+              </button>
+            )}
+            <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking} onClick={skip}>
+              Andere kaart
+            </button>
+          </>
+        )}
+        {song && cat && game.revealed && (
+          <button type="button" className="primary" onClick={finishRound}>
+            {outcome.winner !== null ? 'Naar de uitslag' : outcome.duel ? 'Beslissingsronde' : alone ? 'Volgende kaart' : 'Volgende speler'}
+          </button>
+        )}
+        {song && !bingo && !game.revealed && !catching && !judging && (
           <>
             {!noYear && (
               <button
@@ -1250,7 +1375,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
             )}
           </>
         )}
-        {song && game.revealed && !timelineMode && (
+        {song && game.revealed && !timelineMode && !bingo && (
           <div className="pair">
             <button type="button" className="no" onClick={() => finish(null)}>
               Niet geraden
@@ -1269,7 +1394,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           <Keys
             list={[
               ...(canPlace ? [['← →', 'kaartje verplaatsen']] : []),
-              ...(judging
+              ...(bingo ? [['Enter', 'verder']] : judging
                 ? [['J', 'goed'], ['N', 'fout']]
                 : !timelineMode && game.revealed
                   ? [['J', 'geraden'], ['N', 'niet geraden']]
@@ -1279,6 +1404,129 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           />
         )}
       </footer>
+    </main>
+  );
+}
+
+/** Bingo op je eigen telefoon: kies eerst wie je bent. */
+function Seat({ initial, onPlayer, onHost, onBack }) {
+  return (
+    <main className="picker">
+      <h1>Wie ben jij?</h1>
+      <p className="muted">Je ziet dan je eigen bingokaart en vult hier je antwoorden in.</p>
+      <div className="bingo-names seats">
+        {initial.state.players.map((p, i) => (
+          <button key={i} type="button" onClick={() => onPlayer(i)}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <button type="button" className="secondary seat-host" onClick={onHost}>
+        Ik ben de spelleider (spel bedienen)
+      </button>
+      <button type="button" className="link" onClick={onBack}>
+        ‹ Naar alle edities
+      </button>
+    </main>
+  );
+}
+
+function Phone({ initial, player: me, onBack, onSwitch }) {
+  const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const [party, endParty] = useCelebration(game.winner);
+  const { songs, years, lookup } = useCards(game.sku);
+  const [edit, setEdit] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const player = game.players[me];
+  const bingo = game.mode === 'bingo' && !!player;
+  const cat = bingo && game.winner === null && game.cat ? catsOf(game)[game.cat] : null;
+  const round = cat ? roundOf(game) : null;
+  const song = cat && game.revealed ? songs?.get(game.deck.order[game.deck.pos]) : null;
+  useEffect(() => {
+    if (song) lookup(song);
+  }, [song]);
+  useEffect(() => {
+    setEdit(false);
+    setError(null);
+    window.scrollTo(0, 0);
+  }, [round, game.revealed]);
+  if (!bingo)
+    return (
+      <main className="picker">
+        <h1>Er loopt nu geen Bingo</h1>
+        <p className="muted">Zodra de spelleider een nieuw Bingospel begint, doe je weer mee.</p>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Naar alle edities
+        </button>
+      </main>
+    );
+  const mine = cat ? answersOf(game, sent)[me] : null;
+  const joins = answering(game).includes(me);
+  async function send(value) {
+    setBusy(true);
+    setError(null);
+    try {
+      await api.answer(game.code, { player: me, round, value });
+      setEdit(false);
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  }
+  return (
+    <main className="play bingo phone">
+      {party && game.winner !== null && <Celebration name={game.players[game.winner].name} detail={winnerDetail(game)} onClose={endParty} />}
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Edities
+        </button>
+        <div>
+          <strong>{player.name}</strong>
+          <CodeButton code={game.code} status={status} />
+        </div>
+        <button type="button" className="link" onClick={onSwitch}>
+          Wissel
+        </button>
+      </header>
+      <div className="center">
+        <h1 className="turn" aria-live="polite">
+          {game.winner !== null
+            ? `${game.players[game.winner].name} wint!`
+            : !cat
+              ? game.turn === me
+                ? 'Jij mag aan de discobal draaien'
+                : `${game.players[game.turn].name} draait aan de discobal`
+              : !game.revealed
+                ? joins
+                  ? 'Wat denk jij?'
+                  : 'Beslissingsronde'
+                : !joins
+                  ? 'Beslissingsronde'
+                  : me in game.right
+                    ? 'Goed!'
+                    : 'Geen kruisje deze ronde'}
+          {game.duel && <small className="era-line">Beslissingsronde: {names(game, game.duel)}</small>}
+        </h1>
+        {cat && <BingoTask cat={cat} answer={song && (Number.isFinite(years[song.spotifyId]) || !cat.year) ? answerText(game.cat, cat, song, years[song.spotifyId]) : undefined} />}
+        {song && <Solution song={song} year={years[song.spotifyId]} />}
+        {cat && !game.revealed && game.startedAt && <Countdown startedAt={game.startedAt} />}
+        {cat && joins && !game.revealed && (!mine || edit) && <AnswerForm key={round} catKey={game.cat} cat={cat} initial={mine || ''} button={busy ? 'Bezig…' : 'Verstuur'} label="Jouw antwoord" onSend={send} busy={busy} />}
+        {cat && mine && !edit && (
+          <p className="my-answer">
+            Jouw antwoord: <strong>{showAnswer(game.cat, mine)}</strong>
+            {!game.revealed && (
+              <button type="button" className="link" onClick={() => setEdit(true)}>
+                Wijzig
+              </button>
+            )}
+          </p>
+        )}
+        {error && <div className="notice bad">{error}</div>}
+        <div className="bingo-cards">
+          <BingoCard game={game} player={player} chosen={game.right?.[me] ?? null} label="Jouw bingokaart" />
+        </div>
+      </div>
     </main>
   );
 }
@@ -1381,6 +1629,7 @@ function Speel() {
     if (code) return { name: toBoard ? 'reopen' : 'join', code };
     const v = load(VIEW);
     // Een scorebord moet eerst de actuele stand ophalen.
+    if (v?.name === 'phone' || v?.name === 'seat') return { name: 'reopen', code: v.code, as: 'phone', player: v.player };
     return v?.name === 'board' ? { name: 'reopen', code: v.code } : v || { name: 'picker' };
   });
   const go = (v, keepInitial) => {
@@ -1395,7 +1644,7 @@ function Speel() {
   const toPicker = () => go({ name: 'picker' });
   const play = (host = false) => go({ name: 'play', id: Date.now(), host });
 
-  async function start(sku, { mode, names, goal, micType, eras }, code) {
+  async function start(sku, { mode, names, goal, micType, eras, level }, code) {
     if (mode === 'free') return go({ name: 'free', sku });
     try {
       const { cards, years } = await api.gameset(sku);
@@ -1403,7 +1652,7 @@ function Speel() {
       const numbers = songs.map((s) => s.cardNumber);
       let deck = loadDeck(sku, numbers);
       if (deck.pos >= deck.order.length) deck = newDeck(numbers);
-      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType });
+      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType, level });
       if (code) {
         // Zelfde code houden, zodat de andere toestellen vanzelf meegaan.
         writeMeta({ ...readMeta(code), dirty: true });
@@ -1443,8 +1692,13 @@ function Speel() {
     play(true);
   }
 
-  async function join(code, as) {
+  async function join(code, as, player) {
     const r = await api.getGame(code);
+    if ((as === 'play' || as === 'phone') && r.state.mode === 'bingo' && !(as === 'play' && game?.code === r.code)) {
+      if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r });
+      return go({ name: 'seat', code: r.code }, { initial: r });
+    }
+    if (as === 'phone') return toPicker();
     if (as === 'board') return go({ name: 'board', code: r.code }, { initial: r });
     if (game && game.winner === null && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
     writeMeta({ code: r.code, rev: r.rev, dirty: false });
@@ -1453,7 +1707,7 @@ function Speel() {
   }
 
   useEffect(() => {
-    if (view.name === 'reopen') join(view.code, 'board').catch(toPicker);
+    if (view.name === 'reopen') join(view.code, view.as || 'board', view.player).catch(toPicker);
   }, []);
 
   if (view.name === 'reopen') return <p className="muted loading">Laden…</p>;
@@ -1468,6 +1722,16 @@ function Speel() {
       </main>
     );
   if (view.name === 'board') return <Board key={view.code} initial={view.initial} onBack={toPicker} />;
+  if (view.name === 'seat')
+    return (
+      <Seat
+        initial={view.initial}
+        onPlayer={(player) => join(view.code, 'phone', player).catch((e) => alert(e.message))}
+        onHost={() => join(view.code, 'host').catch((e) => alert(e.message))}
+        onBack={toPicker}
+      />
+    );
+  if (view.name === 'phone') return <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} onBack={toPicker} onSwitch={() => join(view.code, 'phone').catch(toPicker)} />;
   if (view.name === 'setup')
     return <Setup sku={view.sku} hasGame={!!game && game.winner === null} onBack={toPicker} onStart={(o) => start(view.sku, o, view.code)} />;
   if (view.name === 'free') return <Free sku={view.sku} onBack={toPicker} />;

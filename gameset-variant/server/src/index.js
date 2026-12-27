@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
 import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
-import { createSharedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { addAnswer, createSharedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
@@ -149,7 +149,7 @@ app.post(
 app.post('/api/years', wrap(async (req, res) => res.json({ changed: storeYears(req.body) })));
 
 // ---------- gedeelde spellen ----------
-const publicGame = ({ code, rev, state }) => ({ code, rev, state });
+const publicGame = ({ code, rev, state, answers }) => ({ code, rev, state, answers: answers || {} });
 const notFound = (res) => res.status(404).json({ error: 'Geen spel gevonden met deze code' });
 
 app.post(
@@ -194,6 +194,17 @@ app.use('/api/admin', admin);
 // Live meekijken (server-sent events).
 const MAX_STREAMS = 500;
 let streams = 0;
+app.post(
+  '/api/games/:code/answer',
+  wrap(async (req, res) => {
+    if (!allow('answer', req, 300, 60_000)) return tooMany(res);
+    const code = normalizeCode(req.params.code);
+    const status = code ? addAnswer(code, req.body) : 404;
+    if (status === 404) return notFound(res);
+    res.status(status).json(status === 200 ? { ok: true } : { error: status === 409 ? 'Te laat, het antwoord is al te zien' : 'Ongeldig antwoord' });
+  }),
+);
+
 app.get('/api/games/:code/events', (req, res) => {
   const code = normalizeCode(req.params.code);
   if (!code) return notFound(res);

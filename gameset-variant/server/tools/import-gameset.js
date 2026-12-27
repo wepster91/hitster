@@ -4,6 +4,7 @@
 //   node tools/import-gameset.js aaaa0029
 import fs from 'node:fs';
 import path from 'node:path';
+import { fillArtistTypes } from '../src/artists.js';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { fetchWithTimeout, sleep } from '../src/util.js';
@@ -56,7 +57,7 @@ const target = path.join(GAMESETS, `${sku}.json`);
 const partial = path.join(DATA, `import-${sku}.json`);
 // Eerder opgehaalde gegevens hergebruiken zolang het om hetzelfde nummer gaat.
 const known = new Map();
-for (const c of [...(read(target) || []), ...(read(partial) || [])]) if (c.title && c.artists?.length) known.set(c.spotify, c);
+for (const c of [...(read(target) || []), ...(read(partial) || [])]) if (c.title && c.artists?.length) known.set(c.spotify, { ...known.get(c.spotify), ...c });
 
 const cards = new Map(); // kaartnummer -> kaart
 const keep = ({ CardNumber, Spotify }, info) =>
@@ -142,7 +143,10 @@ while (missing.length) {
   } else console.log('Typ alleen 1, 2, 3 of 4.');
 }
 input.close();
-write(target, sorted());
+const done = sorted();
+for (const c of done) { const old = known.get(c.spotify)?.artist_type; if (old) c.artist_type = old; }
+fillArtistTypes(done, database); // solo of groep, voor Bingo en Flying Mic
+write(target, done);
 console.log(`\nKlaar: ${cards.size} van ${list.length} kaarten in ${target}`);
 if (missing.length) console.log(`Zonder ${missing.map((c) => c.CardNumber).join(', ')}. Start dit bestand later opnieuw voor dezelfde editie om die alsnog te proberen.`);
 console.log('Ververs de speelpagina om de editie te zien. Jaartallen zoek je op met zoek-jaartallen.bat.');

@@ -6,7 +6,8 @@
         "artists": [
             "Queen"
         ],
-        "title": "Don't Stop Me Now - Remastered 2011"
+        "title": "Don't Stop Me Now - Remastered 2011",
+        "artist_type": "group"
     },
     {
         "card_number": "00002",
@@ -15,7 +16,8 @@
         "artists": [
             "Twenty One Pilots"
         ],
-        "title": "Heathens"
+        "title": "Heathens",
+        "artist_type": "group"
     },
     {
         "card_number": "00003",
@@ -24,7 +26,8 @@
         "artists": [
             "Superbus"
         ],
-        "title": "Lola"
+        "title": "Lola",
+        "artist_type": "group"
     },
     {
         "card_number": "00004",
@@ -33,7 +36,8 @@
         "artists": [
             "Mylène Farmer"
         ],
-        "title": "Désenchantée"
+        "title": "Désenchantée",
+        "artist_type": "solo"
     },
     {
         "card_number": "00005",
@@ -42,7 +46,8 @@
         "artists": [
             "Jul"
         ],
-        "title": "C'est pas des LOL"
+        "title": "C'est pas des LOL",
+        "artist_type": "solo"
     },
     {
         "card_number": "00006",
@@ -51,7 +56,8 @@
         "artists": [
             "Whitney Houston"
         ],
-        "title": "How Will I Know"
+        "title": "How Will I Know",
+        "artist_type": "solo"
     },
     {
         "card_number": "00007",
@@ -60,7 +66,8 @@
         "artists": [
             "R.E.M."
         ],
-        "title": "Losing My Religion"
+        "title": "Losing My Religion",
+        "artist_type": "group"
     },
     {
         "card_number": "00008",
@@ -69,7 +76,8 @@
         "artists": [
             "Lorde"
         ],
-        "title": "Royals"
+        "title": "Royals",
+        "artist_type": "solo"
     },
     {
         "card_number": "00009",
@@ -78,7 +86,8 @@
         "artists": [
             "Green Day"
         ],
-        "title": "American Idiot"
+        "title": "American Idiot",
+        "artist_type": "group"
     },
     {
         "card_number": "00010",
@@ -87,7 +96,8 @@
         "artists": [
             "M83"
         ],
-        "title": "Midnight City"
+        "title": "Midnight City",
+        "artist_type": "group"
     },
     {
         "card_number": "00011",
@@ -96,7 +106,8 @@
         "artists": [
             "Avril Lavigne"
         ],
-        "title": "Sk8er Boi"
+        "title": "Sk8er Boi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00012",
@@ -106,7 +117,8 @@
             "Jeck",
             "Carla"
         ],
-        "title": "M'envoler"
+        "title": "M'envoler",
+        "artist_type": "group"
     },
     {
         "card_number": "00013",
@@ -115,7 +127,8 @@
         "artists": [
             "Hoshi"
         ],
-        "title": "Et même après je t'aimerai"
+        "title": "Et même après je t'aimerai",
+        "artist_type": "solo"
     },
     {
         "card_number": "00014",
@@ -124,7 +137,8 @@
         "artists": [
             "BTS"
         ],
-        "title": "Dynamite"
+        "title": "Dynamite",
+        "artist_type": "group"
     },
     {
         "card_number": "00015",
@@ -134,7 +148,8 @@
             "The Supermen Lovers",
             "Mani Hoffman"
         ],
-        "title": "Starlight"
+        "title": "Starlight",
+        "artist_type": "group"
     },
     {
         "card_number": "00016",
@@ -145,7 +160,8 @@
             "Tyla",
             "Nile Rodgers"
         ],
-        "title": "Talk to Me (feat. Tyla, Nile Rodgers)"
+        "title": "Talk to Me (feat. Tyla, Nile Rodgers)",
+        "artist_type": "group"
     },
     {
         "card_number": "00017",
@@ -154,7 +170,8 @@
         "artists": [
             "Destiny's Child"
         ],
-        "title": "Independent Women, Pt. 1"
+        "title": "Independent Women, Pt. 1",
+        "artist_type": "group"
     },
     {
         "card_number": "00018",
@@ -163,7 +180,8 @@
         "artists": [
             "Patrick Bruel"
         ],
-        "title": "Mon amant de Saint-Jean"
+        "title": "Mon amant de Saint-Jean",
+        "artist_type": "solo"
     },
     {
         "card_number": "00019",
@@ -172,7 +190,8 @@
         "artists": [
             "Slimane"
         ],
-        "title": "Paname"
+        "title": "Paname",
+        "artist_type": "solo"
     },
     {
         "card_number": "00020",
@@ -181,7 +200,8 @@
         "artists": [
             "PNL"
         ],
-        "title": "Le monde ou rien"
+        "title": "Le monde ou rien",
+        "artist_type": "group"
     },
     {
         "card_number": "00021",
@@ -190,7 +210,8 @@
         "artists": [
             "Sliimy"
         ],
-        "title": "Wake Up"
+        "title": "Wake Up",
+        "artist_type": "solo"
     },
     {
         "card_number": "00022",
@@ -199,7 +220,8 @@
         "artists": [
             "Joyce Jonathan"
         ],
-        "title": "Le bonheur"
+        "title": "Le bonheur",
+        "artist_type": "solo"
     },
     {
         "card_number": "00023",
@@ -208,7 +230,8 @@
         "artists": [
             "Lou Bega"
         ],
-        "title": "Mambo No. 5 (a Little Bit of...)"
+        "title": "Mambo No. 5 (a Little Bit of...)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00024",
@@ -217,7 +240,8 @@
         "artists": [
             "Rihanna"
         ],
-        "title": "Love On The Brain"
+        "title": "Love On The Brain",
+        "artist_type": "solo"
     },
     {
         "card_number": "00025",
@@ -226,7 +250,8 @@
         "artists": [
             "Zazie"
         ],
-        "title": "Larsen"
+        "title": "Larsen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00026",
@@ -235,7 +260,8 @@
         "artists": [
             "Alice Cooper"
         ],
-        "title": "Poison"
+        "title": "Poison",
+        "artist_type": "solo"
     },
     {
         "card_number": "00027",
@@ -244,7 +270,8 @@
         "artists": [
             "Florent Pagny"
         ],
-        "title": "Ma liberté de penser"
+        "title": "Ma liberté de penser",
+        "artist_type": "solo"
     },
     {
         "card_number": "00028",
@@ -253,7 +280,8 @@
         "artists": [
             "Bob Dylan"
         ],
-        "title": "Blowin' in the Wind"
+        "title": "Blowin' in the Wind",
+        "artist_type": "solo"
     },
     {
         "card_number": "00029",
@@ -262,7 +290,8 @@
         "artists": [
             "Clara Luciani"
         ],
-        "title": "La grenade"
+        "title": "La grenade",
+        "artist_type": "solo"
     },
     {
         "card_number": "00030",
@@ -271,7 +300,8 @@
         "artists": [
             "Chumbawamba"
         ],
-        "title": "Tubthumping"
+        "title": "Tubthumping",
+        "artist_type": "group"
     },
     {
         "card_number": "00031",
@@ -280,7 +310,8 @@
         "artists": [
             "Jonas Brothers"
         ],
-        "title": "Sucker"
+        "title": "Sucker",
+        "artist_type": "group"
     },
     {
         "card_number": "00032",
@@ -289,7 +320,8 @@
         "artists": [
             "PNL"
         ],
-        "title": "Naha"
+        "title": "Naha",
+        "artist_type": "group"
     },
     {
         "card_number": "00033",
@@ -298,7 +330,8 @@
         "artists": [
             "Pharrell Williams"
         ],
-        "title": "Happy - From \"Despicable Me 2\""
+        "title": "Happy - From \"Despicable Me 2\"",
+        "artist_type": "solo"
     },
     {
         "card_number": "00034",
@@ -307,7 +340,8 @@
         "artists": [
             "Worlds Apart"
         ],
-        "title": "Je Te Donne"
+        "title": "Je Te Donne",
+        "artist_type": "group"
     },
     {
         "card_number": "00035",
@@ -318,7 +352,8 @@
             "Playboi Carti",
             "Madonna"
         ],
-        "title": "Popular (with Playboi Carti & Madonna) - From The Idol Vol. 1 (Music from the HBO Original Series)"
+        "title": "Popular (with Playboi Carti & Madonna) - From The Idol Vol. 1 (Music from the HBO Original Series)",
+        "artist_type": "group"
     },
     {
         "card_number": "00036",
@@ -327,7 +362,8 @@
         "artists": [
             "Niagara"
         ],
-        "title": "J'ai vu"
+        "title": "J'ai vu",
+        "artist_type": "group"
     },
     {
         "card_number": "00037",
@@ -336,7 +372,8 @@
         "artists": [
             "Aya Nakamura"
         ],
-        "title": "SMS"
+        "title": "SMS",
+        "artist_type": "solo"
     },
     {
         "card_number": "00038",
@@ -345,7 +382,8 @@
         "artists": [
             "Georges Brassens"
         ],
-        "title": "Les amoureux des bancs publics"
+        "title": "Les amoureux des bancs publics",
+        "artist_type": "solo"
     },
     {
         "card_number": "00039",
@@ -354,7 +392,8 @@
         "artists": [
             "Kyo"
         ],
-        "title": "Dernière danse"
+        "title": "Dernière danse",
+        "artist_type": "group"
     },
     {
         "card_number": "00040",
@@ -363,7 +402,8 @@
         "artists": [
             "Billie Eilish"
         ],
-        "title": "No Time To Die"
+        "title": "No Time To Die",
+        "artist_type": "solo"
     },
     {
         "card_number": "00041",
@@ -373,7 +413,8 @@
             "Outkast",
             "Sleepy Brown"
         ],
-        "title": "The Way You Move (feat. Sleepy Brown)"
+        "title": "The Way You Move (feat. Sleepy Brown)",
+        "artist_type": "group"
     },
     {
         "card_number": "00042",
@@ -383,7 +424,8 @@
             "Christine and the Queens",
             "DāM-FunK"
         ],
-        "title": "Damn, dis-moi (feat. Dâm-Funk)"
+        "title": "Damn, dis-moi (feat. Dâm-Funk)",
+        "artist_type": "group"
     },
     {
         "card_number": "00043",
@@ -392,7 +434,8 @@
         "artists": [
             "The Chordettes"
         ],
-        "title": "Mr. Sandman"
+        "title": "Mr. Sandman",
+        "artist_type": "group"
     },
     {
         "card_number": "00044",
@@ -403,7 +446,8 @@
             "Nanette Workman",
             "Starmania"
         ],
-        "title": "Quand on arrive en ville - Remasterisé en 2009"
+        "title": "Quand on arrive en ville - Remasterisé en 2009",
+        "artist_type": "group"
     },
     {
         "card_number": "00045",
@@ -412,7 +456,8 @@
         "artists": [
             "Mario"
         ],
-        "title": "Let Me Love You"
+        "title": "Let Me Love You",
+        "artist_type": "solo"
     },
     {
         "card_number": "00046",
@@ -421,7 +466,8 @@
         "artists": [
             "The Beatles"
         ],
-        "title": "Yesterday - Remastered 2009"
+        "title": "Yesterday - Remastered 2009",
+        "artist_type": "group"
     },
     {
         "card_number": "00047",
@@ -430,7 +476,8 @@
         "artists": [
             "The Smashing Pumpkins"
         ],
-        "title": "Bullet With Butterfly Wings - Remastered 2012"
+        "title": "Bullet With Butterfly Wings - Remastered 2012",
+        "artist_type": "group"
     },
     {
         "card_number": "00048",
@@ -439,7 +486,8 @@
         "artists": [
             "Florent Pagny"
         ],
-        "title": "N'importe quoi"
+        "title": "N'importe quoi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00049",
@@ -448,7 +496,8 @@
         "artists": [
             "Kery James"
         ],
-        "title": "Banlieusards"
+        "title": "Banlieusards",
+        "artist_type": "solo"
     },
     {
         "card_number": "00050",
@@ -457,7 +506,8 @@
         "artists": [
             "Calogero"
         ],
-        "title": "En apesanteur - Single Version"
+        "title": "En apesanteur - Single Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00051",
@@ -466,7 +516,8 @@
         "artists": [
             "Prince"
         ],
-        "title": "Kiss"
+        "title": "Kiss",
+        "artist_type": "solo"
     },
     {
         "card_number": "00052",
@@ -475,7 +526,8 @@
         "artists": [
             "Pierre Garnier"
         ],
-        "title": "Ceux qu'on était"
+        "title": "Ceux qu'on était",
+        "artist_type": "solo"
     },
     {
         "card_number": "00053",
@@ -484,7 +536,8 @@
         "artists": [
             "Miley Cyrus"
         ],
-        "title": "Midnight Sky"
+        "title": "Midnight Sky",
+        "artist_type": "solo"
     },
     {
         "card_number": "00054",
@@ -493,7 +546,8 @@
         "artists": [
             "Phil Collins"
         ],
-        "title": "A Groovy Kind of Love"
+        "title": "A Groovy Kind of Love",
+        "artist_type": "solo"
     },
     {
         "card_number": "00055",
@@ -503,7 +557,8 @@
             "Calvin Harris",
             "Dua Lipa"
         ],
-        "title": "One Kiss (with Dua Lipa)"
+        "title": "One Kiss (with Dua Lipa)",
+        "artist_type": "group"
     },
     {
         "card_number": "00056",
@@ -512,7 +567,8 @@
         "artists": [
             "A$AP Rocky"
         ],
-        "title": "DON'T BE DUMB / TRIP BABY"
+        "title": "DON'T BE DUMB / TRIP BABY",
+        "artist_type": "solo"
     },
     {
         "card_number": "00057",
@@ -521,7 +577,8 @@
         "artists": [
             "Eric Clapton"
         ],
-        "title": "Tears in Heaven"
+        "title": "Tears in Heaven",
+        "artist_type": "solo"
     },
     {
         "card_number": "00058",
@@ -530,7 +587,8 @@
         "artists": [
             "Sum 41"
         ],
-        "title": "In Too Deep"
+        "title": "In Too Deep",
+        "artist_type": "group"
     },
     {
         "card_number": "00059",
@@ -539,7 +597,8 @@
         "artists": [
             "Indila"
         ],
-        "title": "Dernière danse"
+        "title": "Dernière danse",
+        "artist_type": "solo"
     },
     {
         "card_number": "00060",
@@ -549,7 +608,8 @@
             "Shakira",
             "Wyclef Jean"
         ],
-        "title": "Hips Don't Lie (feat. Wyclef Jean)"
+        "title": "Hips Don't Lie (feat. Wyclef Jean)",
+        "artist_type": "group"
     },
     {
         "card_number": "00061",
@@ -562,7 +622,8 @@
             "REI AMI",
             "KPop Demon Hunters Cast"
         ],
-        "title": "Golden"
+        "title": "Golden",
+        "artist_type": "group"
     },
     {
         "card_number": "00062",
@@ -571,7 +632,8 @@
         "artists": [
             "Gazo"
         ],
-        "title": "DIE"
+        "title": "DIE",
+        "artist_type": "solo"
     },
     {
         "card_number": "00063",
@@ -581,7 +643,8 @@
             "ROSÉ",
             "Bruno Mars"
         ],
-        "title": "APT."
+        "title": "APT.",
+        "artist_type": "group"
     },
     {
         "card_number": "00064",
@@ -590,7 +653,8 @@
         "artists": [
             "Alannah Myles"
         ],
-        "title": "Black Velvet"
+        "title": "Black Velvet",
+        "artist_type": "solo"
     },
     {
         "card_number": "00065",
@@ -599,7 +663,8 @@
         "artists": [
             "Daft Punk"
         ],
-        "title": "Digital Love"
+        "title": "Digital Love",
+        "artist_type": "group"
     },
     {
         "card_number": "00066",
@@ -608,7 +673,8 @@
         "artists": [
             "Nirvana"
         ],
-        "title": "Smells Like Teen Spirit"
+        "title": "Smells Like Teen Spirit",
+        "artist_type": "group"
     },
     {
         "card_number": "00067",
@@ -617,7 +683,8 @@
         "artists": [
             "Red Hot Chili Peppers"
         ],
-        "title": "Scar Tissue"
+        "title": "Scar Tissue",
+        "artist_type": "group"
     },
     {
         "card_number": "00068",
@@ -626,7 +693,8 @@
         "artists": [
             "ERA"
         ],
-        "title": "Ameno"
+        "title": "Ameno",
+        "artist_type": "group"
     },
     {
         "card_number": "00069",
@@ -635,7 +703,8 @@
         "artists": [
             "Joyce Jonathan"
         ],
-        "title": "Ça ira"
+        "title": "Ça ira",
+        "artist_type": "solo"
     },
     {
         "card_number": "00070",
@@ -644,7 +713,8 @@
         "artists": [
             "Stephan Eicher"
         ],
-        "title": "Ni remords, ni regrets"
+        "title": "Ni remords, ni regrets",
+        "artist_type": "solo"
     },
     {
         "card_number": "00071",
@@ -653,7 +723,8 @@
         "artists": [
             "Amy Winehouse"
         ],
-        "title": "Rehab"
+        "title": "Rehab",
+        "artist_type": "solo"
     },
     {
         "card_number": "00072",
@@ -662,7 +733,8 @@
         "artists": [
             "Nolwenn Leroy"
         ],
-        "title": "Nolwenn Ohwo !"
+        "title": "Nolwenn Ohwo !",
+        "artist_type": "solo"
     },
     {
         "card_number": "00073",
@@ -671,7 +743,8 @@
         "artists": [
             "Spice Girls"
         ],
-        "title": "Wannabe"
+        "title": "Wannabe",
+        "artist_type": "group"
     },
     {
         "card_number": "00074",
@@ -682,7 +755,8 @@
             "Slimane",
             "GIMS"
         ],
-        "title": "Hasta la vista"
+        "title": "Hasta la vista",
+        "artist_type": "group"
     },
     {
         "card_number": "00075",
@@ -692,7 +766,8 @@
             "Zac Efron",
             "Zendaya"
         ],
-        "title": "Rewrite The Stars"
+        "title": "Rewrite The Stars",
+        "artist_type": "group"
     },
     {
         "card_number": "00076",
@@ -701,7 +776,8 @@
         "artists": [
             "Laura Pausini"
         ],
-        "title": "La solitudine"
+        "title": "La solitudine",
+        "artist_type": "solo"
     },
     {
         "card_number": "00077",
@@ -711,7 +787,8 @@
             "Billie Eilish",
             "Khalid"
         ],
-        "title": "lovely (with Khalid)"
+        "title": "lovely (with Khalid)",
+        "artist_type": "group"
     },
     {
         "card_number": "00078",
@@ -720,7 +797,8 @@
         "artists": [
             "WALK THE MOON"
         ],
-        "title": "Shut Up and Dance"
+        "title": "Shut Up and Dance",
+        "artist_type": "group"
     },
     {
         "card_number": "00079",
@@ -729,7 +807,8 @@
         "artists": [
             "Atomic Kitten"
         ],
-        "title": "Whole Again"
+        "title": "Whole Again",
+        "artist_type": "group"
     },
     {
         "card_number": "00080",
@@ -738,7 +817,8 @@
         "artists": [
             "Jean-Jacques Goldman"
         ],
-        "title": "Envole-moi"
+        "title": "Envole-moi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00081",
@@ -747,7 +827,8 @@
         "artists": [
             "Arctic Monkeys"
         ],
-        "title": "I Bet You Look Good On The Dancefloor"
+        "title": "I Bet You Look Good On The Dancefloor",
+        "artist_type": "group"
     },
     {
         "card_number": "00082",
@@ -756,7 +837,8 @@
         "artists": [
             "Michel Sardou"
         ],
-        "title": "Je vais t'aimer"
+        "title": "Je vais t'aimer",
+        "artist_type": "solo"
     },
     {
         "card_number": "00083",
@@ -765,7 +847,8 @@
         "artists": [
             "Black Eyed Peas"
         ],
-        "title": "Pump It"
+        "title": "Pump It",
+        "artist_type": "group"
     },
     {
         "card_number": "00084",
@@ -774,7 +857,8 @@
         "artists": [
             "Empire Of The Sun"
         ],
-        "title": "Walking On A Dream"
+        "title": "Walking On A Dream",
+        "artist_type": "group"
     },
     {
         "card_number": "00085",
@@ -783,7 +867,8 @@
         "artists": [
             "The Beatles"
         ],
-        "title": "Come Together - Remastered 2009"
+        "title": "Come Together - Remastered 2009",
+        "artist_type": "group"
     },
     {
         "card_number": "00086",
@@ -792,7 +877,8 @@
         "artists": [
             "Charles Aznavour"
         ],
-        "title": "Emmenez-moi"
+        "title": "Emmenez-moi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00087",
@@ -803,7 +889,8 @@
             "Morad",
             "SativaMusic"
         ],
-        "title": "Seya"
+        "title": "Seya",
+        "artist_type": "group"
     },
     {
         "card_number": "00088",
@@ -812,7 +899,8 @@
         "artists": [
             "Édith Piaf"
         ],
-        "title": "Non, je ne regrette rien"
+        "title": "Non, je ne regrette rien",
+        "artist_type": "solo"
     },
     {
         "card_number": "00089",
@@ -821,7 +909,8 @@
         "artists": [
             "Ricky Martin"
         ],
-        "title": "La Copa de la Vida (La Cancion Oficial de la Copa Mundial, Francia '98) - Spanglish Radio Edit"
+        "title": "La Copa de la Vida (La Cancion Oficial de la Copa Mundial, Francia '98) - Spanglish Radio Edit",
+        "artist_type": "solo"
     },
     {
         "card_number": "00090",
@@ -830,7 +919,8 @@
         "artists": [
             "Lana Del Rey"
         ],
-        "title": "Video Games"
+        "title": "Video Games",
+        "artist_type": "solo"
     },
     {
         "card_number": "00091",
@@ -840,7 +930,8 @@
             "Grand Corps Malade",
             "Camille Lellouche"
         ],
-        "title": "Mais je t'aime"
+        "title": "Mais je t'aime",
+        "artist_type": "group"
     },
     {
         "card_number": "00092",
@@ -849,7 +940,8 @@
         "artists": [
             "Martin Solveig"
         ],
-        "title": "Jealousy"
+        "title": "Jealousy",
+        "artist_type": "solo"
     },
     {
         "card_number": "00093",
@@ -858,7 +950,8 @@
         "artists": [
             "Georges Brassens"
         ],
-        "title": "Le temps ne fait rien à l'affaire"
+        "title": "Le temps ne fait rien à l'affaire",
+        "artist_type": "solo"
     },
     {
         "card_number": "00094",
@@ -868,7 +961,8 @@
             "Kendji Girac",
             "Soprano"
         ],
-        "title": "No Me Mires Más"
+        "title": "No Me Mires Más",
+        "artist_type": "group"
     },
     {
         "card_number": "00095",
@@ -877,7 +971,8 @@
         "artists": [
             "GIMS"
         ],
-        "title": "SOIS PAS TIMIDE"
+        "title": "SOIS PAS TIMIDE",
+        "artist_type": "solo"
     },
     {
         "card_number": "00096",
@@ -886,7 +981,8 @@
         "artists": [
             "Wilson Phillips"
         ],
-        "title": "Hold On"
+        "title": "Hold On",
+        "artist_type": "group"
     },
     {
         "card_number": "00097",
@@ -895,7 +991,8 @@
         "artists": [
             "Christophe"
         ],
-        "title": "Aline"
+        "title": "Aline",
+        "artist_type": "solo"
     },
     {
         "card_number": "00098",
@@ -904,7 +1001,8 @@
         "artists": [
             "Billy Joel"
         ],
-        "title": "We Didn't Start the Fire"
+        "title": "We Didn't Start the Fire",
+        "artist_type": "solo"
     },
     {
         "card_number": "00099",
@@ -913,7 +1011,8 @@
         "artists": [
             "Jamiroquai"
         ],
-        "title": "When You Gonna Learn?"
+        "title": "When You Gonna Learn?",
+        "artist_type": "group"
     },
     {
         "card_number": "00100",
@@ -922,7 +1021,8 @@
         "artists": [
             "Patrick Bruel"
         ],
-        "title": "Combien de murs..."
+        "title": "Combien de murs...",
+        "artist_type": "solo"
     },
     {
         "card_number": "00101",
@@ -931,7 +1031,8 @@
         "artists": [
             "Jean-Jacques Goldman"
         ],
-        "title": "Puisque tu pars"
+        "title": "Puisque tu pars",
+        "artist_type": "solo"
     },
     {
         "card_number": "00102",
@@ -940,7 +1041,8 @@
         "artists": [
             "Pixies"
         ],
-        "title": "Where Is My Mind?"
+        "title": "Where Is My Mind?",
+        "artist_type": "group"
     },
     {
         "card_number": "00103",
@@ -949,7 +1051,8 @@
         "artists": [
             "Helmut Fritz"
         ],
-        "title": "Ça m'énerve - Radio Edit"
+        "title": "Ça m'énerve - Radio Edit",
+        "artist_type": "solo"
     },
     {
         "card_number": "00104",
@@ -960,7 +1063,8 @@
             "Björk",
             "Yves Tumor"
         ],
-        "title": "Berghain"
+        "title": "Berghain",
+        "artist_type": "group"
     },
     {
         "card_number": "00105",
@@ -969,7 +1073,8 @@
         "artists": [
             "Ophélie Winter"
         ],
-        "title": "Dieu m'a donné la foi"
+        "title": "Dieu m'a donné la foi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00106",
@@ -978,7 +1083,8 @@
         "artists": [
             "Elmer Food Beat"
         ],
-        "title": "La caissière de chez Leclerc"
+        "title": "La caissière de chez Leclerc",
+        "artist_type": "group"
     },
     {
         "card_number": "00107",
@@ -987,7 +1093,8 @@
         "artists": [
             "Justin Bieber"
         ],
-        "title": "What Do You Mean?"
+        "title": "What Do You Mean?",
+        "artist_type": "solo"
     },
     {
         "card_number": "00108",
@@ -998,7 +1105,8 @@
             "Molella",
             "Phil Jay"
         ],
-        "title": "Freed From Desire"
+        "title": "Freed From Desire",
+        "artist_type": "solo"
     },
     {
         "card_number": "00109",
@@ -1007,7 +1115,8 @@
         "artists": [
             "Bruno Mars"
         ],
-        "title": "I Just Might"
+        "title": "I Just Might",
+        "artist_type": "solo"
     },
     {
         "card_number": "00110",
@@ -1016,7 +1125,8 @@
         "artists": [
             "Madonna"
         ],
-        "title": "Like a Prayer"
+        "title": "Like a Prayer",
+        "artist_type": "solo"
     },
     {
         "card_number": "00111",
@@ -1026,7 +1136,8 @@
             "Didier Barbelivien",
             "Anaïs"
         ],
-        "title": "Les mariés de Vendée - Remastered"
+        "title": "Les mariés de Vendée - Remastered",
+        "artist_type": "group"
     },
     {
         "card_number": "00112",
@@ -1035,7 +1146,8 @@
         "artists": [
             "C2C"
         ],
-        "title": "Down The Road"
+        "title": "Down The Road",
+        "artist_type": "group"
     },
     {
         "card_number": "00113",
@@ -1045,7 +1157,8 @@
             "Mariah Carey",
             "JAŸ-Z"
         ],
-        "title": "Heartbreaker (feat. JAŸ-Z)"
+        "title": "Heartbreaker (feat. JAŸ-Z)",
+        "artist_type": "group"
     },
     {
         "card_number": "00114",
@@ -1054,7 +1167,8 @@
         "artists": [
             "Amir"
         ],
-        "title": "États d'amour"
+        "title": "États d'amour",
+        "artist_type": "solo"
     },
     {
         "card_number": "00115",
@@ -1063,7 +1177,8 @@
         "artists": [
             "Philippe Katerine"
         ],
-        "title": "La banane"
+        "title": "La banane",
+        "artist_type": "solo"
     },
     {
         "card_number": "00116",
@@ -1073,7 +1188,8 @@
             "KAROL G",
             "Shakira"
         ],
-        "title": "TQG"
+        "title": "TQG",
+        "artist_type": "group"
     },
     {
         "card_number": "00117",
@@ -1082,7 +1198,8 @@
         "artists": [
             "Zaz"
         ],
-        "title": "Je veux"
+        "title": "Je veux",
+        "artist_type": "solo"
     },
     {
         "card_number": "00118",
@@ -1091,7 +1208,8 @@
         "artists": [
             "Take That"
         ],
-        "title": "Back for Good - Radio Mix"
+        "title": "Back for Good - Radio Mix",
+        "artist_type": "group"
     },
     {
         "card_number": "00119",
@@ -1100,7 +1218,8 @@
         "artists": [
             "Orelsan"
         ],
-        "title": "Jour meilleur"
+        "title": "Jour meilleur",
+        "artist_type": "solo"
     },
     {
         "card_number": "00120",
@@ -1109,7 +1228,8 @@
         "artists": [
             "Céline Dion"
         ],
-        "title": "Ne partez pas sans moi (Grand prix de L'Eurovision 1988)"
+        "title": "Ne partez pas sans moi (Grand prix de L'Eurovision 1988)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00121",
@@ -1118,7 +1238,8 @@
         "artists": [
             "Trois Cafés Gourmands"
         ],
-        "title": "À nos souvenirs"
+        "title": "À nos souvenirs",
+        "artist_type": "group"
     },
     {
         "card_number": "00122",
@@ -1128,7 +1249,8 @@
             "Calvin Harris",
             "Disciples"
         ],
-        "title": "How Deep Is Your Love"
+        "title": "How Deep Is Your Love",
+        "artist_type": "group"
     },
     {
         "card_number": "00123",
@@ -1138,7 +1260,8 @@
             "Ciara",
             "Petey Pablo"
         ],
-        "title": "Goodies (feat. Petey Pablo)"
+        "title": "Goodies (feat. Petey Pablo)",
+        "artist_type": "group"
     },
     {
         "card_number": "00124",
@@ -1147,7 +1270,8 @@
         "artists": [
             "Lynyrd Skynyrd"
         ],
-        "title": "Sweet Home Alabama"
+        "title": "Sweet Home Alabama",
+        "artist_type": "group"
     },
     {
         "card_number": "00125",
@@ -1156,7 +1280,8 @@
         "artists": [
             "Stromae"
         ],
-        "title": "Formidable"
+        "title": "Formidable",
+        "artist_type": "solo"
     },
     {
         "card_number": "00126",
@@ -1165,7 +1290,8 @@
         "artists": [
             "Nuttea"
         ],
-        "title": "Trop peu de temps"
+        "title": "Trop peu de temps",
+        "artist_type": "solo"
     },
     {
         "card_number": "00127",
@@ -1174,7 +1300,8 @@
         "artists": [
             "Stevie Wonder"
         ],
-        "title": "Superstition - Single Version"
+        "title": "Superstition - Single Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00128",
@@ -1183,7 +1310,8 @@
         "artists": [
             "Alizée"
         ],
-        "title": "Moi... Lolita"
+        "title": "Moi... Lolita",
+        "artist_type": "solo"
     },
     {
         "card_number": "00129",
@@ -1192,7 +1320,8 @@
         "artists": [
             "Vianney"
         ],
-        "title": "Pas là"
+        "title": "Pas là",
+        "artist_type": "solo"
     },
     {
         "card_number": "00130",
@@ -1201,7 +1330,8 @@
         "artists": [
             "The Lumineers"
         ],
-        "title": "Ho Hey"
+        "title": "Ho Hey",
+        "artist_type": "group"
     },
     {
         "card_number": "00131",
@@ -1210,7 +1340,8 @@
         "artists": [
             "Julien Doré"
         ],
-        "title": "Ah les crocodiles"
+        "title": "Ah les crocodiles",
+        "artist_type": "solo"
     },
     {
         "card_number": "00132",
@@ -1219,7 +1350,8 @@
         "artists": [
             "Louise Attaque"
         ],
-        "title": "J't'emmène au vent"
+        "title": "J't'emmène au vent",
+        "artist_type": "group"
     },
     {
         "card_number": "00133",
@@ -1228,7 +1360,8 @@
         "artists": [
             "2 Unlimited"
         ],
-        "title": "No Limit"
+        "title": "No Limit",
+        "artist_type": "group"
     },
     {
         "card_number": "00134",
@@ -1237,7 +1370,8 @@
         "artists": [
             "The Cure"
         ],
-        "title": "Friday I'm In Love"
+        "title": "Friday I'm In Love",
+        "artist_type": "group"
     },
     {
         "card_number": "00135",
@@ -1246,7 +1380,8 @@
         "artists": [
             "Thierry Hazard"
         ],
-        "title": "Le Jerk"
+        "title": "Le Jerk",
+        "artist_type": "solo"
     },
     {
         "card_number": "00136",
@@ -1255,7 +1390,8 @@
         "artists": [
             "Alex Warren"
         ],
-        "title": "Carry You Home"
+        "title": "Carry You Home",
+        "artist_type": "solo"
     },
     {
         "card_number": "00137",
@@ -1264,7 +1400,8 @@
         "artists": [
             "Olivia Rodrigo"
         ],
-        "title": "drivers license"
+        "title": "drivers license",
+        "artist_type": "solo"
     },
     {
         "card_number": "00138",
@@ -1273,7 +1410,8 @@
         "artists": [
             "Claude François"
         ],
-        "title": "Le mal aimé"
+        "title": "Le mal aimé",
+        "artist_type": "solo"
     },
     {
         "card_number": "00139",
@@ -1282,7 +1420,8 @@
         "artists": [
             "Laura Mayne"
         ],
-        "title": "L' air Du Vent - De \"Pocahontas, Une Légende Indienne\"/Bande Originale Française du Film"
+        "title": "L' air Du Vent - De \"Pocahontas, Une Légende Indienne\"/Bande Originale Française du Film",
+        "artist_type": "solo"
     },
     {
         "card_number": "00140",
@@ -1291,7 +1430,8 @@
         "artists": [
             "Grégory Lemarchal"
         ],
-        "title": "De temps en temps"
+        "title": "De temps en temps",
+        "artist_type": "solo"
     },
     {
         "card_number": "00141",
@@ -1300,7 +1440,8 @@
         "artists": [
             "U2"
         ],
-        "title": "Beautiful Day"
+        "title": "Beautiful Day",
+        "artist_type": "group"
     },
     {
         "card_number": "00142",
@@ -1309,7 +1450,8 @@
         "artists": [
             "Taylor Swift"
         ],
-        "title": "You Need To Calm Down"
+        "title": "You Need To Calm Down",
+        "artist_type": "solo"
     },
     {
         "card_number": "00143",
@@ -1318,7 +1460,8 @@
         "artists": [
             "London Grammar"
         ],
-        "title": "Wasting My Young Years"
+        "title": "Wasting My Young Years",
+        "artist_type": "group"
     },
     {
         "card_number": "00144",
@@ -1327,7 +1470,8 @@
         "artists": [
             "Michael Jackson"
         ],
-        "title": "Smooth Criminal - 2012 Remaster"
+        "title": "Smooth Criminal - 2012 Remaster",
+        "artist_type": "solo"
     },
     {
         "card_number": "00145",
@@ -1336,7 +1480,8 @@
         "artists": [
             "Queen"
         ],
-        "title": "The Show Must Go On"
+        "title": "The Show Must Go On",
+        "artist_type": "group"
     },
     {
         "card_number": "00146",
@@ -1345,7 +1490,8 @@
         "artists": [
             "Stromae"
         ],
-        "title": "L’enfer"
+        "title": "L’enfer",
+        "artist_type": "solo"
     },
     {
         "card_number": "00147",
@@ -1354,7 +1500,8 @@
         "artists": [
             "Clara Luciani"
         ],
-        "title": "Le reste"
+        "title": "Le reste",
+        "artist_type": "solo"
     },
     {
         "card_number": "00148",
@@ -1363,7 +1510,8 @@
         "artists": [
             "Rihanna"
         ],
-        "title": "Only Girl (In The World)"
+        "title": "Only Girl (In The World)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00149",
@@ -1372,7 +1520,8 @@
         "artists": [
             "Céline Dion"
         ],
-        "title": "Because You Loved Me (Theme from \"Up Close and Personal\")"
+        "title": "Because You Loved Me (Theme from \"Up Close and Personal\")",
+        "artist_type": "solo"
     },
     {
         "card_number": "00150",
@@ -1381,7 +1530,8 @@
         "artists": [
             "Jain"
         ],
-        "title": "The Fool"
+        "title": "The Fool",
+        "artist_type": "solo"
     },
     {
         "card_number": "00151",
@@ -1391,7 +1541,8 @@
             "disiz",
             "Theodora"
         ],
-        "title": "melodrama"
+        "title": "melodrama",
+        "artist_type": "group"
     },
     {
         "card_number": "00152",
@@ -1400,7 +1551,8 @@
         "artists": [
             "Black Eyed Peas"
         ],
-        "title": "Meet Me Halfway"
+        "title": "Meet Me Halfway",
+        "artist_type": "group"
     },
     {
         "card_number": "00153",
@@ -1410,7 +1562,8 @@
             "Black M",
             "Dr. Beriz"
         ],
-        "title": "La légende Black (feat. Dr. Beriz)"
+        "title": "La légende Black (feat. Dr. Beriz)",
+        "artist_type": "group"
     },
     {
         "card_number": "00154",
@@ -1419,7 +1572,8 @@
         "artists": [
             "Wham!"
         ],
-        "title": "Wake Me Up Before You Go-Go"
+        "title": "Wake Me Up Before You Go-Go",
+        "artist_type": "group"
     },
     {
         "card_number": "00155",
@@ -1428,7 +1582,8 @@
         "artists": [
             "-M-"
         ],
-        "title": "Dans ta radio"
+        "title": "Dans ta radio",
+        "artist_type": "solo"
     },
     {
         "card_number": "00156",
@@ -1437,7 +1592,8 @@
         "artists": [
             "Elvis Presley"
         ],
-        "title": "Don't Be Cruel"
+        "title": "Don't Be Cruel",
+        "artist_type": "solo"
     },
     {
         "card_number": "00157",
@@ -1446,7 +1602,8 @@
         "artists": [
             "Janet Jackson"
         ],
-        "title": "That's The Way Love Goes"
+        "title": "That's The Way Love Goes",
+        "artist_type": "solo"
     },
     {
         "card_number": "00158",
@@ -1455,7 +1612,8 @@
         "artists": [
             "Poetic Lover"
         ],
-        "title": "Prenons notre temps"
+        "title": "Prenons notre temps",
+        "artist_type": "group"
     },
     {
         "card_number": "00159",
@@ -1464,7 +1622,8 @@
         "artists": [
             "Maroon 5"
         ],
-        "title": "Makes Me Wonder"
+        "title": "Makes Me Wonder",
+        "artist_type": "group"
     },
     {
         "card_number": "00160",
@@ -1473,7 +1632,8 @@
         "artists": [
             "Ariana Grande"
         ],
-        "title": "7 rings"
+        "title": "7 rings",
+        "artist_type": "solo"
     },
     {
         "card_number": "00161",
@@ -1482,7 +1642,8 @@
         "artists": [
             "Londonbeat"
         ],
-        "title": "I've Been Thinking About You"
+        "title": "I've Been Thinking About You",
+        "artist_type": "group"
     },
     {
         "card_number": "00162",
@@ -1491,7 +1652,8 @@
         "artists": [
             "David Bowie"
         ],
-        "title": "Life on Mars? - 2015 Remaster"
+        "title": "Life on Mars? - 2015 Remaster",
+        "artist_type": "solo"
     },
     {
         "card_number": "00163",
@@ -1500,7 +1662,8 @@
         "artists": [
             "Michael Jackson"
         ],
-        "title": "Thriller"
+        "title": "Thriller",
+        "artist_type": "solo"
     },
     {
         "card_number": "00164",
@@ -1509,7 +1672,8 @@
         "artists": [
             "The Ronettes"
         ],
-        "title": "Be My Baby"
+        "title": "Be My Baby",
+        "artist_type": "group"
     },
     {
         "card_number": "00165",
@@ -1518,7 +1682,8 @@
         "artists": [
             "Maroon 5"
         ],
-        "title": "Sugar"
+        "title": "Sugar",
+        "artist_type": "group"
     },
     {
         "card_number": "00166",
@@ -1527,7 +1692,8 @@
         "artists": [
             "Wallen"
         ],
-        "title": "Donna"
+        "title": "Donna",
+        "artist_type": "solo"
     },
     {
         "card_number": "00167",
@@ -1536,7 +1702,8 @@
         "artists": [
             "Charlotte Gainsbourg"
         ],
-        "title": "The Songs That We Sing"
+        "title": "The Songs That We Sing",
+        "artist_type": "solo"
     },
     {
         "card_number": "00168",
@@ -1545,7 +1712,8 @@
         "artists": [
             "Michel Sardou"
         ],
-        "title": "La maladie d'amour"
+        "title": "La maladie d'amour",
+        "artist_type": "solo"
     },
     {
         "card_number": "00169",
@@ -1554,7 +1722,8 @@
         "artists": [
             "Bruce Springsteen"
         ],
-        "title": "Streets of Philadelphia"
+        "title": "Streets of Philadelphia",
+        "artist_type": "solo"
     },
     {
         "card_number": "00170",
@@ -1563,7 +1732,8 @@
         "artists": [
             "Richard Darbois"
         ],
-        "title": "Prince Ali"
+        "title": "Prince Ali",
+        "artist_type": "solo"
     },
     {
         "card_number": "00171",
@@ -1572,7 +1742,8 @@
         "artists": [
             "Enzo Enzo"
         ],
-        "title": "Juste quelqu'un de bien"
+        "title": "Juste quelqu'un de bien",
+        "artist_type": "solo"
     },
     {
         "card_number": "00172",
@@ -1581,7 +1752,8 @@
         "artists": [
             "Orelsan"
         ],
-        "title": "La terre est ronde"
+        "title": "La terre est ronde",
+        "artist_type": "solo"
     },
     {
         "card_number": "00173",
@@ -1590,7 +1762,8 @@
         "artists": [
             "Daniel Balavoine"
         ],
-        "title": "Sauver l'amour"
+        "title": "Sauver l'amour",
+        "artist_type": "solo"
     },
     {
         "card_number": "00174",
@@ -1599,7 +1772,8 @@
         "artists": [
             "Renaud"
         ],
-        "title": "C'est quand qu'on va où ?"
+        "title": "C'est quand qu'on va où ?",
+        "artist_type": "solo"
     },
     {
         "card_number": "00175",
@@ -1608,7 +1782,8 @@
         "artists": [
             "Kendji Girac"
         ],
-        "title": "Pour oublier"
+        "title": "Pour oublier",
+        "artist_type": "solo"
     },
     {
         "card_number": "00176",
@@ -1617,7 +1792,8 @@
         "artists": [
             "Olivia Ruiz"
         ],
-        "title": "La femme chocolat"
+        "title": "La femme chocolat",
+        "artist_type": "solo"
     },
     {
         "card_number": "00177",
@@ -1626,7 +1802,8 @@
         "artists": [
             "Axelle Red"
         ],
-        "title": "Rester femme"
+        "title": "Rester femme",
+        "artist_type": "solo"
     },
     {
         "card_number": "00178",
@@ -1635,7 +1812,8 @@
         "artists": [
             "Pony Pony Run Run"
         ],
-        "title": "Hey You"
+        "title": "Hey You",
+        "artist_type": "group"
     },
     {
         "card_number": "00179",
@@ -1644,7 +1822,8 @@
         "artists": [
             "Justin Bieber"
         ],
-        "title": "Mistletoe"
+        "title": "Mistletoe",
+        "artist_type": "solo"
     },
     {
         "card_number": "00180",
@@ -1653,7 +1832,8 @@
         "artists": [
             "Justin Timberlake"
         ],
-        "title": "Rock Your Body"
+        "title": "Rock Your Body",
+        "artist_type": "solo"
     },
     {
         "card_number": "00181",
@@ -1662,7 +1842,8 @@
         "artists": [
             "Patricia Kaas"
         ],
-        "title": "Mon mec à moi"
+        "title": "Mon mec à moi",
+        "artist_type": "solo"
     },
     {
         "card_number": "00182",
@@ -1672,7 +1853,8 @@
             "John Travolta",
             "Olivia Newton-John"
         ],
-        "title": "You're The One That I Want - From “Grease”"
+        "title": "You're The One That I Want - From “Grease”",
+        "artist_type": "group"
     },
     {
         "card_number": "00183",
@@ -1681,7 +1863,8 @@
         "artists": [
             "Dany Brillant"
         ],
-        "title": "Suzette"
+        "title": "Suzette",
+        "artist_type": "solo"
     },
     {
         "card_number": "00184",
@@ -1690,7 +1873,8 @@
         "artists": [
             "Chezile"
         ],
-        "title": "Beanie"
+        "title": "Beanie",
+        "artist_type": "solo"
     },
     {
         "card_number": "00185",
@@ -1699,7 +1883,8 @@
         "artists": [
             "Joe Dassin"
         ],
-        "title": "Siffler sur la colline"
+        "title": "Siffler sur la colline",
+        "artist_type": "solo"
     },
     {
         "card_number": "00186",
@@ -1708,7 +1893,8 @@
         "artists": [
             "Ibeyi"
         ],
-        "title": "River"
+        "title": "River",
+        "artist_type": "group"
     },
     {
         "card_number": "00187",
@@ -1717,7 +1903,8 @@
         "artists": [
             "Tonton David"
         ],
-        "title": "Sûr et certain"
+        "title": "Sûr et certain",
+        "artist_type": "solo"
     },
     {
         "card_number": "00188",
@@ -1726,7 +1913,8 @@
         "artists": [
             "Christine and the Queens"
         ],
-        "title": "iT"
+        "title": "iT",
+        "artist_type": "solo"
     },
     {
         "card_number": "00189",
@@ -1736,7 +1924,8 @@
             "Soolking",
             "GIMS"
         ],
-        "title": "CARRÉ OK"
+        "title": "CARRÉ OK",
+        "artist_type": "group"
     },
     {
         "card_number": "00190",
@@ -1745,7 +1934,8 @@
         "artists": [
             "The White Stripes"
         ],
-        "title": "Seven Nation Army"
+        "title": "Seven Nation Army",
+        "artist_type": "group"
     },
     {
         "card_number": "00191",
@@ -1754,7 +1944,8 @@
         "artists": [
             "The Rolling Stones"
         ],
-        "title": "Paint It, Black"
+        "title": "Paint It, Black",
+        "artist_type": "group"
     },
     {
         "card_number": "00192",
@@ -1763,7 +1954,8 @@
         "artists": [
             "Enrique Iglesias"
         ],
-        "title": "Hero"
+        "title": "Hero",
+        "artist_type": "solo"
     },
     {
         "card_number": "00193",
@@ -1773,7 +1965,8 @@
             "M. Pokora",
             "Lady Sweety"
         ],
-        "title": "Elle me contrôle"
+        "title": "Elle me contrôle",
+        "artist_type": "group"
     },
     {
         "card_number": "00194",
@@ -1782,7 +1975,8 @@
         "artists": [
             "Johnny Hallyday"
         ],
-        "title": "Allumer le feu"
+        "title": "Allumer le feu",
+        "artist_type": "solo"
     },
     {
         "card_number": "00195",
@@ -1791,7 +1985,8 @@
         "artists": [
             "Alain Souchon"
         ],
-        "title": "Le baiser"
+        "title": "Le baiser",
+        "artist_type": "solo"
     },
     {
         "card_number": "00196",
@@ -1800,7 +1995,8 @@
         "artists": [
             "Bigflo & Oli"
         ],
-        "title": "Dernière"
+        "title": "Dernière",
+        "artist_type": "group"
     },
     {
         "card_number": "00197",
@@ -1809,7 +2005,8 @@
         "artists": [
             "Nathalie Cardone"
         ],
-        "title": "Hasta Siempre"
+        "title": "Hasta Siempre",
+        "artist_type": "solo"
     },
     {
         "card_number": "00198",
@@ -1818,7 +2015,8 @@
         "artists": [
             "Lenny Kravitz"
         ],
-        "title": "Fly Away"
+        "title": "Fly Away",
+        "artist_type": "solo"
     },
     {
         "card_number": "00199",
@@ -1827,7 +2025,8 @@
         "artists": [
             "Red Hot Chili Peppers"
         ],
-        "title": "By the Way"
+        "title": "By the Way",
+        "artist_type": "group"
     },
     {
         "card_number": "00200",
@@ -1836,7 +2035,8 @@
         "artists": [
             "Muse"
         ],
-        "title": "Time is Running Out"
+        "title": "Time is Running Out",
+        "artist_type": "group"
     },
     {
         "card_number": "00201",
@@ -1845,7 +2045,8 @@
         "artists": [
             "Saian Supa Crew"
         ],
-        "title": "Angela"
+        "title": "Angela",
+        "artist_type": "group"
     },
     {
         "card_number": "00202",
@@ -1854,7 +2055,8 @@
         "artists": [
             "Yael Naim"
         ],
-        "title": "New Soul"
+        "title": "New Soul",
+        "artist_type": "solo"
     },
     {
         "card_number": "00203",
@@ -1863,7 +2065,8 @@
         "artists": [
             "Taylor Swift"
         ],
-        "title": "Opalite"
+        "title": "Opalite",
+        "artist_type": "solo"
     },
     {
         "card_number": "00204",
@@ -1872,7 +2075,8 @@
         "artists": [
             "Vianney"
         ],
-        "title": "Je m'en vais"
+        "title": "Je m'en vais",
+        "artist_type": "solo"
     },
     {
         "card_number": "00205",
@@ -1881,7 +2085,8 @@
         "artists": [
             "Katy Perry"
         ],
-        "title": "Hot N Cold"
+        "title": "Hot N Cold",
+        "artist_type": "solo"
     },
     {
         "card_number": "00206",
@@ -1890,7 +2095,8 @@
         "artists": [
             "Les Innocents"
         ],
-        "title": "Fous à lier"
+        "title": "Fous à lier",
+        "artist_type": "group"
     },
     {
         "card_number": "00207",
@@ -1899,7 +2105,8 @@
         "artists": [
             "Kaolin"
         ],
-        "title": "Partons vite"
+        "title": "Partons vite",
+        "artist_type": "group"
     },
     {
         "card_number": "00208",
@@ -1908,7 +2115,8 @@
         "artists": [
             "Shy'm"
         ],
-        "title": "Et alors !"
+        "title": "Et alors !",
+        "artist_type": "solo"
     },
     {
         "card_number": "00209",
@@ -1918,7 +2126,8 @@
             "Melissa M",
             "Khaled"
         ],
-        "title": "Benthi"
+        "title": "Benthi",
+        "artist_type": "group"
     },
     {
         "card_number": "00210",
@@ -1927,7 +2136,8 @@
         "artists": [
             "ABBA"
         ],
-        "title": "Dancing Queen"
+        "title": "Dancing Queen",
+        "artist_type": "group"
     },
     {
         "card_number": "00211",
@@ -1936,7 +2146,8 @@
         "artists": [
             "M. Pokora"
         ],
-        "title": "Tombé"
+        "title": "Tombé",
+        "artist_type": "solo"
     },
     {
         "card_number": "00212",
@@ -1945,7 +2156,8 @@
         "artists": [
             "CeeLo Green"
         ],
-        "title": "Fuck You"
+        "title": "Fuck You",
+        "artist_type": "solo"
     },
     {
         "card_number": "00213",
@@ -1954,7 +2166,8 @@
         "artists": [
             "Hatik"
         ],
-        "title": "Adieu, mon amour"
+        "title": "Adieu, mon amour",
+        "artist_type": "solo"
     },
     {
         "card_number": "00214",
@@ -1963,7 +2176,8 @@
         "artists": [
             "The Offspring"
         ],
-        "title": "The Kids Aren't Alright"
+        "title": "The Kids Aren't Alright",
+        "artist_type": "group"
     },
     {
         "card_number": "00215",
@@ -1975,7 +2189,8 @@
             "Ryan Lewis",
             "Wanz"
         ],
-        "title": "Thrift Shop (feat. Wanz)"
+        "title": "Thrift Shop (feat. Wanz)",
+        "artist_type": "group"
     },
     {
         "card_number": "00216",
@@ -1985,7 +2200,8 @@
             "Jacques Brel",
             "François Rauber"
         ],
-        "title": "Les remparts de Varsovie"
+        "title": "Les remparts de Varsovie",
+        "artist_type": "solo"
     },
     {
         "card_number": "00217",
@@ -1995,7 +2211,8 @@
             "Mark Ronson",
             "Bruno Mars"
         ],
-        "title": "Uptown Funk (feat. Bruno Mars)"
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "artist_type": "group"
     },
     {
         "card_number": "00218",
@@ -2004,7 +2221,8 @@
         "artists": [
             "Angèle"
         ],
-        "title": "Bruxelles je t’aime"
+        "title": "Bruxelles je t’aime",
+        "artist_type": "solo"
     },
     {
         "card_number": "00219",
@@ -2013,7 +2231,8 @@
         "artists": [
             "The B-52's"
         ],
-        "title": "Love Shack"
+        "title": "Love Shack",
+        "artist_type": "group"
     },
     {
         "card_number": "00220",
@@ -2022,7 +2241,8 @@
         "artists": [
             "Aqua"
         ],
-        "title": "Barbie Girl"
+        "title": "Barbie Girl",
+        "artist_type": "group"
     },
     {
         "card_number": "00221",
@@ -2031,7 +2251,8 @@
         "artists": [
             "Passenger"
         ],
-        "title": "Let Her Go"
+        "title": "Let Her Go",
+        "artist_type": "solo"
     },
     {
         "card_number": "00222",
@@ -2040,7 +2261,8 @@
         "artists": [
             "Britney Spears"
         ],
-        "title": "Gimme More"
+        "title": "Gimme More",
+        "artist_type": "group"
     },
     {
         "card_number": "00223",
@@ -2049,7 +2271,8 @@
         "artists": [
             "Téléphone"
         ],
-        "title": "Ça (c'est vraiment toi) - Remasterisé en 2015"
+        "title": "Ça (c'est vraiment toi) - Remasterisé en 2015",
+        "artist_type": "group"
     },
     {
         "card_number": "00224",
@@ -2058,7 +2281,8 @@
         "artists": [
             "Julien Doré"
         ],
-        "title": "Figures Imposées"
+        "title": "Figures Imposées",
+        "artist_type": "solo"
     },
     {
         "card_number": "00225",
@@ -2067,6 +2291,7 @@
         "artists": [
             "Ray Charles"
         ],
-        "title": "Hit the Road Jack"
+        "title": "Hit the Road Jack",
+        "artist_type": "solo"
     }
 ]

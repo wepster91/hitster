@@ -7,7 +7,8 @@
         "title": "Message In A Bottle",
         "card_number": "00001",
         "spotify": "1oYYd2gnWZYrt89EBXdFiO",
-        "youtube": "4m3CMTeo-nU"
+        "youtube": "4m3CMTeo-nU",
+        "artist_type": "group"
     },
     {
         "album": "Night Visions",
@@ -17,7 +18,8 @@
         "title": "Demons",
         "card_number": "00002",
         "spotify": "5qaEfEh1AtSdrdrByCP7qR",
-        "youtube": "pvrkfb1C4tE"
+        "youtube": "pvrkfb1C4tE",
+        "artist_type": "group"
     },
     {
         "album": "Gorillaz",
@@ -28,7 +30,8 @@
         "title": "Clint Eastwood",
         "card_number": "00003",
         "spotify": "1RKUoGiLEbcXN4GY4spQDx",
-        "youtube": "I7yqFVEvdY0"
+        "youtube": "I7yqFVEvdY0",
+        "artist_type": "group"
     },
     {
         "album": "The Best of Sade",
@@ -38,7 +41,8 @@
         "title": "Smooth Operator - Single Version",
         "card_number": "00004",
         "spotify": "1Hv1VTm8zeOeybub15mA2R",
-        "youtube": "rS7Va0sBYAM"
+        "youtube": "rS7Va0sBYAM",
+        "artist_type": "group"
     },
     {
         "album": "Listen",
@@ -51,7 +55,8 @@
         "title": "Hey Mama (feat. Nicki Minaj, Bebe Rexha & Afrojack)",
         "card_number": "00005",
         "spotify": "285HeuLxsngjFn4GGegGNm",
-        "youtube": "uO59tfQ2TbA"
+        "youtube": "uO59tfQ2TbA",
+        "artist_type": "group"
     },
     {
         "album": "Gewoon Andre",
@@ -61,7 +66,8 @@
         "title": "Een Beetje Verliefd",
         "card_number": "00006",
         "spotify": "0XLlGrXn98Td1cPAeKcZns",
-        "youtube": "qwQ6keP3Zfg"
+        "youtube": "qwQ6keP3Zfg",
+        "artist_type": "solo"
     },
     {
         "album": "Greatest Hits",
@@ -73,7 +79,8 @@
         "title": "There Must Be an Angel (Playing With My Heart)",
         "card_number": "00007",
         "spotify": "1YJ4vpxPL6Wgo8gmRnvqSp",
-        "youtube": "RCdneDxFRYQ"
+        "youtube": "RCdneDxFRYQ",
+        "artist_type": "group"
     },
     {
         "album": "So Dark The Con Of Man",
@@ -83,7 +90,8 @@
         "title": "Beggin (original version)",
         "card_number": "00008",
         "spotify": "1XyL3J7eTTKnxRZAM3LqIT",
-        "youtube": "CfHc1CPnyhA"
+        "youtube": "CfHc1CPnyhA",
+        "artist_type": "group"
     },
     {
         "album": "Massive Hits!: Alternative",
@@ -93,7 +101,8 @@
         "title": "Bohemian Like You",
         "card_number": "00009",
         "spotify": "2ukGu6BitcHW61wMPrYHy2",
-        "youtube": "jF3TP3UHGWc"
+        "youtube": "jF3TP3UHGWc",
+        "artist_type": "group"
     },
     {
         "album": "How To Save A Life",
@@ -103,7 +112,8 @@
         "title": "How to Save a Life",
         "card_number": "00010",
         "spotify": "5fVZC9GiM4e8vu99W0Xf6J",
-        "youtube": "evKO1pEQq6g"
+        "youtube": "evKO1pEQq6g",
+        "artist_type": "group"
     },
     {
         "album": "Together Alone",
@@ -113,7 +123,8 @@
         "title": "Nobody's Wife",
         "card_number": "00011",
         "spotify": "1Q0p30HuN1ADMX2CmPzIvO",
-        "youtube": "rGGOAsRyENk"
+        "youtube": "rGGOAsRyENk",
+        "artist_type": "solo"
     },
     {
         "album": "Your Love (9PM)",
@@ -125,7 +136,8 @@
         "title": "Your Love (9PM)",
         "card_number": "00012",
         "spotify": "5YaskwnGDZFDRipaqzbwQx",
-        "youtube": "pk1btLJQjTw"
+        "youtube": "pk1btLJQjTw",
+        "artist_type": "group"
     },
     {
         "album": "Blijf Bij Mij",
@@ -136,7 +148,8 @@
         "title": "Blijf Bij Mij",
         "card_number": "00013",
         "spotify": "7EyvmcYx7WzeBi2cY9RmIi",
-        "youtube": "5EbIIR-XpTs"
+        "youtube": "5EbIIR-XpTs",
+        "artist_type": "group"
     },
     {
         "album": "Geen Oog Dichtgedaan",
@@ -148,7 +161,8 @@
         "title": "My Love",
         "card_number": "00014",
         "spotify": "1TyoObNM0Bk0v4lHvPEOBG",
-        "youtube": "q-3f6OqNmuQ"
+        "youtube": "q-3f6OqNmuQ",
+        "artist_type": "group"
     },
     {
         "album": "Keith Sweat",
@@ -158,7 +172,8 @@
         "title": "Twisted",
         "card_number": "00015",
         "spotify": "69QIVIjPMnI1ABLBqh9P1b",
-        "youtube": "7sw3nDbQ4IY"
+        "youtube": "7sw3nDbQ4IY",
+        "artist_type": "solo"
     },
     {
         "album": "De Diepte",
@@ -168,7 +183,8 @@
         "title": "De Diepte",
         "card_number": "00016",
         "spotify": "7uQ7e7nzbtyX87eIYHpj6Z",
-        "youtube": "I7NyzU1ob_M"
+        "youtube": "I7NyzU1ob_M",
+        "artist_type": "solo"
     },
     {
         "album": "Boombastic",
@@ -178,7 +194,8 @@
         "title": "Boombastic",
         "card_number": "00017",
         "spotify": "4fxF8ljwryMZX5c9EKrLFE",
-        "youtube": "TeNjhglXm6w"
+        "youtube": "TeNjhglXm6w",
+        "artist_type": "solo"
     },
     {
         "album": "15 Jaar Hits",
@@ -188,7 +205,8 @@
         "title": "Ik Zing Dit Lied Voor Jou Alleen",
         "card_number": "00018",
         "spotify": "5B8eDgLd2vpOA8hBbtCq3u",
-        "youtube": "q3qtZI3er8c"
+        "youtube": "q3qtZI3er8c",
+        "artist_type": "solo"
     },
     {
         "album": "Take The Crown (Deluxe Edition)",
@@ -198,7 +216,8 @@
         "title": "Candy",
         "card_number": "00019",
         "spotify": "5NlFXQ0si6U87gXs6hq81B",
-        "youtube": "RyxUdyFwShU"
+        "youtube": "RyxUdyFwShU",
+        "artist_type": "solo"
     },
     {
         "album": "Stronger (Deluxe Version)",
@@ -208,7 +227,8 @@
         "title": "Stronger (What Doesn't Kill You)",
         "card_number": "00020",
         "spotify": "1nInOsHbtotAmEOQhtvnzP",
-        "youtube": "avYxiIRG4xQ"
+        "youtube": "avYxiIRG4xQ",
+        "artist_type": "solo"
     },
     {
         "album": "Dead Letters",
@@ -218,7 +238,8 @@
         "title": "In the Shadows",
         "card_number": "00021",
         "spotify": "1fr92Vupmcs2vgLMFVQ7rd",
-        "youtube": "gEGpPrXUgmM"
+        "youtube": "gEGpPrXUgmM",
+        "artist_type": "group"
     },
     {
         "album": "Planet Pit (Deluxe Version)",
@@ -231,7 +252,8 @@
         "title": "Give Me Everything (feat. Nayer)",
         "card_number": "00022",
         "spotify": "4QNpBfC0zvjKqPJcyqBy9W",
-        "youtube": "VLGbfEf7o7c"
+        "youtube": "VLGbfEf7o7c",
+        "artist_type": "group"
     },
     {
         "album": "The Bridge",
@@ -241,7 +263,8 @@
         "title": "Beautiful Life",
         "card_number": "00023",
         "spotify": "74jTexO94dFGyXGyeu8krd",
-        "youtube": "IlEdx7N8lqU"
+        "youtube": "IlEdx7N8lqU",
+        "artist_type": "group"
     },
     {
         "album": "Unorthodox Jukebox",
@@ -251,7 +274,8 @@
         "title": "Locked out of Heaven",
         "card_number": "00024",
         "spotify": "3w3y8KPTfNeOKPiqUTakBh",
-        "youtube": "QTRaN-82Ip4"
+        "youtube": "QTRaN-82Ip4",
+        "artist_type": "solo"
     },
     {
         "album": "Rage Against The Machine - XX (20th Anniversary Special Edition)",
@@ -261,7 +285,8 @@
         "title": "Killing In The Name",
         "card_number": "00025",
         "spotify": "59WN2psjkt1tyaxjspN8fp",
-        "youtube": "JYJ6QJqy92s"
+        "youtube": "JYJ6QJqy92s",
+        "artist_type": "group"
     },
     {
         "album": "She's So Unusual",
@@ -271,7 +296,8 @@
         "title": "Time After Time",
         "card_number": "00026",
         "spotify": "7o9uu2GDtVDr9nsR7ZRN73",
-        "youtube": "F1mqrCTFoz4"
+        "youtube": "F1mqrCTFoz4",
+        "artist_type": "solo"
     },
     {
         "album": "2 Times (Full Package)",
@@ -281,7 +307,8 @@
         "title": "2 Times - Original",
         "card_number": "00027",
         "spotify": "4IiKITgHYaHrF1zUlcTyVH",
-        "youtube": "e_s49nGBrgQ"
+        "youtube": "e_s49nGBrgQ",
+        "artist_type": "solo"
     },
     {
         "album": "The Rolling Stones Singles Collection: The London Years",
@@ -291,7 +318,8 @@
         "title": "Sympathy For The Devil",
         "card_number": "00028",
         "spotify": "75zMKn5euxQdlkZgu4P42J",
-        "youtube": "GgnClrx8N2k"
+        "youtube": "GgnClrx8N2k",
+        "artist_type": "group"
     },
     {
         "album": "V",
@@ -301,7 +329,8 @@
         "title": "Animals",
         "card_number": "00029",
         "spotify": "2bL2gyO6kBdLkNSkxXNh6x",
-        "youtube": "UBNOY43FJH0"
+        "youtube": "UBNOY43FJH0",
+        "artist_type": "group"
     },
     {
         "album": "Frans Bauer",
@@ -311,7 +340,8 @@
         "title": "Als Sterren Aan De Hemel Staan",
         "card_number": "00030",
         "spotify": "1ie6Sha8Z6yCBcLLP0kXoy",
-        "youtube": "JiCeNzmwRV8"
+        "youtube": "JiCeNzmwRV8",
+        "artist_type": "solo"
     },
     {
         "album": "Panda",
@@ -321,7 +351,8 @@
         "title": "Panda",
         "card_number": "00031",
         "spotify": "275a9yzwGB6ncAW4SxY7q3",
-        "youtube": "4NJlUribp3c"
+        "youtube": "4NJlUribp3c",
+        "artist_type": "solo"
     },
     {
         "album": "Wild Ones",
@@ -331,7 +362,8 @@
         "title": "Whistle",
         "card_number": "00032",
         "spotify": "3bC1ahPIYt1btJzSSEyyrF",
-        "youtube": "mRaffkti2us"
+        "youtube": "mRaffkti2us",
+        "artist_type": "solo"
     },
     {
         "album": "We Started Nothing",
@@ -341,7 +373,8 @@
         "title": "That's Not My Name",
         "card_number": "00033",
         "spotify": "1i1OuCNhNf7JwrlWlFZFu1",
-        "youtube": "jwllZHtUjXI"
+        "youtube": "jwllZHtUjXI",
+        "artist_type": "group"
     },
     {
         "album": "Are You Gonna Go My Way",
@@ -351,7 +384,8 @@
         "title": "Are You Gonna Go My Way",
         "card_number": "00034",
         "spotify": "45Ia1U4KtIjAPPU7Wv1Sea",
-        "youtube": "mEVZi_xd__I"
+        "youtube": "mEVZi_xd__I",
+        "artist_type": "solo"
     },
     {
         "album": "Amsterdam",
@@ -361,7 +395,8 @@
         "title": "Amsterdam",
         "card_number": "00035",
         "spotify": "0GRc10CjRqO0wtXUnxR1uY",
-        "youtube": "Ts_sc54Z1v0"
+        "youtube": "Ts_sc54Z1v0",
+        "artist_type": "solo"
     },
     {
         "album": "Danny de Munk",
@@ -371,7 +406,8 @@
         "title": "Ik Voel Me Zo Verdomd Alleen",
         "card_number": "00036",
         "spotify": "5lb2vSaysygqCI4G5yDAo2",
-        "youtube": "wFsWXC8ZhX4"
+        "youtube": "wFsWXC8ZhX4",
+        "artist_type": "solo"
     },
     {
         "album": "Phoenix (Deluxe Edition)",
@@ -381,7 +417,8 @@
         "title": "Let You Love Me",
         "card_number": "00037",
         "spotify": "5Fla3zyOCcIRqrDoKLU0DP",
-        "youtube": "i4nxhPQL66U"
+        "youtube": "i4nxhPQL66U",
+        "artist_type": "solo"
     },
     {
         "album": "Highway 61 Revisited",
@@ -391,7 +428,8 @@
         "title": "Like a Rolling Stone",
         "card_number": "00038",
         "spotify": "3AhXZa8sUQht0UEdBJgpGc",
-        "youtube": "IwOfCgkyEj0"
+        "youtube": "IwOfCgkyEj0",
+        "artist_type": "solo"
     },
     {
         "album": "Gran Turismo (Remastered)",
@@ -401,7 +439,8 @@
         "title": "My Favourite Game",
         "card_number": "00039",
         "spotify": "0Ui05Ov0s4PnRc4JI3Pilg",
-        "youtube": "EvIG8Gl6038"
+        "youtube": "EvIG8Gl6038",
+        "artist_type": "group"
     },
     {
         "album": "LOS",
@@ -412,7 +451,8 @@
         "title": "One Night Stand (feat. Sevn Alias)",
         "card_number": "00040",
         "spotify": "2no9x9FRytP9PnB3CQPYSs",
-        "youtube": "gt28ZAGiNIo"
+        "youtube": "gt28ZAGiNIo",
+        "artist_type": "group"
     },
     {
         "album": "Fanmail",
@@ -422,7 +462,8 @@
         "title": "No Scrubs",
         "card_number": "00041",
         "spotify": "1KGi9sZVMeszgZOWivFpxs",
-        "youtube": "rmOd7z8Edrg"
+        "youtube": "rmOd7z8Edrg",
+        "artist_type": "group"
     },
     {
         "album": "1989 (Deluxe)",
@@ -432,7 +473,8 @@
         "title": "Blank Space",
         "card_number": "00042",
         "spotify": "1u8c2t2Cy7UBoG4ArRcF5g",
-        "youtube": "2mIBS3fHp6A"
+        "youtube": "2mIBS3fHp6A",
+        "artist_type": "solo"
     },
     {
         "album": "The Supremes A' Go-Go (Expanded Edition)",
@@ -442,7 +484,8 @@
         "title": "You Can't Hurry Love",
         "card_number": "00043",
         "spotify": "1OppEieGNdItZbE14gLBEv",
-        "youtube": "ovoBi3pXD_A"
+        "youtube": "ovoBi3pXD_A",
+        "artist_type": "group"
     },
     {
         "album": "Go West In the Navy",
@@ -452,7 +495,8 @@
         "title": "In the Navy - Original Version 1979",
         "card_number": "00044",
         "spotify": "4mjFMScEvHeM72791mXRCW",
-        "youtube": "q0J7F0Ab4uU"
+        "youtube": "q0J7F0Ab4uU",
+        "artist_type": "group"
     },
     {
         "album": "In Blue",
@@ -462,7 +506,8 @@
         "title": "Breathless",
         "card_number": "00045",
         "spotify": "5OQGeJ1ceykovrykZsGhqL",
-        "youtube": "CqQyqQeE83o"
+        "youtube": "CqQyqQeE83o",
+        "artist_type": "group"
     },
     {
         "album": "All Things Must Pass (2014 Remaster)",
@@ -472,7 +517,8 @@
         "title": "My Sweet Lord (2014 Remaster)",
         "card_number": "00046",
         "spotify": "0KZodeWxqxd88F9wY1cqgs",
-        "youtube": "jiFDiW312v0"
+        "youtube": "jiFDiW312v0",
+        "artist_type": "solo"
     },
     {
         "album": "Metallica",
@@ -482,7 +528,8 @@
         "title": "Nothing Else Matters",
         "card_number": "00047",
         "spotify": "0nLiqZ6A27jJri2VCalIUs",
-        "youtube": "ozXZnwYTMbs"
+        "youtube": "ozXZnwYTMbs",
+        "artist_type": "group"
     },
     {
         "album": "Face Value (Deluxe Editon)",
@@ -492,7 +539,8 @@
         "title": "In The Air Tonight - 2015 Remastered",
         "card_number": "00048",
         "spotify": "18AXbzPzBS8Y3AkgSxzJPb",
-        "youtube": "rvUjjtZ_opk"
+        "youtube": "rvUjjtZ_opk",
+        "artist_type": "solo"
     },
     {
         "album": "Zigeunerjongen",
@@ -502,7 +550,8 @@
         "title": "Selina",
         "card_number": "00049",
         "spotify": "0uF5cM7vvdZzMoGxf0N1iq",
-        "youtube": "ySiZ2E-WICg"
+        "youtube": "ySiZ2E-WICg",
+        "artist_type": "solo"
     },
     {
         "album": "The Velvet Rope",
@@ -512,7 +561,8 @@
         "title": "Together Again",
         "card_number": "00050",
         "spotify": "1aJnGme5ZRltYTp8FJ52eZ",
-        "youtube": "5CHEqJgf7dw"
+        "youtube": "5CHEqJgf7dw",
+        "artist_type": "solo"
     },
     {
         "album": "Hollands Glorie Hollandse Hits Top 100",
@@ -522,7 +572,8 @@
         "title": "'t Is moeilijk bescheiden te blijven",
         "card_number": "00051",
         "spotify": "0wskFtEnP8CTcg8GXanKhF",
-        "youtube": "6FfCClG6Tuc"
+        "youtube": "6FfCClG6Tuc",
+        "artist_type": "solo"
     },
     {
         "album": "Trompetisto",
@@ -532,7 +583,8 @@
         "title": "Trompetisto",
         "card_number": "00052",
         "spotify": "7LZQAYj5NmW7Db2y8k7dXm",
-        "youtube": "WMg9Y87h2Do"
+        "youtube": "WMg9Y87h2Do",
+        "artist_type": "solo"
     },
     {
         "album": "Funk Wav Bounces Vol.1",
@@ -546,7 +598,8 @@
         "title": "Feels (feat. Pharrell Williams, Katy Perry & Big Sean)",
         "card_number": "00053",
         "spotify": "5bcTCxgc7xVfSaMV3RuVke",
-        "youtube": "ozv4q2ov3Mk"
+        "youtube": "ozv4q2ov3Mk",
+        "artist_type": "group"
     },
     {
         "album": "Too Low For Zero",
@@ -556,7 +609,8 @@
         "title": "I'm Still Standing",
         "card_number": "00054",
         "spotify": "1jDJFeK9x3OZboIAHsY9k2",
-        "youtube": "RMndME63PMo"
+        "youtube": "RMndME63PMo",
+        "artist_type": "solo"
     },
     {
         "album": "In The Lonely Hour",
@@ -566,7 +620,8 @@
         "title": "Stay With Me",
         "card_number": "00055",
         "spotify": "5Nm9ERjJZ5oyfXZTECKmRt",
-        "youtube": "bXDSR4GggUU"
+        "youtube": "bXDSR4GggUU",
+        "artist_type": "solo"
     },
     {
         "album": "Tattoo",
@@ -576,7 +631,8 @@
         "title": "Tattoo",
         "card_number": "00056",
         "spotify": "1DmW5Ep6ywYwxc2HMT5BG6",
-        "youtube": "PcCD9n0ZYew"
+        "youtube": "PcCD9n0ZYew",
+        "artist_type": "solo"
     },
     {
         "album": "Love Is In Your Eyes",
@@ -586,7 +642,8 @@
         "title": "Love Is In Your Eyes",
         "card_number": "00057",
         "spotify": "1sFnu4GJ6O7z1V9xGaCnlv",
-        "youtube": "DH3x0OzX4qQ"
+        "youtube": "DH3x0OzX4qQ",
+        "artist_type": "solo"
     },
     {
         "album": "Jam",
@@ -596,7 +653,8 @@
         "title": "Toen Ik Je Zag - Single Version",
         "card_number": "00058",
         "spotify": "0PynPGqWuKWpxoAKZvRA0t",
-        "youtube": "XgMnPX6AP6A"
+        "youtube": "XgMnPX6AP6A",
+        "artist_type": "solo"
     },
     {
         "album": "All the Lost Souls",
@@ -606,7 +664,8 @@
         "title": "1973",
         "card_number": "00059",
         "spotify": "1BV0m40U0M4t1SLIsDnwZl",
-        "youtube": "cW6T0X4FytI"
+        "youtube": "cW6T0X4FytI",
+        "artist_type": "solo"
     },
     {
         "album": "No Strings Attached",
@@ -616,17 +675,19 @@
         "title": "It's Gonna Be Me",
         "card_number": "00060",
         "spotify": "35zGjsxI020C2NPKp2fzS7",
-        "youtube": "uWuNCQRcy7M"
+        "youtube": "uWuNCQRcy7M",
+        "artist_type": "group"
     },
     {
-        "album": "I Ain\u2019t Worried (Music From The Motion Picture \"Top Gun: Maverick\")",
+        "album": "I Ain’t Worried (Music From The Motion Picture \"Top Gun: Maverick\")",
         "artists": [
             "OneRepublic"
         ],
         "title": "I Ain't Worried",
         "card_number": "00061",
         "spotify": "4h9wh7iOZ0GGn8QVp4RAOB",
-        "youtube": "mNEUkkoUoIA"
+        "youtube": "mNEUkkoUoIA",
+        "artist_type": "group"
     },
     {
         "album": "Divinely Uninspired To A Hellish Extent (Extended Edition)",
@@ -636,7 +697,8 @@
         "title": "Before You Go",
         "card_number": "00062",
         "spotify": "2gMXnyrvIjhVBUZwvLZDMP",
-        "youtube": "QpljgJPFWl8"
+        "youtube": "QpljgJPFWl8",
+        "artist_type": "solo"
     },
     {
         "album": "Betaalbare Romantiek",
@@ -646,7 +708,8 @@
         "title": "Noodgeval",
         "card_number": "00063",
         "spotify": "2LcmbuYX7tyR4DWy3b273L",
-        "youtube": "Nm64Eag373Y"
+        "youtube": "Nm64Eag373Y",
+        "artist_type": "group"
     },
     {
         "album": "Display",
@@ -656,7 +719,8 @@
         "title": "Love Me Just a Little Bit More (Totally Hooked on You)",
         "card_number": "00064",
         "spotify": "1vXlbimYzL1wBy7xgpBoYz",
-        "youtube": "7g0-DdXHcXc"
+        "youtube": "7g0-DdXHcXc",
+        "artist_type": "group"
     },
     {
         "album": "Secrets (Remix Package)",
@@ -666,7 +730,8 @@
         "title": "You're Makin' Me High",
         "card_number": "00065",
         "spotify": "09I1TnKW1WPtD8tnQxRtkD",
-        "youtube": "WrWhUjm9pQ8"
+        "youtube": "WrWhUjm9pQ8",
+        "artist_type": "solo"
     },
     {
         "album": "The Age of Consent",
@@ -676,7 +741,8 @@
         "title": "Why ?",
         "card_number": "00066",
         "spotify": "7vOLJwP5O0woITaIQWOoUX",
-        "youtube": "h7Jovvl7GJQ"
+        "youtube": "h7Jovvl7GJQ",
+        "artist_type": "group"
     },
     {
         "album": "I Should Coco",
@@ -686,7 +752,8 @@
         "title": "Alright",
         "card_number": "00067",
         "spotify": "5CQvKyzkWI7TnUu2oB9QZ0",
-        "youtube": "Bzsa8aktlcM"
+        "youtube": "Bzsa8aktlcM",
+        "artist_type": "group"
     },
     {
         "album": "Duran Duran",
@@ -696,17 +763,19 @@
         "title": "Ordinary World",
         "card_number": "00068",
         "spotify": "0wokCRaKD0zPNhMRXAgVsr",
-        "youtube": "z3BU9Z_x8qM"
+        "youtube": "z3BU9Z_x8qM",
+        "artist_type": "group"
     },
     {
         "album": "I AM...SASHA FIERCE - Platinum Edition",
         "artists": [
-            "Beyonc\u00e9"
+            "Beyoncé"
         ],
         "title": "Halo",
         "card_number": "00069",
         "spotify": "2CvOqDpQIMw69cCzWqr5yr",
-        "youtube": "wkABWE-WUC8"
+        "youtube": "wkABWE-WUC8",
+        "artist_type": "solo"
     },
     {
         "album": "Step By Step",
@@ -716,7 +785,8 @@
         "title": "Step by Step",
         "card_number": "00070",
         "spotify": "6J6RWKCPN5RFKHUKEUFjxS",
-        "youtube": "GDEDQ8TCzW8"
+        "youtube": "GDEDQ8TCzW8",
+        "artist_type": "group"
     },
     {
         "album": "Ice Queen",
@@ -726,7 +796,8 @@
         "title": "Ice Queen - Radio Edit",
         "card_number": "00071",
         "spotify": "5oT4to1dCek4Sq9dl4cASv",
-        "youtube": "WiiHyFm_Hhw"
+        "youtube": "WiiHyFm_Hhw",
+        "artist_type": "group"
     },
     {
         "album": "Hide U",
@@ -736,7 +807,8 @@
         "title": "Hide U",
         "card_number": "00072",
         "spotify": "5UiOzmPPJ2nu1EIxK4jEgM",
-        "youtube": "qvmM3Vbg0xM"
+        "youtube": "qvmM3Vbg0xM",
+        "artist_type": "group"
     },
     {
         "album": "Happy Hardcore Top 100",
@@ -746,7 +818,8 @@
         "title": "Poing!",
         "card_number": "00073",
         "spotify": "1mVUAFBGkVRvbNG5HFBtoK",
-        "youtube": "btBYjGHew7E"
+        "youtube": "btBYjGHew7E",
+        "artist_type": "group"
     },
     {
         "album": "Golven",
@@ -757,7 +830,8 @@
         "title": "Treur Niet (Ode Aan Het Leven)",
         "card_number": "00074",
         "spotify": "11iIeclbEWUhkmLArE9Hr0",
-        "youtube": "JDd_BRlevbE"
+        "youtube": "JDd_BRlevbE",
+        "artist_type": "group"
     },
     {
         "album": "Tattoos",
@@ -768,7 +842,8 @@
         "title": "Talk Dirty (feat. 2 Chainz)",
         "card_number": "00075",
         "spotify": "5l3CML2OnzfNs5RfVgbcLt",
-        "youtube": "ohoRVPLqqr0"
+        "youtube": "ohoRVPLqqr0",
+        "artist_type": "group"
     },
     {
         "album": "Niemand In De Stad",
@@ -778,7 +853,8 @@
         "title": "Nergens Goed Voor",
         "card_number": "00076",
         "spotify": "5EpSmQE2weYNm5CarwhFge",
-        "youtube": "EOyPDq_XHQk"
+        "youtube": "EOyPDq_XHQk",
+        "artist_type": "group"
     },
     {
         "album": "Rather Be (feat. Jess Glynne)",
@@ -789,7 +865,8 @@
         "title": "Rather Be (feat. Jess Glynne)",
         "card_number": "00077",
         "spotify": "3s4U7OHV7gnj42VV72eSZ6",
-        "youtube": "jUjDcqdvCrk"
+        "youtube": "jUjDcqdvCrk",
+        "artist_type": "group"
     },
     {
         "album": "My Head Is An Animal",
@@ -799,7 +876,8 @@
         "title": "Little Talks",
         "card_number": "00078",
         "spotify": "2ihCaVdNZmnHZWt0fvAM7B",
-        "youtube": "IY8rOSyR5Rw"
+        "youtube": "IY8rOSyR5Rw",
+        "artist_type": "group"
     },
     {
         "album": "Tragic Kingdom",
@@ -809,7 +887,8 @@
         "title": "Just A Girl",
         "card_number": "00079",
         "spotify": "5lWRaa0fBxDE5yU91npPq7",
-        "youtube": "PHzOOQfhPFg"
+        "youtube": "PHzOOQfhPFg",
+        "artist_type": "group"
     },
     {
         "album": "The River",
@@ -819,7 +898,8 @@
         "title": "Hungry Heart",
         "card_number": "00080",
         "spotify": "1KsI8NEeAna8ZIdojI3FiT",
-        "youtube": "boJhWtw-6Gg"
+        "youtube": "boJhWtw-6Gg",
+        "artist_type": "solo"
     },
     {
         "album": "Sound Loaded",
@@ -829,7 +909,8 @@
         "title": "She Bangs - English Version",
         "card_number": "00081",
         "spotify": "1uPrIHgYztXSkkcts9jet8",
-        "youtube": "CsF_lqnALQw"
+        "youtube": "CsF_lqnALQw",
+        "artist_type": "solo"
     },
     {
         "album": "Sandy (Remastered)",
@@ -839,7 +920,8 @@
         "title": "Ik Ben Verliefd Op John Travolta",
         "card_number": "00082",
         "spotify": "5tC59DDuaODHeYpX4kKsRZ",
-        "youtube": "RPUFNPVaNJo"
+        "youtube": "RPUFNPVaNJo",
+        "artist_type": "solo"
     },
     {
         "album": "Aaliyah",
@@ -849,7 +931,8 @@
         "title": "Try Again",
         "card_number": "00083",
         "spotify": "6Wnlq1Pu3I0BajLvxn05Vr",
-        "youtube": "2aHYqkCb6xM"
+        "youtube": "2aHYqkCb6xM",
+        "artist_type": "solo"
     },
     {
         "album": "Ride",
@@ -859,7 +942,8 @@
         "title": "Trackin'",
         "card_number": "00084",
         "spotify": "4iVpylB55RQJYl6QxqdBbt",
-        "youtube": "QUT3aZ8a3I4"
+        "youtube": "QUT3aZ8a3I4",
+        "artist_type": "solo"
     },
     {
         "album": "Den Uyl Is In Den Olie",
@@ -870,7 +954,8 @@
         "title": "Den Uyl Is In Den Olie",
         "card_number": "00085",
         "spotify": "5Itbiy8MU4sX2zszA1bELD",
-        "youtube": "T4xZXPLsKi8"
+        "youtube": "T4xZXPLsKi8",
+        "artist_type": "group"
     },
     {
         "album": "Als Het Om De Liefde Gaat (Expanded Edition)",
@@ -880,17 +965,19 @@
         "title": "Als Het Om De Liefde Gaat",
         "card_number": "00086",
         "spotify": "0ehNTBTIg4yPF0gwSSUqVM",
-        "youtube": "fwebfPc5mh4"
+        "youtube": "fwebfPc5mh4",
+        "artist_type": "group"
     },
     {
         "album": "Hard To Say Goodbye",
         "artists": [
-            "ROND\u00c9"
+            "RONDÉ"
         ],
         "title": "Hard To Say Goodbye",
         "card_number": "00087",
         "spotify": "3AT0yKs2cWdKII3JBxzmqv",
-        "youtube": "YLSogDMKj20"
+        "youtube": "YLSogDMKj20",
+        "artist_type": "group"
     },
     {
         "album": "Disraeli Gears (Deluxe Edition)",
@@ -900,7 +987,8 @@
         "title": "Sunshine Of Your Love",
         "card_number": "00088",
         "spotify": "2K2M0TcglCRLLpFOzKeFZA",
-        "youtube": "y_u1eu6Lpds"
+        "youtube": "y_u1eu6Lpds",
+        "artist_type": "group"
     },
     {
         "album": "(What's The Story) Morning Glory?",
@@ -910,7 +998,8 @@
         "title": "Don't Look Back In Anger",
         "card_number": "00089",
         "spotify": "7ppPZa3TRUSGKaks9wH7VT",
-        "youtube": "oplra1FJxWI"
+        "youtube": "oplra1FJxWI",
+        "artist_type": "group"
     },
     {
         "album": "De Fik Erin",
@@ -920,7 +1009,8 @@
         "title": "Slaap",
         "card_number": "00090",
         "spotify": "4pdhkd4q0efLlNXGFWHR99",
-        "youtube": "RDEr55Dndj4"
+        "youtube": "RDEr55Dndj4",
+        "artist_type": "group"
     },
     {
         "album": "At Night, Alone.",
@@ -931,7 +1021,8 @@
         "title": "I Took A Pill In Ibiza - Seeb Remix",
         "card_number": "00091",
         "spotify": "0vbtURX4qv1l7besfwmnD8",
-        "youtube": "u3VFzuUiTGw"
+        "youtube": "u3VFzuUiTGw",
+        "artist_type": "solo"
     },
     {
         "album": "Nothing Less",
@@ -941,7 +1032,8 @@
         "title": "I Would Stay",
         "card_number": "00092",
         "spotify": "3GZFKiGVYv3SBQ6PLf3JgF",
-        "youtube": "fGjy9qbmzWI"
+        "youtube": "fGjy9qbmzWI",
+        "artist_type": "group"
     },
     {
         "album": "Delilah",
@@ -951,7 +1043,8 @@
         "title": "Delilah",
         "card_number": "00093",
         "spotify": "2v8B8d17Xxu9uLU5sNiHSL",
-        "youtube": "Qvo5SeAwz88"
+        "youtube": "Qvo5SeAwz88",
+        "artist_type": "solo"
     },
     {
         "album": "Talk That Talk",
@@ -962,7 +1055,8 @@
         "title": "We Found Love",
         "card_number": "00094",
         "spotify": "6qn9YLKt13AGvpq9jfO8py",
-        "youtube": "GchEVSx9XEA"
+        "youtube": "GchEVSx9XEA",
+        "artist_type": "group"
     },
     {
         "album": "Afraid Of The Dark",
@@ -972,7 +1066,8 @@
         "title": "Afraid Of The Dark",
         "card_number": "00095",
         "spotify": "2vSLSJH9lHKne3zUKYBVPI",
-        "youtube": "TP7CPfj-N98"
+        "youtube": "TP7CPfj-N98",
+        "artist_type": "group"
     },
     {
         "album": "Celebration (double disc version)",
@@ -982,7 +1077,8 @@
         "title": "Material Girl",
         "card_number": "00096",
         "spotify": "22sLuJYcvZOSoLLRYev1s5",
-        "youtube": "3j4jx9jGei4"
+        "youtube": "3j4jx9jGei4",
+        "artist_type": "solo"
     },
     {
         "album": "70's Funk Classics",
@@ -993,7 +1089,8 @@
         "title": "Get Up I Feel Like Being Like A Sex Machine, Pts. 1 & 2",
         "card_number": "00097",
         "spotify": "6hpmTwgNCz81H2bFEREx29",
-        "youtube": "-bxHNZ_sEBI"
+        "youtube": "-bxHNZ_sEBI",
+        "artist_type": "solo"
     },
     {
         "album": "Rebel Yell",
@@ -1003,7 +1100,8 @@
         "title": "Rebel Yell",
         "card_number": "00098",
         "spotify": "4TIJ7zSBNejpoIPaWpWRKc",
-        "youtube": "ESIKf_wtLnM"
+        "youtube": "ESIKf_wtLnM",
+        "artist_type": "solo"
     },
     {
         "album": "The Joshua Tree (Super Deluxe)",
@@ -1013,7 +1111,8 @@
         "title": "I Still Haven't Found What I'm Looking For",
         "card_number": "00099",
         "spotify": "6wpGqhRvJGNNXwWlPmkMyO",
-        "youtube": "neG5xgZbHOg"
+        "youtube": "neG5xgZbHOg",
+        "artist_type": "group"
     },
     {
         "album": "Zigeuner Hits (De Grootste Smartlappen Aller Tijden)",
@@ -1023,7 +1122,8 @@
         "title": "Maar vanavond heb ik hoofdpijn",
         "card_number": "00100",
         "spotify": "1asn1bjf6axDWIsuus6P9U",
-        "youtube": "e6m8qXv6U0Y"
+        "youtube": "e6m8qXv6U0Y",
+        "artist_type": "solo"
     },
     {
         "album": "7",
@@ -1033,7 +1133,8 @@
         "title": "It Must Be Love",
         "card_number": "00101",
         "spotify": "0yvomNP4HdLSmqHXkhCsgS",
-        "youtube": "D5HBvTVyjS4"
+        "youtube": "D5HBvTVyjS4",
+        "artist_type": "group"
     },
     {
         "album": "Body Wishes",
@@ -1043,7 +1144,8 @@
         "title": "Baby Jane - 2008 Remaster",
         "card_number": "00102",
         "spotify": "1wrT33b6HuKlpk9ziscEUY",
-        "youtube": "wrJv4G3Yyvs"
+        "youtube": "wrJv4G3Yyvs",
+        "artist_type": "solo"
     },
     {
         "album": "Around The World",
@@ -1053,7 +1155,8 @@
         "title": "Summer All over Again",
         "card_number": "00103",
         "spotify": "47fpcRBw3vZ2Irunh9lzC2",
-        "youtube": "ohIxfJCfauQ"
+        "youtube": "ohIxfJCfauQ",
+        "artist_type": "solo"
     },
     {
         "album": "SNAP",
@@ -1063,7 +1166,8 @@
         "title": "SNAP",
         "card_number": "00104",
         "spotify": "76OGwb5RA9h4FxQPT33ekc",
-        "youtube": "i8um1rusYWE"
+        "youtube": "i8um1rusYWE",
+        "artist_type": "solo"
     },
     {
         "album": "Schubert Dip",
@@ -1073,7 +1177,8 @@
         "title": "Unbelievable",
         "card_number": "00105",
         "spotify": "5VYTKiOnHw4iTrB9pG3yum",
-        "youtube": "sfCLt0kTd5E"
+        "youtube": "sfCLt0kTd5E",
+        "artist_type": "group"
     },
     {
         "album": "Twilight Zone",
@@ -1083,7 +1188,8 @@
         "title": "Twilight Zone - Single Version",
         "card_number": "00106",
         "spotify": "6PzkzHvse5Od5l23RC71Pk",
-        "youtube": "oLhM3FzMbH0"
+        "youtube": "oLhM3FzMbH0",
+        "artist_type": "group"
     },
     {
         "album": "Studio Killers (Special Edition)",
@@ -1093,7 +1199,8 @@
         "title": "Ode to the Bouncer",
         "card_number": "00107",
         "spotify": "4ZMrs7Zg8PJfAQjxFzzKPq",
-        "youtube": "R6kXsSJlOio"
+        "youtube": "R6kXsSJlOio",
+        "artist_type": "group"
     },
     {
         "album": "Vanessa Paradis",
@@ -1103,7 +1210,8 @@
         "title": "Be My Baby",
         "card_number": "00108",
         "spotify": "5UkoitnvaDUSsq7cVsOdOh",
-        "youtube": "5uokx8_uS5A"
+        "youtube": "5uokx8_uS5A",
+        "artist_type": "solo"
     },
     {
         "album": "Tension (Deluxe)",
@@ -1113,7 +1221,8 @@
         "title": "Padam Padam",
         "card_number": "00109",
         "spotify": "44MuEHdlociG8KjhPhOVw5",
-        "youtube": "xWuwu3i7olk"
+        "youtube": "xWuwu3i7olk",
+        "artist_type": "solo"
     },
     {
         "album": "Flashdance (Original Soundtrack From The Motion Picture)",
@@ -1123,7 +1232,8 @@
         "title": "Maniac",
         "card_number": "00110",
         "spotify": "0QKfiqpEU4h9ycPSzIFwYe",
-        "youtube": "6GCNUeTFSbA"
+        "youtube": "6GCNUeTFSbA",
+        "artist_type": "solo"
     },
     {
         "album": "Holiday Rap: Best of Collector Mc Miker & DJ Sven (Original Version)",
@@ -1133,7 +1243,8 @@
         "title": "Holiday Rap - Version 1986",
         "card_number": "00111",
         "spotify": "2wCgOxYof67qXam24a3pHz",
-        "youtube": "fmmyRzx0UVE"
+        "youtube": "fmmyRzx0UVE",
+        "artist_type": "group"
     },
     {
         "album": "Costello Music",
@@ -1143,7 +1254,8 @@
         "title": "Chelsea Dagger",
         "card_number": "00112",
         "spotify": "1bCmvezFg5MRcENzCGG1Cy",
-        "youtube": "cHde73avRuQ"
+        "youtube": "cHde73avRuQ",
+        "artist_type": "group"
     },
     {
         "album": "Jagged Little Pill (2015 Remaster)",
@@ -1153,7 +1265,8 @@
         "title": "You Oughta Know - 2015 Remaster",
         "card_number": "00113",
         "spotify": "3jS7bB0oXVOwGFZn3aE5NV",
-        "youtube": "daR1a1jPfK8"
+        "youtube": "daR1a1jPfK8",
+        "artist_type": "solo"
     },
     {
         "album": "#3 Deluxe Version",
@@ -1164,7 +1277,8 @@
         "title": "Hall of Fame (feat. will.i.am)",
         "card_number": "00114",
         "spotify": "7wMq5n8mYSKlQIGECKUgTX",
-        "youtube": "5Xn6xX6u_Nk"
+        "youtube": "5Xn6xX6u_Nk",
+        "artist_type": "group"
     },
     {
         "album": "Taller In More Ways",
@@ -1174,7 +1288,8 @@
         "title": "Push The Button",
         "card_number": "00115",
         "spotify": "3EDS89HeAhHiZKlljciK0a",
-        "youtube": "ShaqG4iQlMA"
+        "youtube": "ShaqG4iQlMA",
+        "artist_type": "group"
     },
     {
         "album": "SOUR",
@@ -1184,7 +1299,8 @@
         "title": "good 4 u",
         "card_number": "00116",
         "spotify": "4ZtFanR9U6ndgddUvNcjcG",
-        "youtube": "aeDdS9aIpck"
+        "youtube": "aeDdS9aIpck",
+        "artist_type": "solo"
     },
     {
         "album": "Thank You",
@@ -1194,7 +1310,8 @@
         "title": "Superstar",
         "card_number": "00117",
         "spotify": "5u5MpBnvJejW9dHPrfWEXZ",
-        "youtube": "ckzDaKYscVo"
+        "youtube": "ckzDaKYscVo",
+        "artist_type": "solo"
     },
     {
         "album": "You",
@@ -1204,7 +1321,8 @@
         "title": "You",
         "card_number": "00118",
         "spotify": "6lbme14HiDWYmGiw1I2Dv6",
-        "youtube": "nBR0W47FguI"
+        "youtube": "nBR0W47FguI",
+        "artist_type": "group"
     },
     {
         "album": "Happier",
@@ -1215,7 +1333,8 @@
         "title": "Happier",
         "card_number": "00119",
         "spotify": "7BqHUALzNBTanL6OvsqmC1",
-        "youtube": "RE87rQkXdNw"
+        "youtube": "RE87rQkXdNw",
+        "artist_type": "group"
     },
     {
         "album": "Thriller",
@@ -1225,7 +1344,8 @@
         "title": "Beat It",
         "card_number": "00120",
         "spotify": "3BovdzfaX4jb5KFQwoPfAw",
-        "youtube": "WlTlUseVt7E"
+        "youtube": "WlTlUseVt7E",
+        "artist_type": "solo"
     },
     {
         "album": "Home",
@@ -1236,7 +1356,8 @@
         "title": "Feel the Love (feat. John Newman)",
         "card_number": "00121",
         "spotify": "0k73nWaD6RPx2sHFEkGPcn",
-        "youtube": "oABEGc8Dus0"
+        "youtube": "oABEGc8Dus0",
+        "artist_type": "group"
     },
     {
         "album": "SMASH",
@@ -1247,7 +1368,8 @@
         "title": "Hello",
         "card_number": "00122",
         "spotify": "3WBbgNlgrzVKkRiiBrQAJJ",
-        "youtube": "WmH4iWoJfTo"
+        "youtube": "WmH4iWoJfTo",
+        "artist_type": "group"
     },
     {
         "album": "The Road Ahead",
@@ -1257,7 +1379,8 @@
         "title": "The Road Ahead (Miles Of The Unknown)",
         "card_number": "00123",
         "spotify": "7uVUNMMVCD6Bdzeh3GHQG2",
-        "youtube": "VWZiRh4QJDM"
+        "youtube": "VWZiRh4QJDM",
+        "artist_type": "group"
     },
     {
         "album": "Greatest Hits: Blondie",
@@ -1267,7 +1390,8 @@
         "title": "Denis",
         "card_number": "00124",
         "spotify": "2r9wqqaPMXq6goFO396cfq",
-        "youtube": "pLV2ZHM5Hf0"
+        "youtube": "pLV2ZHM5Hf0",
+        "artist_type": "group"
     },
     {
         "album": "Doll Domination (Deluxe)",
@@ -1277,7 +1401,8 @@
         "title": "When I Grow Up",
         "card_number": "00125",
         "spotify": "21pySLskKIKrhDziCX5ojQ",
-        "youtube": "Z0iVOHywaMo"
+        "youtube": "Z0iVOHywaMo",
+        "artist_type": "group"
     },
     {
         "album": "Children Of The Night",
@@ -1287,7 +1412,8 @@
         "title": "Children Of The Night - Radio Edit",
         "card_number": "00126",
         "spotify": "1fGqXnx6lkyfCUTORlPYT6",
-        "youtube": "BQj5UPuHdPY"
+        "youtube": "BQj5UPuHdPY",
+        "artist_type": "group"
     },
     {
         "album": "Come Prima",
@@ -1297,7 +1423,8 @@
         "title": "Carolientje",
         "card_number": "00127",
         "spotify": "5sIxiugKMRHJzbfZiNGVWT",
-        "youtube": "LIU_JaDi1t8"
+        "youtube": "LIU_JaDi1t8",
+        "artist_type": "solo"
     },
     {
         "album": "Medusa",
@@ -1307,7 +1434,8 @@
         "title": "No More \"I Love You's\"",
         "card_number": "00128",
         "spotify": "2Pn5gvVioma5LHPxgEBBmD",
-        "youtube": "NSkboTTTmpg"
+        "youtube": "NSkboTTTmpg",
+        "artist_type": "solo"
     },
     {
         "album": "The Blueprint 3",
@@ -1318,7 +1446,8 @@
         "title": "Empire State Of Mind",
         "card_number": "00129",
         "spotify": "2igwFfvr1OAGX9SKDCPBwO",
-        "youtube": "tqKWshKUC5E"
+        "youtube": "tqKWshKUC5E",
+        "artist_type": "group"
     },
     {
         "album": "Back To Black (Deluxe Edition)",
@@ -1328,7 +1457,8 @@
         "title": "Back To Black",
         "card_number": "00130",
         "spotify": "3FAclTFfvUuQYnEsptbK8w",
-        "youtube": "4Q4Gy2Z7xZ0"
+        "youtube": "4Q4Gy2Z7xZ0",
+        "artist_type": "solo"
     },
     {
         "album": "Vluchtstrook",
@@ -1340,7 +1470,8 @@
         "title": "Vluchtstrook",
         "card_number": "00131",
         "spotify": "63JrADDfrcjOaI6lyVkN3c",
-        "youtube": "ZzicHU4rJLo"
+        "youtube": "ZzicHU4rJLo",
+        "artist_type": "group"
     },
     {
         "album": "Mellow Gold",
@@ -1350,7 +1481,8 @@
         "title": "Loser",
         "card_number": "00132",
         "spotify": "5NTZM8YYeKM2YsGSffVIge",
-        "youtube": "CI-rKJdUiuU"
+        "youtube": "CI-rKJdUiuU",
+        "artist_type": "solo"
     },
     {
         "album": "Affection",
@@ -1362,7 +1494,8 @@
         "title": "All Around the World - Remastered",
         "card_number": "00133",
         "spotify": "1DapqOfkDAQCiKnvfwKo0g",
-        "youtube": "xbEkjsGevss"
+        "youtube": "xbEkjsGevss",
+        "artist_type": "solo"
     },
     {
         "album": "Discography - Complete Singles Collection",
@@ -1372,7 +1505,8 @@
         "title": "Always on My Mind",
         "card_number": "00134",
         "spotify": "07ABETRdek3ACMpRPvQuaT",
-        "youtube": "GJ-E5Z6tnX8"
+        "youtube": "GJ-E5Z6tnX8",
+        "artist_type": "group"
     },
     {
         "album": "True (Special Edition)",
@@ -1382,7 +1516,8 @@
         "title": "True - 2003 Remaster",
         "card_number": "00135",
         "spotify": "10I09MLZCY4pK37XxAfkw0",
-        "youtube": "sWBueqYA2Es"
+        "youtube": "sWBueqYA2Es",
+        "artist_type": "group"
     },
     {
         "album": "30",
@@ -1392,7 +1527,8 @@
         "title": "Easy On Me",
         "card_number": "00136",
         "spotify": "46IZ0fSY2mpAiktS3KOqds",
-        "youtube": "lQMHoAs6PdY"
+        "youtube": "lQMHoAs6PdY",
+        "artist_type": "solo"
     },
     {
         "album": "The Highlights",
@@ -1403,7 +1539,8 @@
         "title": "Pray For Me",
         "card_number": "00137",
         "spotify": "6huNf4dutXRjJyGn7f5BPS",
-        "youtube": "T0pYq_Saf7g"
+        "youtube": "T0pYq_Saf7g",
+        "artist_type": "group"
     },
     {
         "album": "Nightflight to Venus",
@@ -1413,7 +1550,8 @@
         "title": "Rasputin",
         "card_number": "00138",
         "spotify": "5jkFvD4UJrmdoezzT1FRoP",
-        "youtube": "Nl_Eo2QzqU4"
+        "youtube": "Nl_Eo2QzqU4",
+        "artist_type": "group"
     },
     {
         "album": "Seal",
@@ -1423,17 +1561,19 @@
         "title": "Crazy",
         "card_number": "00139",
         "spotify": "10tdqQKFhddpkjzxllTVRj",
-        "youtube": "Oj3gIqTsOXc"
+        "youtube": "Oj3gIqTsOXc",
+        "artist_type": "solo"
     },
     {
-        "album": "L'Envers Du D\u00e9cor",
+        "album": "L'Envers Du Décor",
         "artists": [
             "Sita"
         ],
         "title": "Happy",
         "card_number": "00140",
         "spotify": "2G8czBYoqbDYj9C9bks1P8",
-        "youtube": "bWcolJYKdDE"
+        "youtube": "bWcolJYKdDE",
+        "artist_type": "solo"
     },
     {
         "album": "Met Jou",
@@ -1443,7 +1583,8 @@
         "title": "Ga Dan",
         "card_number": "00141",
         "spotify": "2blXSv7fqBsyK7CdpLOeqL",
-        "youtube": "kgpFxg34hKU"
+        "youtube": "kgpFxg34hKU",
+        "artist_type": "solo"
     },
     {
         "album": "Purpose (Deluxe)",
@@ -1453,7 +1594,8 @@
         "title": "Love Yourself",
         "card_number": "00142",
         "spotify": "50kpGaPAhYJ3sGmk6vplg0",
-        "youtube": "WJUe3mr2gNM"
+        "youtube": "WJUe3mr2gNM",
+        "artist_type": "solo"
     },
     {
         "album": "Funhouse (Expanded Edition)",
@@ -1463,7 +1605,8 @@
         "title": "So What",
         "card_number": "00143",
         "spotify": "0JiY190vktuhSGN6aqJdrt",
-        "youtube": "IZBdA6agveQ"
+        "youtube": "IZBdA6agveQ",
+        "artist_type": "solo"
     },
     {
         "album": "The Collection",
@@ -1473,7 +1616,8 @@
         "title": "M'innamoro di te",
         "card_number": "00144",
         "spotify": "0JkIYMV0EByfeTYTr6dlLj",
-        "youtube": "VVpF4yl5itE"
+        "youtube": "VVpF4yl5itE",
+        "artist_type": "group"
     },
     {
         "album": "Forever Young (Super Deluxe Edition; 2019 Remaster)",
@@ -1483,7 +1627,8 @@
         "title": "Big in Japan - Single Version; 2019 Remaster",
         "card_number": "00145",
         "spotify": "3TieIQTlipul7oxGldyX09",
-        "youtube": "x1hqXFIvZzA"
+        "youtube": "x1hqXFIvZzA",
+        "artist_type": "group"
     },
     {
         "album": "De Overkant",
@@ -1494,7 +1639,8 @@
         "title": "De Overkant",
         "card_number": "00146",
         "spotify": "4afGO0WTInDhK2C3dolz8z",
-        "youtube": "9Ycl5xtHzxo"
+        "youtube": "9Ycl5xtHzxo",
+        "artist_type": "group"
     },
     {
         "album": "Voicenotes",
@@ -1504,7 +1650,8 @@
         "title": "Attention",
         "card_number": "00147",
         "spotify": "5cF0dROlMOK5uNZtivgu50",
-        "youtube": "94CegRuTZNA"
+        "youtube": "94CegRuTZNA",
+        "artist_type": "solo"
     },
     {
         "album": "Elephunk",
@@ -1514,17 +1661,19 @@
         "title": "Let's Get It Started - Spike Mix",
         "card_number": "00148",
         "spotify": "4hfIVhq0F0zFUcrbecsYmo",
-        "youtube": "IKqV7DB8Iwg"
+        "youtube": "IKqV7DB8Iwg",
+        "artist_type": "group"
     },
     {
         "album": "Tijdloos",
         "artists": [
-            "Andr\u00e9 van Duin"
+            "André van Duin"
         ],
         "title": "Het Pizzalied",
         "card_number": "00149",
         "spotify": "47crdP8evgni5WiTUVr5Pe",
-        "youtube": "sG4Z4hHa2hs"
+        "youtube": "sG4Z4hHa2hs",
+        "artist_type": "solo"
     },
     {
         "album": "=",
@@ -1534,7 +1683,8 @@
         "title": "Shivers",
         "card_number": "00150",
         "spotify": "50nfwKoDiSYg8zOCREWAm5",
-        "youtube": "z2_Lrg6rRks"
+        "youtube": "z2_Lrg6rRks",
+        "artist_type": "solo"
     },
     {
         "album": "Harry's House",
@@ -1544,7 +1694,8 @@
         "title": "Late Night Talking",
         "card_number": "00151",
         "spotify": "1qEmFfgcLObUfQm0j1W2CK",
-        "youtube": "RwT77rlp2CE"
+        "youtube": "RwT77rlp2CE",
+        "artist_type": "solo"
     },
     {
         "album": "Balance",
@@ -1554,7 +1705,8 @@
         "title": "Teenage Superstar",
         "card_number": "00152",
         "spotify": "04tlQWcXDOoiJKmZObtCYm",
-        "youtube": "iR_7pbLY13c"
+        "youtube": "iR_7pbLY13c",
+        "artist_type": "solo"
     },
     {
         "album": "Free Wired",
@@ -1566,7 +1718,8 @@
         "title": "Like A G6",
         "card_number": "00153",
         "spotify": "5AyL2kgLtTWEu3qO3B9SqK",
-        "youtube": "GvgJEznqtms"
+        "youtube": "GvgJEznqtms",
+        "artist_type": "group"
     },
     {
         "album": "The Blues Brothers Original Motion Picture Soundtrack",
@@ -1576,7 +1729,8 @@
         "title": "Everybody Needs Somebody to Love",
         "card_number": "00154",
         "spotify": "1CtKHwDqsH3ctcCCI18N0g",
-        "youtube": "wDvIGZ-_au4"
+        "youtube": "wDvIGZ-_au4",
+        "artist_type": "group"
     },
     {
         "album": "Future Nostalgia",
@@ -1586,7 +1740,8 @@
         "title": "Don't Start Now",
         "card_number": "00155",
         "spotify": "3PfIrDoz19wz7qK7tYeu62",
-        "youtube": "xjiYBGs0TUA"
+        "youtube": "xjiYBGs0TUA",
+        "artist_type": "solo"
     },
     {
         "album": "Het Beste Van Boudewijn De Groot",
@@ -1596,7 +1751,8 @@
         "title": "Het Land Van Maas En Waal",
         "card_number": "00156",
         "spotify": "2nk4SnUS6xe1iB5SeIBbgo",
-        "youtube": "ts8PBliw98g"
+        "youtube": "ts8PBliw98g",
+        "artist_type": "solo"
     },
     {
         "album": "Dreamland",
@@ -1606,7 +1762,8 @@
         "title": "Ride on Time",
         "card_number": "00157",
         "spotify": "3pgainA2dH9c7e8JVYGRCN",
-        "youtube": "M0quXl_od3g"
+        "youtube": "M0quXl_od3g",
+        "artist_type": "group"
     },
     {
         "album": "Blur: The Best Of",
@@ -1616,7 +1773,8 @@
         "title": "Girls & Boys",
         "card_number": "00158",
         "spotify": "5CeL9C3bsoe4yzYS1Qz8cw",
-        "youtube": "1YXc0Zrcsx0"
+        "youtube": "1YXc0Zrcsx0",
+        "artist_type": "group"
     },
     {
         "album": "Booze It Up!",
@@ -1626,7 +1784,8 @@
         "title": "Party Affair",
         "card_number": "00159",
         "spotify": "3nqXHuMyW6cwUIMC6bm49h",
-        "youtube": "Yl3S9xDIwbg"
+        "youtube": "Yl3S9xDIwbg",
+        "artist_type": "solo"
     },
     {
         "album": "Stories",
@@ -1636,7 +1795,8 @@
         "title": "Waiting For Love",
         "card_number": "00160",
         "spotify": "2P4OICZRVAQcYAV2JReRfj",
-        "youtube": "-ncIVUXZla8"
+        "youtube": "-ncIVUXZla8",
+        "artist_type": "solo"
     },
     {
         "album": "The Definitive Collection",
@@ -1646,7 +1806,8 @@
         "title": "I Just Called To Say I Love You - Single Version",
         "card_number": "00161",
         "spotify": "2W8J9Gfw5q8tSvsuWSnMBl",
-        "youtube": "djHiBp5oRnY"
+        "youtube": "djHiBp5oRnY",
+        "artist_type": "solo"
     },
     {
         "album": "I Love Dad",
@@ -1656,18 +1817,20 @@
         "title": "We Will Rock You",
         "card_number": "00162",
         "spotify": "03jhnLcIT8C4DhXnNecOZv",
-        "youtube": "TXGbhniTBrU"
+        "youtube": "TXGbhniTBrU",
+        "artist_type": "group"
     },
     {
         "album": "Tijdloos",
         "artists": [
-            "Andr\u00e9 van Duin",
+            "André van Duin",
             "Het Nederlands Elftal"
         ],
         "title": "Nederland, Die Heeft De Bal",
         "card_number": "00163",
         "spotify": "79584KOfxQ5i5VmtFqDAex",
-        "youtube": "5m58DkOv47g"
+        "youtube": "5m58DkOv47g",
+        "artist_type": "group"
     },
     {
         "album": "My Way (Expanded Edition)",
@@ -1677,7 +1840,8 @@
         "title": "My Way",
         "card_number": "00164",
         "spotify": "3spdoTYpuCpmq19tuD0bOe",
-        "youtube": "Qp6D71kQRhA"
+        "youtube": "Qp6D71kQRhA",
+        "artist_type": "solo"
     },
     {
         "album": "Rokstarr (Special Edition)",
@@ -1688,7 +1852,8 @@
         "title": "Higher",
         "card_number": "00165",
         "spotify": "1gNAEzINjeXnQ6Yy2kADe1",
-        "youtube": "IJDTnh260uk"
+        "youtube": "IJDTnh260uk",
+        "artist_type": "group"
     },
     {
         "album": "The Writing's On The Wall",
@@ -1698,7 +1863,8 @@
         "title": "Say My Name",
         "card_number": "00166",
         "spotify": "7H6ev70Weq6DdpZyyTmUXk",
-        "youtube": "JguQIUGoE3E"
+        "youtube": "JguQIUGoE3E",
+        "artist_type": "group"
     },
     {
         "album": "TOP 40 - Foute Hits (Zomer 2021)",
@@ -1708,7 +1874,8 @@
         "title": "Damn, I Think I Love You",
         "card_number": "00167",
         "spotify": "3yCmaQ9qgxrpEjqaZEVyhS",
-        "youtube": "FaoZ6ciEjR0"
+        "youtube": "FaoZ6ciEjR0",
+        "artist_type": "group"
     },
     {
         "album": "Destiny",
@@ -1718,7 +1885,8 @@
         "title": "Blame It on the Boogie",
         "card_number": "00168",
         "spotify": "3qI94hINNNeb4S7xQi18lS",
-        "youtube": "XWE-ujTSXP4"
+        "youtube": "XWE-ujTSXP4",
+        "artist_type": "group"
     },
     {
         "album": "Heart Shaped World",
@@ -1728,7 +1896,8 @@
         "title": "Wicked Game",
         "card_number": "00169",
         "spotify": "7w5AOd6HrDIHewHfpABEss",
-        "youtube": "oadhHk2xs6c"
+        "youtube": "oadhHk2xs6c",
+        "artist_type": "solo"
     },
     {
         "album": "Appetite For Destruction",
@@ -1738,7 +1907,8 @@
         "title": "Paradise City",
         "card_number": "00170",
         "spotify": "6eN1f9KNmiWEhpE2RhQqB5",
-        "youtube": "yGSsfsYzHGw"
+        "youtube": "yGSsfsYzHGw",
+        "artist_type": "group"
     },
     {
         "album": "I'm Your Baby Tonight (EP)",
@@ -1748,7 +1918,8 @@
         "title": "Higher Love - 1990 Original Mix",
         "card_number": "00171",
         "spotify": "6vqEctRr6hDFEeIkFUNWUf",
-        "youtube": "EpSi7r1i5mM"
+        "youtube": "EpSi7r1i5mM",
+        "artist_type": "solo"
     },
     {
         "album": "Never Gone",
@@ -1758,7 +1929,8 @@
         "title": "Incomplete",
         "card_number": "00172",
         "spotify": "0CnD7Hiw6pae6rLsZw5q5W",
-        "youtube": "QszbpWMsI5M"
+        "youtube": "QszbpWMsI5M",
+        "artist_type": "group"
     },
     {
         "album": "1 - Kinderen voor Kinderen",
@@ -1768,7 +1940,8 @@
         "title": "Ik Heb Zo Waanzinnig Gedroomd",
         "card_number": "00173",
         "spotify": "4A7tc8ZBC1fsJaNErPnWCo",
-        "youtube": "mGfLVaDJkdw"
+        "youtube": "mGfLVaDJkdw",
+        "artist_type": "group"
     },
     {
         "album": "Vanilla Ice Is Back! - Hip Hop Classics",
@@ -1778,7 +1951,8 @@
         "title": "Ice Ice Baby",
         "card_number": "00174",
         "spotify": "3XVozq1aeqsJwpXrEZrDJ9",
-        "youtube": "8819CVkxKPk"
+        "youtube": "8819CVkxKPk",
+        "artist_type": "solo"
     },
     {
         "album": "Nothing Really Matters",
@@ -1788,7 +1962,8 @@
         "title": "Nothing Really Matters",
         "card_number": "00175",
         "spotify": "4fGbdX3qUTOS8Kpsc8hQT6",
-        "youtube": "eLaNBbKJPfw"
+        "youtube": "eLaNBbKJPfw",
+        "artist_type": "solo"
     },
     {
         "album": "Go Get It",
@@ -1798,7 +1973,8 @@
         "title": "Shackles (Praise You)",
         "card_number": "00176",
         "spotify": "7JKEA8xYDoFp4q0QBW2PGg",
-        "youtube": "i1L2lToMlB4"
+        "youtube": "i1L2lToMlB4",
+        "artist_type": "group"
     },
     {
         "album": "Bigger, Better, Faster, More !",
@@ -1808,7 +1984,8 @@
         "title": "What's Up?",
         "card_number": "00177",
         "spotify": "0jWgAnTrNZmOGmqgvHhZEm",
-        "youtube": "LRx8_mdaAg8"
+        "youtube": "LRx8_mdaAg8",
+        "artist_type": "group"
     },
     {
         "album": "Over The Moon",
@@ -1818,7 +1995,8 @@
         "title": "She",
         "card_number": "00178",
         "spotify": "2jOd4SubLS4k6FYH3HpmzA",
-        "youtube": "hOMHEAw79qI"
+        "youtube": "hOMHEAw79qI",
+        "artist_type": "group"
     },
     {
         "album": "Back To Basics",
@@ -1828,7 +2006,8 @@
         "title": "Ain't No Other Man",
         "card_number": "00179",
         "spotify": "7huo2wvrCgRucUsjdSDLQV",
-        "youtube": "ZaSxJ0eMOEQ"
+        "youtube": "ZaSxJ0eMOEQ",
+        "artist_type": "solo"
     },
     {
         "album": "Where We Belong",
@@ -1838,7 +2017,8 @@
         "title": "No Matter What",
         "card_number": "00180",
         "spotify": "5KVPav34JaKkXwBTJHnPgo",
-        "youtube": "OwLG-dedmGg"
+        "youtube": "OwLG-dedmGg",
+        "artist_type": "group"
     },
     {
         "album": "A Night to Remember (Mixed By Tony Okungbowa & Jojoflores)",
@@ -1848,7 +2028,8 @@
         "title": "Last Night a D.J. Saved My Life",
         "card_number": "00181",
         "spotify": "34jtsFqKNRSJFa0r6ZRqQh",
-        "youtube": "Es2nK4ry4BM"
+        "youtube": "Es2nK4ry4BM",
+        "artist_type": "group"
     },
     {
         "album": "Highway to Hell",
@@ -1858,7 +2039,8 @@
         "title": "Highway to Hell",
         "card_number": "00182",
         "spotify": "2zYzyRzz6pRmhPzyfMEC8s",
-        "youtube": "MjAMHH3vysA"
+        "youtube": "MjAMHH3vysA",
+        "artist_type": "group"
     },
     {
         "album": "Ladies And Gentlemen... The Best Of George Michael",
@@ -1868,7 +2050,8 @@
         "title": "Careless Whisper",
         "card_number": "00183",
         "spotify": "4jDmJ51x1o9NZB5Nxxc7gY",
-        "youtube": "4hzMRVY71hk"
+        "youtube": "4hzMRVY71hk",
+        "artist_type": "solo"
     },
     {
         "album": "What A Man Gotta Do",
@@ -1878,7 +2061,8 @@
         "title": "What A Man Gotta Do",
         "card_number": "00184",
         "spotify": "4wNIkl5XGiAACjFBlDWuSd",
-        "youtube": "_CrA82WpCHM"
+        "youtube": "_CrA82WpCHM",
+        "artist_type": "group"
     },
     {
         "album": "It Never Rains In Southern California",
@@ -1888,18 +2072,20 @@
         "title": "It Never Rains in Southern California",
         "card_number": "00185",
         "spotify": "6tunhVGD8C05MZNjSVIsjw",
-        "youtube": "meDpNwem0Vo"
+        "youtube": "meDpNwem0Vo",
+        "artist_type": "solo"
     },
     {
         "album": "The Fame Monster (Deluxe Edition)",
         "artists": [
             "Lady Gaga",
-            "Beyonc\u00e9"
+            "Beyoncé"
         ],
         "title": "Telephone",
         "card_number": "00186",
         "spotify": "4TCL0qqKyqsMZml0G3M9IM",
-        "youtube": "Zwnvgz3ey78"
+        "youtube": "Zwnvgz3ey78",
+        "artist_type": "group"
     },
     {
         "album": "Greatest Vol.1 - Belinda Carlisle",
@@ -1909,7 +2095,8 @@
         "title": "Heaven Is A Place On Earth",
         "card_number": "00187",
         "spotify": "37Q5anxoGWYdRsyeXkkNoI",
-        "youtube": "27j_7AEEEMY"
+        "youtube": "27j_7AEEEMY",
+        "artist_type": "solo"
     },
     {
         "album": "One More Love",
@@ -1920,7 +2107,8 @@
         "title": "When Love Takes Over (feat. Kelly Rowland)",
         "card_number": "00188",
         "spotify": "0GWGZA5mxo9nHuSyrj70uo",
-        "youtube": "uTDafjfxu5c"
+        "youtube": "uTDafjfxu5c",
+        "artist_type": "group"
     },
     {
         "album": "hello this is the setlist for my tour",
@@ -1930,7 +2118,8 @@
         "title": "abcdefu",
         "card_number": "00189",
         "spotify": "0y1mX0LxNwSMRPXWutJOJu",
-        "youtube": "3i_MBzr7LWs"
+        "youtube": "3i_MBzr7LWs",
+        "artist_type": "solo"
     },
     {
         "album": "Enema Of The State",
@@ -1940,7 +2129,8 @@
         "title": "All The Small Things",
         "card_number": "00190",
         "spotify": "2m1hi0nfMR9vdGC8UcrnwU",
-        "youtube": "ok5BJlAd5-4"
+        "youtube": "ok5BJlAd5-4",
+        "artist_type": "group"
     },
     {
         "album": "Imagine",
@@ -1950,7 +2140,8 @@
         "title": "Imagine - Remastered 2010",
         "card_number": "00191",
         "spotify": "7pKfPomDEeI4TPT6EOYjn9",
-        "youtube": "EcPsB6PwaiE"
+        "youtube": "EcPsB6PwaiE",
+        "artist_type": "solo"
     },
     {
         "album": "10 Jaar Hits",
@@ -1961,7 +2152,8 @@
         "title": "De Regenboog",
         "card_number": "00192",
         "spotify": "64ln9mICo0cbAO1vem6tbV",
-        "youtube": "QGPx-jaNuGc"
+        "youtube": "QGPx-jaNuGc",
+        "artist_type": "group"
     },
     {
         "album": "Who Needs Guitars Anyway?",
@@ -1971,7 +2163,8 @@
         "title": "Better Off Alone",
         "card_number": "00193",
         "spotify": "5XVjNRubJUW0iPhhSWpLCj",
-        "youtube": "Ck0LO6b6OQc"
+        "youtube": "Ck0LO6b6OQc",
+        "artist_type": "group"
     },
     {
         "album": "7 Seconds: The Best Of Youssou N'Dour",
@@ -1982,7 +2175,8 @@
         "title": "7 Seconds (feat. Neneh Cherry)",
         "card_number": "00194",
         "spotify": "76D5nfZbYzZYfUZKGy73jy",
-        "youtube": "GbfBML1LHfs"
+        "youtube": "GbfBML1LHfs",
+        "artist_type": "group"
     },
     {
         "album": "Verbazing",
@@ -1993,7 +2187,8 @@
         "title": "Het Is Een Nacht... (Levensecht)",
         "card_number": "00195",
         "spotify": "1jnUXW29r0JgYRcQmC3gIp",
-        "youtube": "BMqZIFVYUXw"
+        "youtube": "BMqZIFVYUXw",
+        "artist_type": "group"
     },
     {
         "album": "Piece Of Your Heart",
@@ -2004,7 +2199,8 @@
         "title": "Piece Of Your Heart",
         "card_number": "00196",
         "spotify": "1DFD5Fotzgn6yYXkYsKiGs",
-        "youtube": "KWjV25q34Hw"
+        "youtube": "KWjV25q34Hw",
+        "artist_type": "group"
     },
     {
         "album": "No Need To Argue (The Complete Sessions 1994-1995)",
@@ -2014,7 +2210,8 @@
         "title": "Ode To My Family",
         "card_number": "00197",
         "spotify": "5kcsc92tGAjS0uvhDY3Mok",
-        "youtube": "0MBIlOaIfmY"
+        "youtube": "0MBIlOaIfmY",
+        "artist_type": "group"
     },
     {
         "album": "18 Til I Die",
@@ -2024,19 +2221,21 @@
         "title": "Have You Ever Really Loved A Woman? - From \"Don Juan DeMarco\" Soundtrack",
         "card_number": "00198",
         "spotify": "32Gf5A7Hr8RdgggXG0Fdks",
-        "youtube": "pRt4tV63W2g"
+        "youtube": "pRt4tV63W2g",
+        "artist_type": "solo"
     },
     {
         "album": "Ghetto Supastar",
         "artists": [
             "Pras",
             "Ol' Dirty Bastard",
-            "M\u00fda"
+            "Mýa"
         ],
-        "title": "Ghetto Supastar (That is What You Are) (feat. Ol' Dirty Bastard & M\u00fda)",
+        "title": "Ghetto Supastar (That is What You Are) (feat. Ol' Dirty Bastard & Mýa)",
         "card_number": "00199",
         "spotify": "31bf9SEOppLU6lQ85d8om6",
-        "youtube": "MnWogQTfSIY"
+        "youtube": "MnWogQTfSIY",
+        "artist_type": "group"
     },
     {
         "album": "No Angel",
@@ -2046,7 +2245,8 @@
         "title": "Thank You",
         "card_number": "00200",
         "spotify": "3yUcJwYu7fXAfqMj9krY6l",
-        "youtube": "jWqPpmLsSiw"
+        "youtube": "jWqPpmLsSiw",
+        "artist_type": "solo"
     },
     {
         "album": "The Greatest Hits",
@@ -2056,7 +2256,8 @@
         "title": "Fairground",
         "card_number": "00201",
         "spotify": "1cPcbT9kuGAMCAwI9W8vAL",
-        "youtube": "AL7bh32-fJw"
+        "youtube": "AL7bh32-fJw",
+        "artist_type": "group"
     },
     {
         "album": "Slicker than Your Average",
@@ -2067,7 +2268,8 @@
         "title": "Rise & Fall (feat. Sting)",
         "card_number": "00202",
         "spotify": "23ehR4jpFQFMfDADgFdXR7",
-        "youtube": "HJxWfSDCaCI"
+        "youtube": "HJxWfSDCaCI",
+        "artist_type": "group"
     },
     {
         "album": "greedy",
@@ -2077,7 +2279,8 @@
         "title": "greedy",
         "card_number": "00203",
         "spotify": "3rUGC1vUpkDG9CZFHMur1t",
-        "youtube": "8AtiHCDGZ8c"
+        "youtube": "8AtiHCDGZ8c",
+        "artist_type": "solo"
     },
     {
         "album": "Some Nights",
@@ -2087,7 +2290,8 @@
         "title": "Some Nights",
         "card_number": "00204",
         "spotify": "67WTwafOMgegV6ABnBQxcE",
-        "youtube": "QxTBtHsh408"
+        "youtube": "QxTBtHsh408",
+        "artist_type": "group"
     },
     {
         "album": "Half Zo Echt",
@@ -2097,7 +2301,8 @@
         "title": "Ik Wou Dat Ik Jou Was",
         "card_number": "00205",
         "spotify": "5t6mxGSbrfKjocqUlsyAZH",
-        "youtube": "PUcBCZp7raU"
+        "youtube": "PUcBCZp7raU",
+        "artist_type": "group"
     },
     {
         "album": "Let's Talk About Love",
@@ -2107,7 +2312,8 @@
         "title": "Cheri Cheri Lady",
         "card_number": "00206",
         "spotify": "2aEuA8PSqLa17Y4hKPj5rr",
-        "youtube": "lyWqQ4KzlzQ"
+        "youtube": "lyWqQ4KzlzQ",
+        "artist_type": "group"
     },
     {
         "album": "Some Things",
@@ -2117,7 +2323,8 @@
         "title": "Something",
         "card_number": "00207",
         "spotify": "3e9L9HiHKcfYLAga28Vmcf",
-        "youtube": "HEMwvxasXHY"
+        "youtube": "HEMwvxasXHY",
+        "artist_type": "group"
     },
     {
         "album": "Kala",
@@ -2127,7 +2334,8 @@
         "title": "Paper Planes",
         "card_number": "00208",
         "spotify": "1ixbwbeBi5ufN4noUKmW5a",
-        "youtube": "s9M2JQTDjiA"
+        "youtube": "s9M2JQTDjiA",
+        "artist_type": "solo"
     },
     {
         "album": "The Eminem Show",
@@ -2137,7 +2345,8 @@
         "title": "Without Me",
         "card_number": "00209",
         "spotify": "7lQ8MOhq6IN2w8EYcFNSUk",
-        "youtube": "pyb13N80DZQ"
+        "youtube": "pyb13N80DZQ",
+        "artist_type": "solo"
     },
     {
         "album": "Dire Straits",
@@ -2147,7 +2356,8 @@
         "title": "Sultans Of Swing",
         "card_number": "00210",
         "spotify": "37Tmv4NnfQeb0ZgUC4fOJj",
-        "youtube": "89Qg_gYqkys"
+        "youtube": "89Qg_gYqkys",
+        "artist_type": "group"
     },
     {
         "album": "Fifty Shades Freed (Original Motion Picture Soundtrack)",
@@ -2157,7 +2367,8 @@
         "title": "Love Me Like You Do",
         "card_number": "00211",
         "spotify": "0Cy7wt6IlRfBPHXXjmZbcP",
-        "youtube": "725WlG1idPc"
+        "youtube": "725WlG1idPc",
+        "artist_type": "solo"
     },
     {
         "album": "Rely on me",
@@ -2167,7 +2378,8 @@
         "title": "When You Think of Me",
         "card_number": "00212",
         "spotify": "1OaiGK0nJAcsbpz2747YYC",
-        "youtube": "3QAfFCqc1NY"
+        "youtube": "3QAfFCqc1NY",
+        "artist_type": "solo"
     },
     {
         "album": "Illuminate",
@@ -2177,7 +2389,8 @@
         "title": "Treat You Better",
         "card_number": "00213",
         "spotify": "3QGsuHI8jO1Rx4JWLUh9jd",
-        "youtube": "eiG_DUXD8YQ"
+        "youtube": "eiG_DUXD8YQ",
+        "artist_type": "solo"
     },
     {
         "album": "Nobody Else (Expanded Edition)",
@@ -2187,7 +2400,8 @@
         "title": "Back for Good - Radio Mix",
         "card_number": "00214",
         "spotify": "6vcdzohhBSbNdsZBh5IRpQ",
-        "youtube": "9NYBHH7t1kE"
+        "youtube": "9NYBHH7t1kE",
+        "artist_type": "group"
     },
     {
         "album": "Spirit",
@@ -2197,7 +2411,8 @@
         "title": "Better in Time",
         "card_number": "00215",
         "spotify": "2iXBZ32Fz5VDCLeE0JIdX5",
-        "youtube": "qVOw_7cV_VM"
+        "youtube": "qVOw_7cV_VM",
+        "artist_type": "solo"
     },
     {
         "album": "Voulez-Vous",
@@ -2207,7 +2422,8 @@
         "title": "Gimme! Gimme! Gimme! (A Man After Midnight)",
         "card_number": "00216",
         "spotify": "3vkQ5DAB1qQMYO4Mr9zJN6",
-        "youtube": "JWay7CDEyAI"
+        "youtube": "JWay7CDEyAI",
+        "artist_type": "group"
     },
     {
         "album": "It's Not Me, It's You (Special Edition)",
@@ -2217,7 +2433,8 @@
         "title": "Fuck You",
         "card_number": "00217",
         "spotify": "4XE98WRGbBGRZ7jQ9wIwFt",
-        "youtube": "KUHqFhnen0U"
+        "youtube": "KUHqFhnen0U",
+        "artist_type": "solo"
     },
     {
         "album": "Memories...Do Not Open",
@@ -2228,7 +2445,8 @@
         "title": "Something Just Like This",
         "card_number": "00218",
         "spotify": "6RUKPb4LETWmmr3iAEQktW",
-        "youtube": "QHCm2vh3jlM"
+        "youtube": "QHCm2vh3jlM",
+        "artist_type": "group"
     },
     {
         "album": "Ammonia Avenue (Expanded Edition)",
@@ -2238,7 +2456,8 @@
         "title": "Don't Answer Me",
         "card_number": "00219",
         "spotify": "3IeVrRu0jOlwOkTwD9AykT",
-        "youtube": "lmGOErHweCY"
+        "youtube": "lmGOErHweCY",
+        "artist_type": "group"
     },
     {
         "album": "TOP 40 HITDOSSIER - One Hit Wonders (Eendagsvliegen Top 100)",
@@ -2248,7 +2467,8 @@
         "title": "Mr. Blue",
         "card_number": "00220",
         "spotify": "0bdrVk4xELXUjzruWdRSd9",
-        "youtube": "QPLekztZbeI"
+        "youtube": "QPLekztZbeI",
+        "artist_type": "solo"
     },
     {
         "album": "Shock Value",
@@ -2260,7 +2480,8 @@
         "title": "The Way I Are",
         "card_number": "00221",
         "spotify": "2bLqfJjuC5syrsgDsZfGmn",
-        "youtube": "AedRVNqPZgw"
+        "youtube": "AedRVNqPZgw",
+        "artist_type": "group"
     },
     {
         "album": "Justified",
@@ -2270,7 +2491,8 @@
         "title": "Cry Me a River",
         "card_number": "00222",
         "spotify": "7Lf7oSEVdzZqTA0kEDSlS5",
-        "youtube": "B5_vsBWVxdk"
+        "youtube": "B5_vsBWVxdk",
+        "artist_type": "solo"
     },
     {
         "album": "Ik Weet Niet Hoe",
@@ -2280,7 +2502,8 @@
         "title": "Ik Weet Niet Hoe",
         "card_number": "00223",
         "spotify": "17tJLDBm76LdZoHG2t587G",
-        "youtube": "EY24EV9zzt8"
+        "youtube": "EY24EV9zzt8",
+        "artist_type": "solo"
     },
     {
         "album": "Fallen",
@@ -2290,7 +2513,8 @@
         "title": "My Immortal",
         "card_number": "00224",
         "spotify": "4UzVcXufOhGUwF56HT7b8M",
-        "youtube": "ki68AlinvqE"
+        "youtube": "ki68AlinvqE",
+        "artist_type": "group"
     },
     {
         "album": "Feeling Good: Her Greatest Hits And Remixes",
@@ -2300,6 +2524,7 @@
         "title": "Ain't Got No / I Got Life",
         "card_number": "00225",
         "spotify": "0p9kp28VdoiuIxgzkzhZLU",
-        "youtube": "oISHEME6goQ"
+        "youtube": "oISHEME6goQ",
+        "artist_type": "solo"
     }
 ]

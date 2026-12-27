@@ -72,3 +72,19 @@ test('spel delen: maken, bijwerken, conflict en live meekijken', async () => {
     server.close();
   }
 });
+
+test('bingo: antwoorden vanaf een telefoon veranderen de revisie niet', async () => {
+  const { addAnswer, createSharedGame, listen, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'aaaa0001', mode: 'bingo', cat: 'year4', revealed: false, players: [{ name: 'A' }, { name: 'B' }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const got = [];
+  const stop = listen(code, 'x', (g) => got.push(g));
+  assert.equal(addAnswer(code, { player: 1, round: 'r', value: ' 1988 ' }), 200);
+  assert.deepEqual([got[0].rev, got[0].answers], [1, { 1: { round: 'r', value: '1988' } }]);
+  for (const bad of [{ player: 2, round: 'r', value: '1' }, { player: 1, round: 'r', value: '' }, { player: '1', round: 'r', value: '1' }, undefined]) assert.equal(addAnswer(code, bad), 400);
+  const r = updateSharedGame(code, 1, { ...state, revealed: true }, 'x');
+  assert.equal(r.game.answers[1].value, '1988');
+  assert.equal(addAnswer(code, { player: 1, round: 'r', value: '1990' }), 409);
+  assert.equal(addAnswer('BBBB', { player: 1, round: 'r', value: '1990' }), 404);
+  stop();
+});

@@ -6,7 +6,8 @@
         "artists": [
             "Michael English"
         ],
-        "title": "Mary, Did You Know?"
+        "title": "Mary, Did You Know?",
+        "artist_type": "solo"
     },
     {
         "card_number": "00002",
@@ -15,7 +16,8 @@
         "artists": [
             "Destiny's Child"
         ],
-        "title": "8 Days of Christmas"
+        "title": "8 Days of Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00003",
@@ -24,7 +26,8 @@
         "artists": [
             "Bing Crosby"
         ],
-        "title": "White Christmas"
+        "title": "White Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00004",
@@ -34,7 +37,8 @@
             "Margaret Whiting",
             "Johnny Mercer"
         ],
-        "title": "Baby, It's Cold Outside"
+        "title": "Baby, It's Cold Outside",
+        "artist_type": "group"
     },
     {
         "card_number": "00005",
@@ -43,7 +47,8 @@
         "artists": [
             "Sia"
         ],
-        "title": "Snowman"
+        "title": "Snowman",
+        "artist_type": "solo"
     },
     {
         "card_number": "00006",
@@ -62,7 +67,8 @@
         "artists": [
             "Pentatonix"
         ],
-        "title": "That's Christmas to Me"
+        "title": "That's Christmas to Me",
+        "artist_type": "group"
     },
     {
         "card_number": "00008",
@@ -98,7 +104,8 @@
         "artists": [
             "*NSYNC"
         ],
-        "title": "Merry Christmas, Happy Holidays"
+        "title": "Merry Christmas, Happy Holidays",
+        "artist_type": "group"
     },
     {
         "card_number": "00013",
@@ -117,7 +124,8 @@
             "Kelly Clarkson",
             "Ariana Grande"
         ],
-        "title": "Santa, Can’t You Hear Me"
+        "title": "Santa, Can’t You Hear Me",
+        "artist_type": "group"
     },
     {
         "card_number": "00015",
@@ -126,7 +134,8 @@
         "artists": [
             "Ariana Grande"
         ],
-        "title": "Santa Tell Me"
+        "title": "Santa Tell Me",
+        "artist_type": "solo"
     },
     {
         "card_number": "00016",
@@ -135,7 +144,8 @@
         "artists": [
             "Billie Eilish"
         ],
-        "title": "come out and play"
+        "title": "come out and play",
+        "artist_type": "solo"
     },
     {
         "card_number": "00017",
@@ -144,7 +154,8 @@
         "artists": [
             "Boney M."
         ],
-        "title": "Mary's Boy Child / Oh My Lord"
+        "title": "Mary's Boy Child / Oh My Lord",
+        "artist_type": "solo"
     },
     {
         "card_number": "00018",
@@ -154,7 +165,8 @@
             "Arthur Baker And The Backbeat Disciples",
             "Al Green"
         ],
-        "title": "The Message Is Love"
+        "title": "The Message Is Love",
+        "artist_type": "group"
     },
     {
         "card_number": "00019",
@@ -163,7 +175,8 @@
         "artists": [
             "Melanie Thornton"
         ],
-        "title": "Wonderful Dream (Holidays Are Coming) - Radio Version"
+        "title": "Wonderful Dream (Holidays Are Coming) - Radio Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00020",
@@ -181,7 +194,8 @@
         "artists": [
             "Kelly Clarkson"
         ],
-        "title": "Underneath the Tree"
+        "title": "Underneath the Tree",
+        "artist_type": "solo"
     },
     {
         "card_number": "00022",
@@ -208,7 +222,8 @@
         "artists": [
             "Taylor Swift"
         ],
-        "title": "Christmas Tree Farm"
+        "title": "Christmas Tree Farm",
+        "artist_type": "solo"
     },
     {
         "card_number": "00025",
@@ -217,7 +232,8 @@
         "artists": [
             "The Jackson 5"
         ],
-        "title": "Santa Claus Is Coming To Town"
+        "title": "Santa Claus Is Coming To Town",
+        "artist_type": "group"
     },
     {
         "card_number": "00026",
@@ -244,7 +260,8 @@
         "artists": [
             "Jonas Brothers"
         ],
-        "title": "Like It's Christmas"
+        "title": "Like It's Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00029",
@@ -253,7 +270,8 @@
         "artists": [
             "José Feliciano"
         ],
-        "title": "Feliz Navidad"
+        "title": "Feliz Navidad",
+        "artist_type": "solo"
     },
     {
         "card_number": "00030",
@@ -280,7 +298,8 @@
         "artists": [
             "Alan Jackson"
         ],
-        "title": "Honky Tonk Christmas"
+        "title": "Honky Tonk Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00033",
@@ -298,7 +317,8 @@
         "artists": [
             "Harry Simeone Chorale"
         ],
-        "title": "The Little Drummer Boy - 1965 Version"
+        "title": "The Little Drummer Boy - 1965 Version",
+        "artist_type": "group"
     },
     {
         "card_number": "00035",
@@ -307,7 +327,8 @@
         "artists": [
             "Michael Bublé"
         ],
-        "title": "The More You Give (The More You'll Have)"
+        "title": "The More You Give (The More You'll Have)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00036",
@@ -316,7 +337,8 @@
         "artists": [
             "Queen"
         ],
-        "title": "Thank God It's Christmas"
+        "title": "Thank God It's Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00037",
@@ -343,7 +365,8 @@
         "artists": [
             "Johnny Mathis"
         ],
-        "title": "We Need a Little Christmas"
+        "title": "We Need a Little Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00040",
@@ -352,7 +375,8 @@
         "artists": [
             "OneRepublic"
         ],
-        "title": "Dear Santa"
+        "title": "Dear Santa",
+        "artist_type": "group"
     },
     {
         "card_number": "00041",
@@ -361,7 +385,8 @@
         "artists": [
             "Cyndi Lauper"
         ],
-        "title": "Early Christmas Morning"
+        "title": "Early Christmas Morning",
+        "artist_type": "solo"
     },
     {
         "card_number": "00042",
@@ -370,7 +395,8 @@
         "artists": [
             "Bryan Adams"
         ],
-        "title": "Christmas Time"
+        "title": "Christmas Time",
+        "artist_type": "solo"
     },
     {
         "card_number": "00043",
@@ -388,7 +414,8 @@
         "artists": [
             "Band Aid"
         ],
-        "title": "Do They Know It's Christmas? - 1984 Version"
+        "title": "Do They Know It's Christmas? - 1984 Version",
+        "artist_type": "group"
     },
     {
         "card_number": "00045",
@@ -415,7 +442,8 @@
         "artists": [
             "Jimmy Boyd"
         ],
-        "title": "I Saw Mommy Kissing Santa Claus"
+        "title": "I Saw Mommy Kissing Santa Claus",
+        "artist_type": "solo"
     },
     {
         "card_number": "00048",
@@ -425,7 +453,8 @@
             "Céline Dion",
             "Andrea Bocelli"
         ],
-        "title": "The Prayer"
+        "title": "The Prayer",
+        "artist_type": "group"
     },
     {
         "card_number": "00049",
@@ -434,7 +463,8 @@
         "artists": [
             "Brenda Lee"
         ],
-        "title": "Rockin' Around the Christmas Tree - Remastered"
+        "title": "Rockin' Around the Christmas Tree - Remastered",
+        "artist_type": "solo"
     },
     {
         "card_number": "00050",
@@ -461,7 +491,8 @@
         "artists": [
             "Frank Sinatra"
         ],
-        "title": "Jingle Bells"
+        "title": "Jingle Bells",
+        "artist_type": "solo"
     },
     {
         "card_number": "00053",
@@ -471,7 +502,8 @@
             "The Pogues",
             "Kirsty MacColl"
         ],
-        "title": "Fairytale of New York (feat. Kirsty MacColl)"
+        "title": "Fairytale of New York (feat. Kirsty MacColl)",
+        "artist_type": "group"
     },
     {
         "card_number": "00054",
@@ -480,7 +512,8 @@
         "artists": [
             "Céline Dion"
         ],
-        "title": "I Met an Angel (on Christmas Day)"
+        "title": "I Met an Angel (on Christmas Day)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00055",
@@ -489,7 +522,8 @@
         "artists": [
             "Burl Ives"
         ],
-        "title": "A Holly Jolly Christmas"
+        "title": "A Holly Jolly Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00056",
@@ -525,7 +559,8 @@
         "artists": [
             "Gloria Estefan"
         ],
-        "title": "Christmas Through Your Eyes"
+        "title": "Christmas Through Your Eyes",
+        "artist_type": "solo"
     },
     {
         "card_number": "00060",
@@ -553,7 +588,8 @@
             "John Lennon",
             "Yoko Ono"
         ],
-        "title": "Happy Xmas (War Is Over) - Remastered 2010"
+        "title": "Happy Xmas (War Is Over) - Remastered 2010",
+        "artist_type": "group"
     },
     {
         "card_number": "00063",
@@ -562,7 +598,8 @@
         "artists": [
             "Pretenders"
         ],
-        "title": "2000 Miles"
+        "title": "2000 Miles",
+        "artist_type": "group"
     },
     {
         "card_number": "00064",
@@ -581,7 +618,8 @@
         "artists": [
             "Felice Taylor"
         ],
-        "title": "It May Be Winter Outside (But in My Heart It's Spring)"
+        "title": "It May Be Winter Outside (But in My Heart It's Spring)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00066",
@@ -590,7 +628,8 @@
         "artists": [
             "Stevie Wonder"
         ],
-        "title": "Someday At Christmas"
+        "title": "Someday At Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00067",
@@ -599,7 +638,8 @@
         "artists": [
             "New Kids On The Block"
         ],
-        "title": "This One's for the Children"
+        "title": "This One's for the Children",
+        "artist_type": "group"
     },
     {
         "card_number": "00068",
@@ -608,7 +648,8 @@
         "artists": [
             "Los Del Rio"
         ],
-        "title": "Macarena Christmas - Joy Mix"
+        "title": "Macarena Christmas - Joy Mix",
+        "artist_type": "group"
     },
     {
         "card_number": "00069",
@@ -617,7 +658,8 @@
         "artists": [
             "Wham!"
         ],
-        "title": "Last Christmas"
+        "title": "Last Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00070",
@@ -636,7 +678,8 @@
         "artists": [
             "Barry Manilow"
         ],
-        "title": "Christmas Is Just Around The Corner (From \"Cranberry Christmas\")"
+        "title": "Christmas Is Just Around The Corner (From \"Cranberry Christmas\")",
+        "artist_type": "solo"
     },
     {
         "card_number": "00072",
@@ -645,7 +688,8 @@
         "artists": [
             "Andy Williams"
         ],
-        "title": "It's the Most Wonderful Time of the Year"
+        "title": "It's the Most Wonderful Time of the Year",
+        "artist_type": "solo"
     },
     {
         "card_number": "00073",
@@ -663,7 +707,8 @@
         "artists": [
             "Mariah Carey"
         ],
-        "title": "All I Want for Christmas Is You"
+        "title": "All I Want for Christmas Is You",
+        "artist_type": "solo"
     },
     {
         "card_number": "00075",
@@ -672,7 +717,8 @@
         "artists": [
             "Hilary Duff"
         ],
-        "title": "Santa Claus Lane"
+        "title": "Santa Claus Lane",
+        "artist_type": "solo"
     },
     {
         "card_number": "00076",
@@ -681,7 +727,8 @@
         "artists": [
             "Coldplay"
         ],
-        "title": "Christmas Lights"
+        "title": "Christmas Lights",
+        "artist_type": "group"
     },
     {
         "card_number": "00077",
@@ -709,7 +756,8 @@
         "artists": [
             "Leona Lewis"
         ],
-        "title": "One More Sleep"
+        "title": "One More Sleep",
+        "artist_type": "solo"
     },
     {
         "card_number": "00080",
@@ -736,7 +784,8 @@
         "artists": [
             "Donny Hathaway"
         ],
-        "title": "This Christmas"
+        "title": "This Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00083",
@@ -745,7 +794,8 @@
         "artists": [
             "Whitney Houston"
         ],
-        "title": "One Wish (For Christmas)"
+        "title": "One Wish (For Christmas)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00084",
@@ -754,7 +804,8 @@
         "artists": [
             "Queen"
         ],
-        "title": "A Winter's Tale - 2011 Remaster"
+        "title": "A Winter's Tale - 2011 Remaster",
+        "artist_type": "group"
     },
     {
         "card_number": "00085",
@@ -792,7 +843,8 @@
             "Gene Autry",
             "Cass County Boys"
         ],
-        "title": "Frosty the Snowman (with The Cass County Boys) - 78rpm Version"
+        "title": "Frosty the Snowman (with The Cass County Boys) - 78rpm Version",
+        "artist_type": "group"
     },
     {
         "card_number": "00089",
@@ -810,7 +862,8 @@
         "artists": [
             "Buck Owens"
         ],
-        "title": "Santa Looked A Lot Like Daddy (Daddy Looked A Lot Like Him)"
+        "title": "Santa Looked A Lot Like Daddy (Daddy Looked A Lot Like Him)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00091",
@@ -829,7 +882,8 @@
             "Ed Sheeran",
             "Elton John"
         ],
-        "title": "Merry Christmas"
+        "title": "Merry Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00093",
@@ -838,7 +892,8 @@
         "artists": [
             "Nat King Cole Trio"
         ],
-        "title": "The Christmas Song (Merry Christmas To You)"
+        "title": "The Christmas Song (Merry Christmas To You)",
+        "artist_type": "group"
     },
     {
         "card_number": "00094",
@@ -854,7 +909,8 @@
             "Peter Linz",
             "Steve Whitmire"
         ],
-        "title": "All I Need Is Love (feat. Disney's the Muppets)"
+        "title": "All I Need Is Love (feat. Disney's the Muppets)",
+        "artist_type": "group"
     },
     {
         "card_number": "00095",
@@ -863,7 +919,8 @@
         "artists": [
             "Meghan Trainor"
         ],
-        "title": "I'll Be Home"
+        "title": "I'll Be Home",
+        "artist_type": "solo"
     },
     {
         "card_number": "00096",
@@ -881,7 +938,8 @@
         "artists": [
             "Train"
         ],
-        "title": "Shake Up Christmas"
+        "title": "Shake Up Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00098",
@@ -891,7 +949,8 @@
             "Toni Braxton",
             "Shaggy"
         ],
-        "title": "Christmas In Jamaica (feat. Shaggy)"
+        "title": "Christmas In Jamaica (feat. Shaggy)",
+        "artist_type": "group"
     },
     {
         "card_number": "00099",
@@ -900,7 +959,8 @@
         "artists": [
             "The Partridge Family"
         ],
-        "title": "My Christmas Card to You"
+        "title": "My Christmas Card to You",
+        "artist_type": "group"
     },
     {
         "card_number": "00100",
@@ -918,7 +978,8 @@
         "artists": [
             "Elton John"
         ],
-        "title": "Step Into Christmas - Remastered"
+        "title": "Step Into Christmas - Remastered",
+        "artist_type": "solo"
     },
     {
         "card_number": "00102",
@@ -936,7 +997,8 @@
         "artists": [
             "Ava Max"
         ],
-        "title": "Christmas Without You"
+        "title": "Christmas Without You",
+        "artist_type": "solo"
     },
     {
         "card_number": "00104",
@@ -955,7 +1017,8 @@
             "J.Bon Jovi",
             "KnightsBridge"
         ],
-        "title": "I Wish Everyday Could Be Like Christmas"
+        "title": "I Wish Everyday Could Be Like Christmas",
+        "artist_type": "group"
     },
     {
         "card_number": "00106",
@@ -973,7 +1036,8 @@
         "artists": [
             "Britney Spears"
         ],
-        "title": "My Only Wish (This Year)"
+        "title": "My Only Wish (This Year)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00108",
@@ -991,7 +1055,8 @@
         "artists": [
             "Darlene Love"
         ],
-        "title": "All Alone on Christmas"
+        "title": "All Alone on Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00110",
@@ -1000,7 +1065,8 @@
         "artists": [
             "Gene Autry"
         ],
-        "title": "Here Comes Santa Claus (Right Down Santa Claus Lane) - 1947 Version"
+        "title": "Here Comes Santa Claus (Right Down Santa Claus Lane) - 1947 Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00111",
@@ -1009,7 +1075,8 @@
         "artists": [
             "The Beatles"
         ],
-        "title": "All You Need Is Love"
+        "title": "All You Need Is Love",
+        "artist_type": "group"
     },
     {
         "card_number": "00112",
@@ -1018,7 +1085,8 @@
         "artists": [
             "The Ronettes"
         ],
-        "title": "Sleigh Ride"
+        "title": "Sleigh Ride",
+        "artist_type": "group"
     },
     {
         "card_number": "00113",
@@ -1027,7 +1095,8 @@
         "artists": [
             "Katy Perry"
         ],
-        "title": "Cozy Little Christmas"
+        "title": "Cozy Little Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00114",
@@ -1054,7 +1123,8 @@
         "artists": [
             "Darlene Love"
         ],
-        "title": "Christmas (Baby Please Come Home)"
+        "title": "Christmas (Baby Please Come Home)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00117",
@@ -1063,7 +1133,8 @@
         "artists": [
             "Colbie Caillat"
         ],
-        "title": "Mistletoe"
+        "title": "Mistletoe",
+        "artist_type": "solo"
     },
     {
         "card_number": "00118",
@@ -1081,7 +1152,8 @@
         "artists": [
             "Run–D.M.C."
         ],
-        "title": "Christmas In Hollis"
+        "title": "Christmas In Hollis",
+        "artist_type": "group"
     },
     {
         "card_number": "00120",
@@ -1102,7 +1174,8 @@
             "Michael Hacker",
             "Michael Rosenman"
         ],
-        "title": "Christmas Nite - Remastered"
+        "title": "Christmas Nite - Remastered",
+        "artist_type": "group"
     },
     {
         "card_number": "00122",
@@ -1111,7 +1184,8 @@
         "artists": [
             "Dolly Parton"
         ],
-        "title": "Hard Candy Christmas"
+        "title": "Hard Candy Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00123",
@@ -1138,7 +1212,8 @@
         "artists": [
             "Kenny Chesney"
         ],
-        "title": "All I Want for Christmas Is a Real Good Tan"
+        "title": "All I Want for Christmas Is a Real Good Tan",
+        "artist_type": "solo"
     },
     {
         "card_number": "00126",
@@ -1158,7 +1233,8 @@
             "The Fontane Sisters",
             "Mitchell Ayres & His Orchestra"
         ],
-        "title": "It's Beginning to Look a Lot Like Christmas (with Mitchell Ayres & His Orchestra)"
+        "title": "It's Beginning to Look a Lot Like Christmas (with Mitchell Ayres & His Orchestra)",
+        "artist_type": "group"
     },
     {
         "card_number": "00128",
@@ -1167,7 +1243,8 @@
         "artists": [
             "Elvis Presley"
         ],
-        "title": "Blue Christmas"
+        "title": "Blue Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00129",
@@ -1176,7 +1253,8 @@
         "artists": [
             "Kylie Minogue"
         ],
-        "title": "Every Day's Like Christmas"
+        "title": "Every Day's Like Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00130",
@@ -1194,7 +1272,8 @@
         "artists": [
             "Faith Hill"
         ],
-        "title": "Where Are You Christmas - From \"Dr. Seuss' How The Grinch Stole Christmas\" Soundtrack"
+        "title": "Where Are You Christmas - From \"Dr. Seuss' How The Grinch Stole Christmas\" Soundtrack",
+        "artist_type": "solo"
     },
     {
         "card_number": "00132",
@@ -1204,7 +1283,8 @@
             "Eartha Kitt",
             "Henri René and His Orchestra"
         ],
-        "title": "Santa Baby (with Henri René & His Orchestra)"
+        "title": "Santa Baby (with Henri René & His Orchestra)",
+        "artist_type": "group"
     },
     {
         "card_number": "00133",
@@ -1231,7 +1311,8 @@
         "artists": [
             "Chuck Berry"
         ],
-        "title": "Run Rudolph Run"
+        "title": "Run Rudolph Run",
+        "artist_type": "solo"
     },
     {
         "card_number": "00136",
@@ -1249,7 +1330,8 @@
         "artists": [
             "Amy Grant"
         ],
-        "title": "Grown-Up Christmas List"
+        "title": "Grown-Up Christmas List",
+        "artist_type": "solo"
     },
     {
         "card_number": "00138",
@@ -1258,7 +1340,8 @@
         "artists": [
             "Paul McCartney"
         ],
-        "title": "Wonderful Christmastime - Remastered"
+        "title": "Wonderful Christmastime - Remastered",
+        "artist_type": "solo"
     },
     {
         "card_number": "00139",
@@ -1277,7 +1360,8 @@
             "Gwen Stefani",
             "Blake Shelton"
         ],
-        "title": "You Make It Feel Like Christmas (feat. Blake Shelton)"
+        "title": "You Make It Feel Like Christmas (feat. Blake Shelton)",
+        "artist_type": "group"
     },
     {
         "card_number": "00141",
@@ -1286,7 +1370,8 @@
         "artists": [
             "Sabrina Carpenter"
         ],
-        "title": "A Nonsense Christmas"
+        "title": "A Nonsense Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00142",
@@ -1295,7 +1380,8 @@
         "artists": [
             "Tony Bennett"
         ],
-        "title": "Winter Wonderland"
+        "title": "Winter Wonderland",
+        "artist_type": "solo"
     },
     {
         "card_number": "00143",
@@ -1341,7 +1427,8 @@
         "artists": [
             "The Waitresses"
         ],
-        "title": "Christmas Wrapping"
+        "title": "Christmas Wrapping",
+        "artist_type": "group"
     },
     {
         "card_number": "00148",
@@ -1350,7 +1437,8 @@
         "artists": [
             "Judy Garland"
         ],
-        "title": "Have Yourself A Merry Little Christmas"
+        "title": "Have Yourself A Merry Little Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00149",
@@ -1359,7 +1447,8 @@
         "artists": [
             "Stevie Wonder"
         ],
-        "title": "What Christmas Means To Me"
+        "title": "What Christmas Means To Me",
+        "artist_type": "solo"
     },
     {
         "card_number": "00150",
@@ -1368,7 +1457,8 @@
         "artists": [
             "Bobby Helms"
         ],
-        "title": "Jingle Bell Rock"
+        "title": "Jingle Bell Rock",
+        "artist_type": "solo"
     },
     {
         "card_number": "00151",
@@ -1395,7 +1485,8 @@
         "artists": [
             "Bianca Ryan"
         ],
-        "title": "Why Couldn't It Be Christmas Everyday?"
+        "title": "Why Couldn't It Be Christmas Everyday?",
+        "artist_type": "solo"
     },
     {
         "card_number": "00154",
@@ -1404,6 +1495,7 @@
         "artists": [
             "Justin Bieber"
         ],
-        "title": "Mistletoe"
+        "title": "Mistletoe",
+        "artist_type": "solo"
     }
 ]

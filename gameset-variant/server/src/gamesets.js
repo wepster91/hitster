@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { typesFor } from './artists.js';
 import { getTrack } from './spotify.js';
 import { lookupYear, validYear } from './years.js';
 
@@ -84,7 +85,8 @@ export function getGameset(sku) {
   const cards = readGameset(sku);
   const known = {};
   for (const c of cards) if (years[c.spotify]) known[c.spotify] = years[c.spotify].year;
-  return { sku, cards, years: known };
+  const all = listGamesets().flatMap((g) => readGameset(g.sku));
+  return { sku, cards, years: known, types: typesFor(cards, all) };
 }
 
 /** Jaartallen uit de kaartengenerator (dus ook handmatig verbeterde). */

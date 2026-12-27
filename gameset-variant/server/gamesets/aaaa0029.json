@@ -42,7 +42,8 @@
         "artists": [
             "Rolf Sanchez"
         ],
-        "title": "Más Más Más"
+        "title": "Más Más Más",
+        "artist_type": "solo"
     },
     {
         "card_number": "00006",
@@ -132,7 +133,8 @@
         "artists": [
             "Def Rhymz"
         ],
-        "title": "Schudden"
+        "title": "Schudden",
+        "artist_type": "solo"
     },
     {
         "card_number": "00016",
@@ -337,7 +339,8 @@
         "artists": [
             "Hero"
         ],
-        "title": "Toen Ik Je Zag - Single Version"
+        "title": "Toen Ik Je Zag - Single Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00038",
@@ -383,7 +386,8 @@
         "artists": [
             "T-Spoon"
         ],
-        "title": "Sex on the Beach - Ibiza Radio Mix"
+        "title": "Sex on the Beach - Ibiza Radio Mix",
+        "artist_type": "group"
     },
     {
         "card_number": "00043",
@@ -438,7 +442,8 @@
         "artists": [
             "De Jeugd Van Tegenwoordig"
         ],
-        "title": "Watskeburt?!"
+        "title": "Watskeburt?!",
+        "artist_type": "group"
     },
     {
         "card_number": "00049",
@@ -465,7 +470,8 @@
         "artists": [
             "Focus"
         ],
-        "title": "Hocus Pocus"
+        "title": "Hocus Pocus",
+        "artist_type": "group"
     },
     {
         "card_number": "00052",
@@ -521,7 +527,8 @@
         "artists": [
             "Jamai"
         ],
-        "title": "Step Right Up"
+        "title": "Step Right Up",
+        "artist_type": "solo"
     },
     {
         "card_number": "00058",
@@ -530,7 +537,8 @@
         "artists": [
             "Nielson"
         ],
-        "title": "IJskoud"
+        "title": "IJskoud",
+        "artist_type": "solo"
     },
     {
         "card_number": "00059",
@@ -540,7 +548,8 @@
             "Lange Frans",
             "Baas B"
         ],
-        "title": "Het Land Van - Live"
+        "title": "Het Land Van - Live",
+        "artist_type": "group"
     },
     {
         "card_number": "00060",
@@ -549,7 +558,8 @@
         "artists": [
             "Duncan Laurence"
         ],
-        "title": "Arcade"
+        "title": "Arcade",
+        "artist_type": "solo"
     },
     {
         "card_number": "00061",
@@ -585,7 +595,8 @@
         "artists": [
             "Koos Alberts"
         ],
-        "title": "Zijn Het Je Ogen"
+        "title": "Zijn Het Je Ogen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00065",
@@ -612,7 +623,8 @@
         "artists": [
             "Jeroen Van Der Boom"
         ],
-        "title": "Jij Bent Zo"
+        "title": "Jij Bent Zo",
+        "artist_type": "solo"
     },
     {
         "card_number": "00068",
@@ -658,7 +670,8 @@
         "artists": [
             "Snollebollekes"
         ],
-        "title": "Links Rechts"
+        "title": "Links Rechts",
+        "artist_type": "group"
     },
     {
         "card_number": "00073",
@@ -676,7 +689,8 @@
         "artists": [
             "George Baker Selection"
         ],
-        "title": "Paloma Blanca"
+        "title": "Paloma Blanca",
+        "artist_type": "group"
     },
     {
         "card_number": "00075",
@@ -694,7 +708,8 @@
         "artists": [
             "Corry Konings"
         ],
-        "title": "Huilen Is Voor Jou Te Laat"
+        "title": "Huilen Is Voor Jou Te Laat",
+        "artist_type": "solo"
     },
     {
         "card_number": "00077",
@@ -703,7 +718,8 @@
         "artists": [
             "Claude"
         ],
-        "title": "Ladada (Mon Dernier Mot)"
+        "title": "Ladada (Mon Dernier Mot)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00078",
@@ -712,7 +728,8 @@
         "artists": [
             "Jody Bernal"
         ],
-        "title": "Que Si, Que No - Sunclub Radio Mix"
+        "title": "Que Si, Que No - Sunclub Radio Mix",
+        "artist_type": "solo"
     },
     {
         "card_number": "00079",
@@ -795,7 +812,8 @@
             "The Underdog Project",
             "Summermix"
         ],
-        "title": "Summer Jam 2003 - Remix"
+        "title": "Summer Jam 2003 - Remix",
+        "artist_type": "group"
     },
     {
         "card_number": "00088",
@@ -805,7 +823,8 @@
             "Jaap Reesema",
             "Pommelien Thijs"
         ],
-        "title": "Nu Wij Niet Meer Praten"
+        "title": "Nu Wij Niet Meer Praten",
+        "artist_type": "group"
     },
     {
         "card_number": "00089",
@@ -814,7 +833,8 @@
         "artists": [
             "Brainpower"
         ],
-        "title": "Dansplaat"
+        "title": "Dansplaat",
+        "artist_type": "solo"
     },
     {
         "card_number": "00090",
@@ -859,7 +879,8 @@
         "artists": [
             "André van Duin"
         ],
-        "title": "Als De Zon Schijnt"
+        "title": "Als De Zon Schijnt",
+        "artist_type": "solo"
     },
     {
         "card_number": "00095",
@@ -868,7 +889,8 @@
         "artists": [
             "De Poema's"
         ],
-        "title": "Mijn Houten Hart"
+        "title": "Mijn Houten Hart",
+        "artist_type": "group"
     },
     {
         "card_number": "00096",
@@ -904,7 +926,8 @@
         "artists": [
             "Chipz"
         ],
-        "title": "1001 Arabian Nights"
+        "title": "1001 Arabian Nights",
+        "artist_type": "group"
     },
     {
         "card_number": "00100",
@@ -922,7 +945,8 @@
         "artists": [
             "Mr. Probz"
         ],
-        "title": "Waves"
+        "title": "Waves",
+        "artist_type": "solo"
     },
     {
         "card_number": "00102",
@@ -940,7 +964,8 @@
         "artists": [
             "De Jeugd Van Tegenwoordig"
         ],
-        "title": "Sterrenstof"
+        "title": "Sterrenstof",
+        "artist_type": "group"
     },
     {
         "card_number": "00104",
@@ -977,7 +1002,8 @@
         "artists": [
             "Treble"
         ],
-        "title": "Ramaganana"
+        "title": "Ramaganana",
+        "artist_type": "group"
     },
     {
         "card_number": "00108",
@@ -986,7 +1012,8 @@
         "artists": [
             "Piet Veerman"
         ],
-        "title": "Sailin' Home"
+        "title": "Sailin' Home",
+        "artist_type": "solo"
     },
     {
         "card_number": "00109",
@@ -1098,7 +1125,8 @@
         "artists": [
             "Herman van Veen"
         ],
-        "title": "Opzij"
+        "title": "Opzij",
+        "artist_type": "solo"
     },
     {
         "card_number": "00121",
@@ -1189,7 +1217,8 @@
         "artists": [
             "Total Touch"
         ],
-        "title": "Touch Me There"
+        "title": "Touch Me There",
+        "artist_type": "group"
     },
     {
         "card_number": "00131",
@@ -1235,7 +1264,8 @@
         "artists": [
             "Starmaker"
         ],
-        "title": "Damn, I Think I Love You"
+        "title": "Damn, I Think I Love You",
+        "artist_type": "group"
     },
     {
         "card_number": "00136",
@@ -1244,7 +1274,8 @@
         "artists": [
             "K-Liber"
         ],
-        "title": "Viben"
+        "title": "Viben",
+        "artist_type": "group"
     },
     {
         "card_number": "00137",
@@ -1325,7 +1356,8 @@
         "artists": [
             "Jan Smit"
         ],
-        "title": "Als De Morgen Is Gekomen"
+        "title": "Als De Morgen Is Gekomen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00146",
@@ -1334,7 +1366,8 @@
         "artists": [
             "Herman Brood & His Wild Romance"
         ],
-        "title": "Saturday Night"
+        "title": "Saturday Night",
+        "artist_type": "group"
     },
     {
         "card_number": "00147",
@@ -1343,7 +1376,8 @@
         "artists": [
             "Wim Sonneveld"
         ],
-        "title": "Het Dorp - Single Version"
+        "title": "Het Dorp - Single Version",
+        "artist_type": "solo"
     },
     {
         "card_number": "00148",
@@ -1382,7 +1416,8 @@
         "artists": [
             "Tiësto"
         ],
-        "title": "The Business"
+        "title": "The Business",
+        "artist_type": "solo"
     },
     {
         "card_number": "00152",
@@ -1400,7 +1435,8 @@
         "artists": [
             "Caro Emerald"
         ],
-        "title": "A Night Like This"
+        "title": "A Night Like This",
+        "artist_type": "solo"
     },
     {
         "card_number": "00154",
@@ -1427,7 +1463,8 @@
         "artists": [
             "Douwe Bob"
         ],
-        "title": "This World Is Our Home"
+        "title": "This World Is Our Home",
+        "artist_type": "solo"
     },
     {
         "card_number": "00157",
@@ -1454,7 +1491,8 @@
         "artists": [
             "Roberto Jacketti & The Scooters"
         ],
-        "title": "I Save The Day"
+        "title": "I Save The Day",
+        "artist_type": "group"
     },
     {
         "card_number": "00160",
@@ -1490,7 +1528,8 @@
         "artists": [
             "2 Brothers On The 4th Floor"
         ],
-        "title": "Come Take My Hand"
+        "title": "Come Take My Hand",
+        "artist_type": "group"
     },
     {
         "card_number": "00164",
@@ -1517,7 +1556,8 @@
         "artists": [
             "Spargo"
         ],
-        "title": "You And Me"
+        "title": "You And Me",
+        "artist_type": "group"
     },
     {
         "card_number": "00167",
@@ -1544,7 +1584,8 @@
         "artists": [
             "Veldhuis & Kemper"
         ],
-        "title": "Ik Wou Dat Ik Jou Was"
+        "title": "Ik Wou Dat Ik Jou Was",
+        "artist_type": "group"
     },
     {
         "card_number": "00170",
@@ -1554,7 +1595,8 @@
             "Ronnie Flex",
             "Frenna"
         ],
-        "title": "Energie"
+        "title": "Energie",
+        "artist_type": "group"
     },
     {
         "card_number": "00171",
@@ -1631,7 +1673,8 @@
             "Guillermo",
             "Tropical Danny"
         ],
-        "title": "Toppertje! - Original Mix"
+        "title": "Toppertje! - Original Mix",
+        "artist_type": "group"
     },
     {
         "card_number": "00179",
@@ -1659,7 +1702,8 @@
             "Stef Ekkel",
             "Rene Karst"
         ],
-        "title": "Liever Te Dik In De Kist"
+        "title": "Liever Te Dik In De Kist",
+        "artist_type": "group"
     },
     {
         "card_number": "00182",
@@ -1678,7 +1722,8 @@
         "artists": [
             "Niels Geusebroek"
         ],
-        "title": "Take Your Time Girl (live at ruud de wild/538)"
+        "title": "Take Your Time Girl (live at ruud de wild/538)",
+        "artist_type": "solo"
     },
     {
         "card_number": "00184",
@@ -1797,7 +1842,8 @@
             "Jozo",
             "Kraantje Pappie"
         ],
-        "title": "Traag"
+        "title": "Traag",
+        "artist_type": "group"
     },
     {
         "card_number": "00197",
@@ -1852,7 +1898,8 @@
             "Twenty 4 Seven",
             "Stay-C"
         ],
-        "title": "Slave To The Music"
+        "title": "Slave To The Music",
+        "artist_type": "group"
     },
     {
         "card_number": "00203",
@@ -1861,7 +1908,8 @@
         "artists": [
             "Mart Hoogkamer"
         ],
-        "title": "Ik Ga Zwemmen"
+        "title": "Ik Ga Zwemmen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00204",
@@ -1917,7 +1965,8 @@
         "artists": [
             "Jan Smit"
         ],
-        "title": "Vrienden Voor Het Leven"
+        "title": "Vrienden Voor Het Leven",
+        "artist_type": "solo"
     },
     {
         "card_number": "00210",
@@ -1926,7 +1975,8 @@
         "artists": [
             "The Cats"
         ],
-        "title": "Let's Dance"
+        "title": "Let's Dance",
+        "artist_type": "group"
     },
     {
         "card_number": "00211",
@@ -1991,7 +2041,8 @@
         "artists": [
             "Fluitsma & van Tijn"
         ],
-        "title": "15 Miljoen Mensen"
+        "title": "15 Miljoen Mensen",
+        "artist_type": "group"
     },
     {
         "card_number": "00218",
@@ -2045,7 +2096,8 @@
         "artists": [
             "Luv'"
         ],
-        "title": "You`re The Greatest Lover"
+        "title": "You`re The Greatest Lover",
+        "artist_type": "group"
     },
     {
         "card_number": "00224",
@@ -2091,7 +2143,8 @@
         "artists": [
             "Maywood"
         ],
-        "title": "Rio"
+        "title": "Rio",
+        "artist_type": "group"
     },
     {
         "card_number": "00229",
@@ -2101,7 +2154,8 @@
             "Kraantje Pappie",
             "Joshua Nolet"
         ],
-        "title": "Liefde In De Lucht"
+        "title": "Liefde In De Lucht",
+        "artist_type": "group"
     },
     {
         "card_number": "00230",
@@ -2110,7 +2164,8 @@
         "artists": [
             "Normaal"
         ],
-        "title": "Oerend Hard"
+        "title": "Oerend Hard",
+        "artist_type": "group"
     },
     {
         "card_number": "00231",
@@ -2156,7 +2211,8 @@
         "artists": [
             "Hanny"
         ],
-        "title": "Maar Vanavond Heb Ik Hoofdpijn"
+        "title": "Maar Vanavond Heb Ik Hoofdpijn",
+        "artist_type": "solo"
     },
     {
         "card_number": "00236",
@@ -2210,7 +2266,8 @@
         "artists": [
             "Wolter Kroes"
         ],
-        "title": "Ik Heb De Hele Nacht Liggen Dromen"
+        "title": "Ik Heb De Hele Nacht Liggen Dromen",
+        "artist_type": "solo"
     },
     {
         "card_number": "00242",
@@ -2246,7 +2303,8 @@
         "artists": [
             "Earth & Fire"
         ],
-        "title": "Memories"
+        "title": "Memories",
+        "artist_type": "group"
     },
     {
         "card_number": "00246",
@@ -2255,7 +2313,8 @@
         "artists": [
             "Rene Schuurmans"
         ],
-        "title": "Laat De Zon In Je Hart"
+        "title": "Laat De Zon In Je Hart",
+        "artist_type": "solo"
     },
     {
         "card_number": "00247",
@@ -2274,7 +2333,8 @@
         "artists": [
             "BZN"
         ],
-        "title": "Mon Amour"
+        "title": "Mon Amour",
+        "artist_type": "group"
     },
     {
         "card_number": "00249",
@@ -2292,7 +2352,8 @@
         "artists": [
             "Peter De Koning"
         ],
-        "title": "Het Is Altijd Lente in De Ogen Van De Tandartsassistente"
+        "title": "Het Is Altijd Lente in De Ogen Van De Tandartsassistente",
+        "artist_type": "solo"
     },
     {
         "card_number": "00251",
@@ -2310,7 +2371,8 @@
         "artists": [
             "Van Dik Hout"
         ],
-        "title": "Stil In Mij"
+        "title": "Stil In Mij",
+        "artist_type": "group"
     },
     {
         "card_number": "00253",
@@ -2337,7 +2399,8 @@
         "artists": [
             "Doe Maar"
         ],
-        "title": "Sinds 1 Dag Of 2 (32 Jaar)"
+        "title": "Sinds 1 Dag Of 2 (32 Jaar)",
+        "artist_type": "group"
     },
     {
         "card_number": "00256",
@@ -2374,7 +2437,8 @@
             "Wildstylez",
             "Niels Geusebroek"
         ],
-        "title": "Year Of Summer"
+        "title": "Year Of Summer",
+        "artist_type": "group"
     },
     {
         "card_number": "00260",
@@ -2392,7 +2456,8 @@
         "artists": [
             "Gerard Cox"
         ],
-        "title": "'T Is Weer Voorbij Die Mooie Zomer"
+        "title": "'T Is Weer Voorbij Die Mooie Zomer",
+        "artist_type": "solo"
     },
     {
         "card_number": "00262",
@@ -2401,7 +2466,8 @@
         "artists": [
             "Frans Bauer"
         ],
-        "title": "Heb Je Even Voor Mij"
+        "title": "Heb Je Even Voor Mij",
+        "artist_type": "solo"
     },
     {
         "card_number": "00263",
@@ -2410,7 +2476,8 @@
         "artists": [
             "Ilse DeLange"
         ],
-        "title": "So Incredible"
+        "title": "So Incredible",
+        "artist_type": "solo"
     },
     {
         "card_number": "00264",
@@ -2465,7 +2532,8 @@
         "artists": [
             "Benny Neyman"
         ],
-        "title": "Ik Weet Niet Hoe"
+        "title": "Ik Weet Niet Hoe",
+        "artist_type": "solo"
     },
     {
         "card_number": "00270",
@@ -2474,7 +2542,8 @@
         "artists": [
             "Anita Meyer"
         ],
-        "title": "Why Tell Me Why"
+        "title": "Why Tell Me Why",
+        "artist_type": "solo"
     },
     {
         "card_number": "00271",
@@ -2483,7 +2552,8 @@
         "artists": [
             "Martin Garrix"
         ],
-        "title": "Animals - Radio Edit"
+        "title": "Animals - Radio Edit",
+        "artist_type": "solo"
     },
     {
         "card_number": "00272",
@@ -2510,7 +2580,8 @@
         "artists": [
             "Harry Klorkestein"
         ],
-        "title": "O O Den Haag"
+        "title": "O O Den Haag",
+        "artist_type": "group"
     },
     {
         "card_number": "00275",
@@ -2564,7 +2635,8 @@
         "artists": [
             "Trafassi"
         ],
-        "title": "Wasmasjien"
+        "title": "Wasmasjien",
+        "artist_type": "group"
     },
     {
         "card_number": "00281",
@@ -2591,7 +2663,8 @@
         "artists": [
             "RONDÉ"
         ],
-        "title": "Hard To Say Goodbye"
+        "title": "Hard To Say Goodbye",
+        "artist_type": "group"
     },
     {
         "card_number": "00284",
@@ -2657,7 +2730,8 @@
         "artists": [
             "Yves Berendse"
         ],
-        "title": "Terug In De Tijd"
+        "title": "Terug In De Tijd",
+        "artist_type": "solo"
     },
     {
         "card_number": "00291",
@@ -2688,7 +2762,8 @@
         "artists": [
             "John De Bever"
         ],
-        "title": "Jij Krijgt Die Lach Niet Van Mijn Gezicht"
+        "title": "Jij Krijgt Die Lach Niet Van Mijn Gezicht",
+        "artist_type": "solo"
     },
     {
         "card_number": "00294",
@@ -2770,7 +2845,8 @@
         "artists": [
             "Bloem"
         ],
-        "title": "Even Aan Mijn Moeder Vragen"
+        "title": "Even Aan Mijn Moeder Vragen",
+        "artist_type": "group"
     },
     {
         "card_number": "00303",
@@ -2788,7 +2864,8 @@
         "artists": [
             "MC Miker & DJ Sven"
         ],
-        "title": "Holiday Rap - Version 1986"
+        "title": "Holiday Rap - Version 1986",
+        "artist_type": "group"
     },
     {
         "card_number": "00305",
@@ -2826,6 +2903,7 @@
             "Lucas & Steve",
             "Wulf"
         ],
-        "title": "Summer On You (feat. Wulf)"
+        "title": "Summer On You (feat. Wulf)",
+        "artist_type": "group"
     }
 ]

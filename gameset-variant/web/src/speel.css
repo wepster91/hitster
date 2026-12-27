@@ -402,3 +402,77 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 @keyframes celebration-in { from { opacity: 0; } }
 @keyframes celebration-pop { from { opacity: 0; transform: scale(0.4); } }
 @media (prefers-reduced-motion: reduce) { .celebration, .celebration-text h2 { animation: none; } }
+
+/* ---------- Bingo ---------- */
+.bingo-card { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 260px; }
+.bingo-card .cell { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 7px; background: var(--c); color: #000; font-size: 12px; font-weight: 700; line-height: 1; }
+.bingo-card .crossed { background: color-mix(in srgb, var(--c) 28%, #0a0a0f); color: #fff; font-size: 24px; }
+.bingo-card .chosen { outline: 3px solid #fff; outline-offset: -1px; }
+.bingo-card .erased { outline: 3px dashed #ff8080; outline-offset: -1px; }
+.bingo-card .line { background: #fff; color: #000; }
+.bingo-card button.cell:disabled { opacity: 1; }
+.bingo-marks .bingo-card:has(.can) button.cell:disabled:not(.crossed) { opacity: 0.4; }
+.disco { width: min(62vw, 260px); height: auto; }
+.disco .t0 { fill: #ffd23f; } .disco .t1 { fill: #4d9bff; } .disco .t2 { fill: #2fd06f; } .disco .t3 { fill: #ff5fa2; } .disco .t4 { fill: #ff9640; }
+.disco.spinning rect { animation: disco 0.5s steps(1) infinite; }
+.disco.spinning .t1 { animation-delay: -0.1s; } .disco.spinning .t2 { animation-delay: -0.2s; } .disco.spinning .t3 { animation-delay: -0.3s; } .disco.spinning .t4 { animation-delay: -0.4s; }
+@keyframes disco { 0% { fill: #ffd23f; } 20% { fill: #4d9bff; } 40% { fill: #2fd06f; } 60% { fill: #ff5fa2; } 80% { fill: #ff9640; } }
+@media (prefers-reduced-motion: reduce) { .disco.spinning rect { animation: none; } }
+.countdown { display: grid; gap: 6px; text-align: center; }
+.countdown strong { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.countdown i { height: 10px; border-radius: 5px; background: var(--panel); overflow: hidden; }
+.countdown b { display: block; height: 100%; border-radius: 5px; }
+.bingo-ask { justify-items: stretch; width: 100%; max-width: 640px; justify-self: center; }
+.bingo-marks { justify-items: stretch; }
+.bingo-marks p, .bingo-marks h3 { margin: 0; }
+.bingo-marks .small { font-size: 14px; }
+.bingo-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.bingo-names button, .exact { min-height: 52px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-wrap: anywhere; }
+.bingo-names button[aria-pressed='true'] { background: #22e08a; border-color: #22e08a; color: #000; }
+.exact { min-height: 44px; width: 100%; max-width: 260px; font-size: 14px; }
+.exact[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.bingo-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.bingo-player { display: grid; gap: 8px; justify-items: center; width: 260px; align-content: start; }
+.bingo-player h3 { font-size: 16px; overflow-wrap: anywhere; }
+.bingo-erase { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bingo-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.bingo-legend i { display: inline-grid; place-items: center; width: 40px; height: 26px; margin-right: 10px; border-radius: 6px; color: #000; font-size: 11px; font-style: normal; font-weight: 700; }
+.play.bingo .front { width: min(100%, 240px); min-width: 0; }
+.play.bingo .solution { width: 100%; aspect-ratio: auto; padding: 18px; gap: 6px; }
+.play.bingo .solution .year { font-size: 60px; }
+.peek .bingo-card { margin: 12px auto 0; }
+.board-players.cards { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.board-players.cards .bingo-card { max-width: 300px; justify-self: center; }
+.bingo-ask .bingo-marks { grid-area: auto; }
+.bingo-check { max-width: 900px; }
+.board-card .countdown { width: 100%; }
+.answer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; }
+.answer input, .answer select { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; font: inherit; font-size: 18px; color: var(--text); background: var(--panel); border: 1px solid #6a6a82; border-radius: 12px; }
+.answer > div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.answer button { min-height: 48px; padding: 6px 12px; border: 1px solid #6a6a82; border-radius: 12px; background: var(--panel); }
+.answer button[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.answer .send { background: #22e08a; border-color: #22e08a; color: #000; }
+.answers { display: grid; gap: 8px; text-align: left; }
+.answers h2 { text-align: center; }
+.answers p { margin: 4px 0 0; font-size: 13px; text-align: center; }
+.answer-row { display: grid; grid-template-columns: minmax(70px, 1fr) minmax(0, 2.4fr); gap: 10px; align-items: center; min-height: 48px; }
+.answer-row > strong { overflow-wrap: anywhere; }
+.answer-row .done { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bingo-names small { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.seats button { min-height: 64px; font-size: 18px; }
+.seat-host { margin-top: 24px; }
+.play.phone { display: flex; max-width: 520px; }
+.phone .answer { grid-template-columns: 1fr; }
+.phone .answer input, .phone .answer select, .phone .answer button { min-height: 60px; font-size: 22px; text-align: center; }
+.phone .task { text-align: center; }
+.phone .bingo-card { max-width: 320px; }
+.phone .bingo-cards { margin-top: 10px; }
+.my-answer { margin: 0; text-align: center; }
+.my-answer .link { margin-left: 8px; }
+.board-answer { display: block; font-size: 14px; color: #22e08a; }
+/* Telefoon van de spelleider: knoppen naast elkaar, zodat de invulvelden in beeld blijven. */
+@media (max-width: 699px) {
+  .play.bingo footer { grid-template-columns: 1fr 1fr; }
+  .play.bingo footer > :first-child:not(:nth-last-child(2)) { grid-column: 1 / -1; }
+  .play.bingo footer > .keys { display: none; }
+}

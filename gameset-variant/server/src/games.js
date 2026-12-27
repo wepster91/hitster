@@ -70,7 +70,11 @@ function validState(s) {
 }
 
 function store(code, rev, state, client) {
-  const game = { code, rev, updated: Date.now(), state: { ...state, code } };
+  return keep(code, { code, rev, updated: Date.now(), state: { ...state, code }, answers: games.get(code)?.answers || {} }, client);
+}
+
+/** Bewaren en doorsturen naar alle andere toestellen. */
+function keep(code, game, client) {
   games.set(code, game);
   try {
     fs.mkdirSync(DIR, { recursive: true });
@@ -101,6 +105,20 @@ export function updateSharedGame(code, rev, state, client) {
   return { status: 200, game: store(code, (Number(rev) || 0) + 1, state, client) };
 }
 
+/**
+ * Bingo: antwoord van een speler vanaf zijn eigen telefoon. Staat naast de spelstand en
+ * verandert het revisienummer niet, zodat antwoorden en de spelleider elkaar niet storen.
+ */
+export function addAnswer(code, { player, round, value } = {}) {
+  const game = getGame(code);
+  if (!game) return 404;
+  const { mode, cat, revealed, players } = game.state;
+  if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
+  if (mode !== 'bingo' || !cat || revealed) return 409;
+  keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });
+  return 200;
+}
+
 /** Overzicht van alle bewaarde spellen voor /admin, laatst gewijzigde eerst. */
 export function listGames() {
   cleanUp();
@@ -124,7 +142,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (mode === 'guess' ? p?.score : p?.timeline?.length) || 0,
+        score: (mode === 'guess' ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

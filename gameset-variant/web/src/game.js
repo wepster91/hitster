@@ -4,13 +4,16 @@
 //   mic:      Flying Mic: een team vangt de microfoon en krijgt een opdracht; bij
 //             een fout mag het volgende team, bij goed leg je de kaart op je tijdlijn
 //   generations: elk team speelt met de kaarten van zijn eigen tijdperk
+//   bingo:    iedereen beantwoordt de vraag van de discobal (zie bingo.js)
 //   guess:    raad titel en artiest, één punt per geraden nummer
 import { shuffle } from './deck.js';
+import { LEVELS, cleanBingo, dealCards, scoreRound } from './bingo.js';
 
 export const MODES = {
   timeline: { name: 'Tijdlijn', text: 'Leg elk nummer op de juiste plek in je eigen tijdlijn.' },
   mic: { name: 'Flying Mic', text: 'Teams vangen de microfoon, doen de opdracht van de kleur en leggen de kaart.' },
   generations: { name: 'Battle of the Generations', text: 'Elk team kiest een tijdperk en krijgt alleen nummers uit die tijd.' },
+  bingo: { name: 'Bingo', text: 'De discobal kiest de vraag, iedereen raadt mee. Wie heeft als eerste een volle lijn?' },
   guess: { name: 'Titel en artiest raden', text: 'Eén punt voor elk nummer dat je raadt.' },
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },
 };
@@ -45,12 +48,13 @@ export function splitEras(cards) {
   return out;
 }
 
-export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', eras, decks }) {
+export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', eras, decks, level = 'easy' }) {
+  const cards = mode === 'bingo' ? dealCards(names.length, Object.keys(LEVELS[level].cats)) : null;
   return {
     sku,
     mode,
     goal, // aantal kaarten of punten om te winnen, null = geen limiet
-    players: names.map((name, i) => ({ name: name.trim() || `${usesTeams(mode) ? 'Team' : 'Speler'} ${i + 1}`, score: 0, timeline: [], ...(eras ? { era: eras[i] } : {}) })),
+    players: names.map((name, i) => ({ name: name.trim() || `${usesTeams(mode) ? 'Team' : 'Speler'} ${i + 1}`, score: 0, timeline: [], ...(eras ? { era: eras[i] } : {}), ...(cards ? { card: cards[i], crosses: [] } : {}) })),
     turn: 0, // wie bij deze kaart als eerste mag
     deck: decks ? decks[eras[0]] : deck, // stapel van de speler aan de beurt
     ...(decks ? { decks } : {}),
@@ -61,12 +65,13 @@ export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', 
     solver: null, // speler die de kaart goed legde
     override: null, // uitslag handmatig aangepast: spelernummer of 'none'
     ...(mode === 'mic' ? { micType, mic: null, placing: false, misplaced: null } : {}),
+    ...(cards ? { level, duel: null, ...cleanBingo } : {}),
     winner: null,
     undo: null,
   };
 }
 
-export const scoreOf = (game, player) => (usesTimeline(game.mode) ? player.timeline.length : player.score);
+export const scoreOf = (game, player) => (usesTimeline(game.mode) ? player.timeline.length : game.mode === 'bingo' ? player.crosses.length : player.score);
 
 /** Past dit jaar op de gekozen plek? Gelijke jaren mogen in elke volgorde. */
 export function fits(timeline, slot, year) {
@@ -170,7 +175,10 @@ export function dealEras(game, cardOf) {
 }
 
 const nextQuestion = { revealed: false, slot: null, tries: [], solver: null, override: null };
-const clean = (game) => (game.mode === 'mic' ? { ...nextQuestion, mic: null, placing: false, misplaced: null } : nextQuestion);
+const clean = (game) => {
+  if (game.mode === 'mic') return { ...nextQuestion, mic: null, placing: false, misplaced: null };
+  return game.mode === 'bingo' ? { ...nextQuestion, ...cleanBingo } : nextQuestion;
+};
 
 /** Kaart afronden. card = {n, year, artist, name}; to = speler die hem krijgt, of null. */
 export function finishTurn(game, card, to, allNumbers) {
@@ -191,9 +199,15 @@ export function finishTurn(game, card, to, allNumbers) {
   };
 }
 
-/** Andere kaart voor dezelfde speler. */
+/** Bingo: ronde afronden met de aangegeven antwoorden, en door naar de volgende speler. */
+export function finishBingo(game, allNumbers) {
+  const turn = (game.turn + 1) % game.players.length;
+  return { ...game, ...clean(game), ...scoreRound(game), turn, ...moveOn(game, game.players, turn, allNumbers), undo: snapshot(game) };
+}
+
+/** Andere kaart voor dezelfde speler; bij Bingo blijft de gedraaide kleur staan. */
 export function skipCard(game, allNumbers) {
-  return { ...game, ...clean(game), ...moveOn(game, game.players, game.turn, allNumbers), undo: snapshot(game) };
+  return { ...game, ...clean(game), ...(game.mode === 'bingo' ? { cat: game.cat } : {}), ...moveOn(game, game.players, game.turn, allNumbers), undo: snapshot(game) };
 }
 
 /** Startkaarten uitdelen: cards[i] is voor speler i, deck staat na de uitgedeelde kaarten. */
