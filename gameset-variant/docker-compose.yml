@@ -1,0 +1,21 @@
+services:
+  hitster:
+    build: .
+    image: hitster-cards-gameset:latest
+    container_name: hitster-cards-gameset
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3001}:3000"
+    volumes:
+      - years:/app/data
+    environment:
+      # Optional: Spotify Web API credentials for playlists > ~100 tracks.
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      # Optional: max. number of tracks per fetch (default 1000)
+      # MAX_TRACKS: 1000
+      # Optional: contact info sent to MusicBrainz (their API etiquette asks for it)
+      # MUSICBRAINZ_UA: "hitster-cards/1.0 (jij@voorbeeld.nl)"
+
+volumes:
+  years:

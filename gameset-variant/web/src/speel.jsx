@@ -1,0 +1,1483 @@
+// Mobiele speelpagina: kies een editie, laat de QR-code scannen, toon daarna
+// de oplossing. Te openen op /speel.
+import { Component, useEffect, useMemo, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import QRCode from 'qrcode';
+import { api } from './api.js';
+import { DEFAULT_SETTINGS } from './settings.js';
+import { hexToRgb, yearColor } from './render.js';
+import { hitsterLink, parseSongsJson, searchArtist } from './gameset.js';
+import { loadDeck, newDeck, saveDeck } from './deck.js';
+import {
+  ERAS,
+  MAX_PLAYERS,
+  MAX_TEAMS,
+  MIC_COLORS,
+  MIN_ERA_CARDS,
+  MODES,
+  activePlayer,
+  attempt,
+  catchMic,
+  createGame,
+  dealEras,
+  dealStart,
+  finishTurn,
+  judgeTask,
+  placeMicCard,
+  receiver,
+  scoreOf,
+  skipCard,
+  splitEras,
+  throwMic,
+  upgrade,
+  usesTeams,
+  usesTimeline,
+} from './game.js';
+import { EditionTile, editionName } from './editions.jsx';
+import { readMeta, useSync, writeMeta } from './sync.js';
+import { Celebration, useCelebration } from './fireworks.jsx';
+import './speel.css';
+
+const YEAR_RANGE = Array.from({ length: 71 }, (_, i) => 1955 + i);
+const nameOf = editionName;
+
+// ---------- opslag op dit toestel ----------
+const VIEW = 'hitster.speel.view'; // welk scherm open stond
+const GAME = 'hitster.speel.game'; // lopend spel
+const SETUP = 'hitster.speel.setup'; // laatst gekozen spelers en speltype
+function load(k) {
+  try {
+    return JSON.parse(localStorage.getItem(k));
+  } catch {
+    return null;
+  }
+}
+function save(k, v) {
+  try {
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* opslag geblokkeerd: alleen voor nu */
+  }
+}
+
+/** Kaarten van een editie plus jaartallen, die per kaart worden opgezocht. */
+function useCards(sku) {
+  const [songs, setSongs] = useState(null); // Map kaartnummer -> nummer
+  const [years, setYears] = useState({}); // spotifyId -> jaar | null (niet gevonden)
+  const [error, setError] = useState(null);
+  const pending = useRef(new Map());
+
+  useEffect(() => {
+    let off = false;
+    setSongs(null); // een ander toestel kan een spel met een andere editie beginnen
+    api
+      .gameset(sku)
+      .then((g) => {
+        if (off) return;
+        setYears(g.years);
+        setSongs(new Map(parseSongsJson(JSON.stringify(g.cards), sku).songs.filter((s) => s.cardNumber).map((s) => [s.cardNumber, s])));
+      })
+      .catch((e) => !off && setError(e.message));
+    return () => {
+      off = true;
+    };
+  }, [sku]);
+
+  function lookup(song) {
+    const id = song.spotifyId;
+    if (years[id] !== undefined) return Promise.resolve(years[id]);
+    if (!pending.current.has(id)) {
+      pending.current.set(
+        id,
+        api
+          .cardYear(id, song.name, searchArtist(song))
+          .then((r) => r.year ?? null)
+          .catch(() => null)
+          .then((y) => {
+            pending.current.delete(id);
+            setYears((all) => ({ ...all, [id]: y }));
+            return y;
+          }),
+      );
+    }
+    return pending.current.get(id);
+  }
+  // Een niet gevonden jaar mag een volgende keer opnieuw worden geprobeerd.
+  const forget = (song) => song && setYears((all) => (all[song.spotifyId] === null ? { ...all, [song.spotifyId]: undefined } : all));
+  return { songs, years, error, lookup, forget };
+}
+
+function Qr({ link, label = 'QR-code van dit kaartje' }) {
+  const { size, d } = useMemo(() => {
+    const m = QRCode.create(link, { errorCorrectionLevel: 'M' }).modules;
+    let p = '';
+    for (let r = 0; r < m.size; r++) for (let c = 0; c < m.size; c++) if (m.get(r, c)) p += `M${c} ${r}h1v1h-1z`;
+    return { size: m.size, d: p };
+  }, [link]);
+  return (
+    <svg className="qr" viewBox={`-4 -4 ${size + 8} ${size + 8}`} role="img" aria-label={label} shapeRendering="crispEdges">
+      <path d={d} fill="#000" />
+    </svg>
+  );
+}
+
+/** Meedoen met een spel dat op een ander toestel loopt. */
+function JoinForm({ onJoin, initial = '' }) {
+  const [code, setCode] = useState(initial);
+  const [error, setError] = useState(null);
+  const ready = code.length === 4;
+  async function join(as) {
+    setError(null);
+    try {
+      await onJoin(code, as);
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  return (
+    <form
+      className="join"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (ready) join('play');
+      }}
+    >
+      <label htmlFor="code">Meedoen met een spel op een ander toestel</label>
+      <div>
+        <input
+          id="code"
+          type="text"
+          value={code}
+          placeholder="CODE"
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))}
+        />
+        <button type="submit" disabled={!ready}>
+          Meespelen
+        </button>
+        <button type="button" disabled={!ready} onClick={() => join('board')}>
+          Scorebord
+        </button>
+      </div>
+      {error && <p className="bad">{error}</p>}
+    </form>
+  );
+}
+
+/** Code en link om een ander toestel te laten meedoen. */
+function Share({ code, onClose }) {
+  const [host, setHost] = useState(window.location.host);
+  useEffect(() => {
+    // Op de pc zelf werkt "localhost"; andere toestellen hebben het netwerkadres nodig.
+    if (/^(localhost|127\.|\[::1\])/.test(window.location.hostname))
+      api.config().then((c) => c.lan?.[0] && setHost(`${c.lan[0]}:${window.location.port}`)).catch(() => {});
+    const esc = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+  const link = `${window.location.protocol}//${host}/speel?spel=${code}`;
+  return (
+    <div className="overlay" role="dialog" aria-modal="true" aria-label="Spel delen" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="share">
+        <h2>Ander toestel laten meedoen</h2>
+        <p className="big-code">{code}</p>
+        <Qr link={link} label="QR-code om mee te doen met dit spel" />
+        <p>Scan met de camera van het andere toestel, of open {host}/speel en vul de code in.</p>
+        <button type="button" className="primary" onClick={onClose} autoFocus>
+          Sluiten
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function CodeButton({ code, status }) {
+  const [open, setOpen] = useState(false);
+  if (!code) return <span className="code">Niet gedeeld</span>;
+  return (
+    <>
+      <button type="button" className={`code ${status}`} onClick={() => setOpen(true)}>
+        {status === 'offline' ? 'Geen verbinding' : `Code ${code}`}
+      </button>
+      {open && <Share code={code} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+/** Waarschuwt als de draaiende server ouder is dan deze pagina. */
+function OldServer() {
+  const [old, setOld] = useState(false);
+  useEffect(() => {
+    api.config().then((c) => setOld(!c.lan)).catch(() => {});
+  }, []);
+  if (!old) return null;
+  return (
+    <div className="notice">
+      De app is bijgewerkt, maar draait nog op de oude versie. Sluit op je pc het venster van de app (Hitster-server) en start hem opnieuw. Tot die tijd kun je
+      spellen niet delen met andere toestellen.
+    </div>
+  );
+}
+
+/** Toont een melding in plaats van een leeg scherm als er iets misgaat. */
+class Safety extends Component {
+  state = { error: null };
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    const restart = (wipe) => {
+      save(VIEW, null);
+      if (wipe) save(GAME, null);
+      window.location.reload();
+    };
+    return (
+      <main className="picker">
+        <h1>Er ging iets mis</h1>
+        <p className="muted">{String(this.state.error.message || this.state.error)}</p>
+        <button type="button" className="primary" onClick={() => restart(false)}>
+          Terug naar het begin
+        </button>
+        <button type="button" className="link" onClick={() => confirm('Het lopende spel op dit toestel wissen?') && restart(true)}>
+          Helpt dat niet? Lopend spel wissen
+        </button>
+      </main>
+    );
+  }
+}
+
+function Picker({ onPick, game, onResume, onJoin }) {
+  const [sets, setSets] = useState(null);
+  const [error, setError] = useState(null);
+  const load = () => {
+    setError(null);
+    api.gamesets().then(setSets).catch((e) => setError(e.message));
+  };
+  useEffect(load, []);
+  return (
+    <main className="picker">
+      <OldServer />
+      {game && (
+        <button type="button" className="resume" onClick={onResume}>
+          <strong>Verder met je spel</strong>
+          <span>
+            {game.code && `Code ${game.code} · `}
+            {nameOf(game.sku)} · {MODES[game.mode].name} · {game.players.map((p) => `${p.name} ${scoreOf(game, p)}`).join(', ')}
+          </span>
+        </button>
+      )}
+      <JoinForm onJoin={onJoin} />
+      <h1>Kies je editie</h1>
+      {error && (
+        <div className="notice">
+          Edities laden mislukt ({error}). <button type="button" className="link" onClick={load}>Opnieuw proberen</button>
+        </div>
+      )}
+      {!sets && !error && <p className="muted">Laden…</p>}
+      {sets && !sets.length && <p className="muted">Geen edities gevonden in server/gamesets.</p>}
+      <ul className="editions">
+        {sets?.map((s) => (
+          <li key={s.sku}>
+            <EditionTile sku={s.sku} onClick={() => onPick(s.sku)} />
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
+
+/** Kleur van een jaar, van paars (oud) via roze en geel naar blauw (nieuw), met leesbare tekst. */
+function yearStyle(year) {
+  const rgb = Number.isFinite(year) ? yearColor(year, YEAR_RANGE, DEFAULT_SETTINGS.gradient) : hexToRgb('#2A2A38');
+  const light = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] > 127;
+  return { background: `rgb(${rgb.map(Math.round).join(',')})`, color: light ? '#000' : '#fff' };
+}
+
+/** Kaart op de tijdlijn; op een tablet ook met artiest en titel. */
+function YearCard({ card, isNew }) {
+  return (
+    <span className={`chip year-card ${isNew ? 'new' : ''}`} style={yearStyle(card.year)}>
+      <b>{card.year}</b>
+      <small>{card.artist}</small>
+      <small>{card.name}</small>
+    </span>
+  );
+}
+
+/** hideYear: artiest en titel mogen gezien worden, het jaar nog niet. */
+function Solution({ song, year, hideYear }) {
+  if (hideYear)
+    return (
+      <div className="face solution" style={yearStyle(null)}>
+        <p className="artist">{song.artist}</p>
+        <p className="year">?</p>
+        <p className="song">{song.name}</p>
+      </div>
+    );
+  const known = Number.isFinite(year);
+  return (
+    <div className="face solution" style={yearStyle(year)} aria-live="polite">
+      <p className="artist">{song.artist}</p>
+      <p className="year">{known ? year : year === undefined ? '…' : '????'}</p>
+      <p className="song">{song.name}</p>
+      {year === undefined && <p className="hint">Jaartal wordt opgezocht</p>}
+      {year === null && <p className="hint">Jaartal niet gevonden</p>}
+    </div>
+  );
+}
+
+function Setup({ sku, hasGame, onBack, onStart }) {
+  const last = useMemo(() => load(SETUP) || {}, []);
+  const [mode, setMode] = useState(MODES[last.mode] ? last.mode : 'timeline');
+  const [people, setPeople] = useState(Array.isArray(last.names) && last.names.length ? last.names : ['', '']);
+  const [teams, setTeams] = useState(Array.isArray(last.teams) && last.teams.length > 1 ? last.teams : ['', '']);
+  const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, mic: 8, generations: 10, ...last.goals });
+  const [micType, setMicType] = useState(last.micType || 'virtual');
+  const isMic = mode === 'mic';
+  const isEras = mode === 'generations';
+  const isTeams = usesTeams(mode);
+  const [names, setNames] = isTeams ? [teams, setTeams] : [people, setPeople];
+  const [min, max, who] = isTeams ? [2, MAX_TEAMS, 'Team'] : [1, MAX_PLAYERS, 'Speler'];
+  // Aantal kaarten per tijdperk in deze editie (alleen kaarten met een bekend jaartal).
+  const [stock, setStock] = useState(null);
+  const [chosen, setChosen] = useState(Array.isArray(last.eras) ? last.eras : []);
+  useEffect(() => {
+    if (!isEras || stock) return;
+    api
+      .gameset(sku)
+      .then((g) => {
+        const eras = splitEras(g.cards.map((c) => ({ n: c.card_number, year: g.years[c.spotify] })));
+        setStock(Object.fromEntries(Object.entries(eras).map(([k, v]) => [k, v.length])));
+      })
+      .catch((e) => alert(`Editie laden mislukt: ${e.message}`));
+  }, [isEras]);
+  const usable = stock ? Object.keys(ERAS).filter((k) => stock[k] >= MIN_ERA_CARDS) : [];
+  const eras = names.map((_, i) => (usable.includes(chosen[i]) ? chosen[i] : usable[i % usable.length]));
+
+  const goal = goals[mode];
+  const count = (n) => setNames((list) => Array.from({ length: n }, (_, i) => list[i] ?? ''));
+
+  function start(e) {
+    e.preventDefault();
+    if (mode !== 'free' && hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
+    save(SETUP, { mode, names: people, teams, goals, micType, eras: isEras ? eras : chosen });
+    onStart({ mode, names, goal, micType, eras });
+  }
+
+  return (
+    <main className="setup">
+      <button type="button" className="link" onClick={onBack}>
+        ‹ Edities
+      </button>
+      <form onSubmit={start}>
+        <h1>{nameOf(sku)}</h1>
+        <fieldset>
+          <legend>Wat wil je spelen?</legend>
+          {Object.entries(MODES).map(([k, m]) => (
+            <label key={k} className={`option ${mode === k ? 'on' : ''}`}>
+              <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} />
+              <span>
+                <strong>{m.name}</strong>
+                <small>{m.text}</small>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        {mode !== 'free' && (
+          <>
+            {isMic && (
+              <fieldset>
+                <legend>Welke microfoon gebruik je?</legend>
+                <div className="choices two">
+                  <button type="button" aria-pressed={micType === 'virtual'} onClick={() => setMicType('virtual')}>
+                    Virtueel
+                  </button>
+                  <button type="button" aria-pressed={micType === 'real'} onClick={() => setMicType('real')}>
+                    Echte Flying Mic
+                  </button>
+                </div>
+                <p className="muted small">
+                  {micType === 'virtual' ? 'De app kiest willekeurig een team en een kleur.' : 'Jullie geven elke keer aan wie hem ving en welke kleur hij kreeg.'}
+                </p>
+              </fieldset>
+            )}
+            <fieldset>
+              <legend>{isTeams ? 'Teams' : 'Spelers'}</legend>
+              {isEras && !stock && <p className="muted small">Kaarten per tijdperk tellen…</p>}
+              {isEras && stock && (
+                <ul className="eras">
+                  {Object.entries(ERAS).map(([k, e]) => (
+                    <li key={k}>
+                      <i style={{ background: e.css }} />
+                      <strong>{e.name}</strong> {e.text} · {stock[k]} kaarten{stock[k] < MIN_ERA_CARDS && ' (te weinig)'}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="stepper">
+                <button type="button" aria-label={`${who} minder`} disabled={names.length <= min} onClick={() => count(names.length - 1)}>
+                  −
+                </button>
+                <output>{names.length}</output>
+                <button type="button" aria-label={`${who} erbij`} disabled={names.length >= max} onClick={() => count(names.length + 1)}>
+                  +
+                </button>
+              </div>
+              {names.map((n, i) => (
+                <div key={i} className="entry">
+                <input
+                  type="text"
+                  value={n}
+                  maxLength={20}
+                  placeholder={`${who} ${i + 1}`}
+                  aria-label={`Naam van ${who.toLowerCase()} ${i + 1}`}
+                  autoComplete="off"
+                  onChange={(e) => setNames(names.map((x, j) => (j === i ? e.target.value : x)))}
+                />
+                {isEras && stock && (
+                  <div className="era-pick" role="group" aria-label={`Tijdperk van team ${i + 1}`}>
+                    {Object.entries(ERAS).map(([k, e]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        aria-pressed={eras[i] === k}
+                        disabled={!usable.includes(k)}
+                        style={eras[i] === k ? { background: e.css, borderColor: e.css, color: '#000' } : undefined}
+                        onClick={() => setChosen(eras.map((x, j) => (j === i ? k : x)))}
+                      >
+                        {e.short}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                </div>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>{usesTimeline(mode) ? 'Wie wint? Eerste met een tijdlijn van' : 'Wie wint? Eerste met'}</legend>
+              <div className="choices">
+                {(isMic ? [5, 8, 10, null] : [5, 10, 15, null]).map((g) => (
+                  <button key={g ?? 'geen'} type="button" aria-pressed={goal === g} onClick={() => setGoals({ ...goals, [mode]: g })}>
+                    {g ?? 'Geen limiet'}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+        <footer>
+          <button type="submit" className="primary" disabled={isEras && !usable.length}>
+            {isEras && stock && !usable.length ? 'Te weinig jaartallen bekend in deze editie' : 'Start'}
+          </button>
+        </footer>
+      </form>
+    </main>
+  );
+}
+
+/** De plek in de tijdlijn het dichtst bij (x, y), of null als het kaartje er te ver vandaan is. */
+function gapAt(x, y) {
+  let best = null;
+  let min = 90; // px
+  for (const el of document.querySelectorAll('[data-slot]')) {
+    const b = el.getBoundingClientRect();
+    const dist = Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2));
+    if (dist < min) {
+      min = dist;
+      best = Number(el.dataset.slot);
+    }
+  }
+  return best;
+}
+
+/**
+ * Het onbekende kaartje dat je naar de tijdlijn sleept. Tijdens het slepen
+ * zweeft het iets boven je vinger, zodat je de plek eronder blijft zien.
+ */
+function DragCard({ onHover, onDrop, ...rest }) {
+  const [pos, setPos] = useState(null);
+  const pointer = useRef(null);
+  const frame = useRef(0);
+
+  const update = () => {
+    const { x, y } = pointer.current;
+    setPos({ x, y });
+    onHover(gapAt(x, y));
+  };
+  // Scroll mee als het kaartje bij de boven- of onderrand komt.
+  const autoScroll = () => {
+    if (!pointer.current) return;
+    const bottom = document.querySelector('.play footer')?.getBoundingClientRect().top ?? window.innerHeight;
+    const { y } = pointer.current;
+    const step = y < 50 ? -8 : y > bottom - 40 ? 8 : 0;
+    if (step) {
+      window.scrollBy(0, step);
+      update();
+    }
+    frame.current = requestAnimationFrame(autoScroll);
+  };
+  const stop = () => {
+    cancelAnimationFrame(frame.current);
+    pointer.current = null;
+    setPos(null);
+    onHover(null);
+  };
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const at = (e) => ({ x: e.clientX, y: e.clientY - (e.pointerType === 'mouse' ? 0 : 34), x0: pointer.current?.x0 ?? e.clientX, y0: pointer.current?.y0 ?? e.clientY });
+  return (
+    <>
+      <span
+        {...rest}
+        className={`chip drag ${pos ? 'lifted' : ''}`}
+        onPointerDown={(e) => {
+          if (e.button) return;
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          pointer.current = at(e);
+          frame.current = requestAnimationFrame(autoScroll);
+        }}
+        onPointerMove={(e) => {
+          if (!pointer.current) return;
+          const p = at(e);
+          // een tik is nog geen sleepbeweging
+          if (!pos && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 6) return;
+          pointer.current = p;
+          update();
+        }}
+        onPointerUp={(e) => {
+          if (!pointer.current) return;
+          const p = at(e);
+          const dragged = !!pos;
+          stop();
+          if (dragged) onDrop(gapAt(p.x, p.y));
+        }}
+        onPointerCancel={stop}
+      >
+        ?
+      </span>
+      {pos && (
+        <span className="chip ghost" style={{ left: pos.x, top: pos.y }} aria-hidden>
+          ?
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Tijdlijn waarin je het kaartje sleept (of een plek aantikt). */
+function PlaceCard({ cards, slot, onPlace }) {
+  const [hover, setHover] = useState(null);
+  const drag = { onHover: setHover, onDrop: onPlace };
+  const gap = (i) =>
+    slot === i ? (
+      <span key={`g${i}`} data-slot={i} className="placed">
+        <DragCard {...drag} aria-label={`Je kaartje, ${slotText(cards, i)}`} />
+      </span>
+    ) : (
+      <button
+        key={`g${i}`}
+        type="button"
+        data-slot={i}
+        className={`gap ${hover === i ? 'over' : ''}`}
+        aria-label={slotText(cards, i)}
+        // pointerup naast click: browsers slikken de eerste click na een sleepbeweging soms in
+        onPointerUp={(e) => !e.button && onPlace(i)}
+        onClick={() => onPlace(i)}
+      />
+    );
+  const target = hover ?? slot;
+  return (
+    <section className="place">
+      <div className="tray">
+        {slot === null && <DragCard {...drag} aria-label="Je kaartje" />}
+        <h2 aria-live="polite">{target === null ? 'Sleep je kaartje naar de juiste plek' : `Jouw keuze: ${slotText(cards, target)}`}</h2>
+      </div>
+      <div className="timeline">
+        {gap(0)}
+        {cards.map((c, i) => [
+          <YearCard key={c.n} card={c} />,
+          gap(i + 1),
+        ])}
+      </div>
+    </section>
+  );
+}
+
+/** Jaartallen op volgorde. */
+function Timeline({ cards, highlight }) {
+  return (
+    <div className="timeline">
+      {cards.map((c) => (
+        <YearCard key={c.n} card={c} isNew={c.n === highlight} />
+      ))}
+    </div>
+  );
+}
+
+function slotText(cards, slot) {
+  if (slot === 0) return `vóór ${cards[0].year}`;
+  if (slot === cards.length) return `na ${cards[cards.length - 1].year}`;
+  return `tussen ${cards[slot - 1].year} en ${cards[slot].year}`;
+}
+
+/** Uitslag nadat de kaart open is: wie krijgt hem, en wat koos iedereen? */
+function Result({ game, to, card, adjust, onAdjust, onChoose }) {
+  const attempts =
+    game.mode === 'mic' ? game.players.map((_, player) => ({ player })) : [...game.tries, ...(game.solver === null ? [] : [{ player: game.solver, slot: game.slot }])];
+  const failed = [...game.tries, ...(game.misplaced ? [game.misplaced] : [])];
+  const right = (cards) => slotText(cards, cards.filter((c) => c.year <= card.year).length);
+  // Het kaartje wordt pas bij het afronden toegevoegd; toon het alvast.
+  const preview = to === null ? null : finishTurn(game, card, to, []).players[to].timeline;
+  return (
+    <section className="place" aria-live="polite">
+      <h2 className={to === null ? 'bad' : 'good'}>
+        {to !== null ? `Goed! De kaart gaat naar ${game.players[to].name}.` : game.players.length === 1 ? 'Fout.' : 'Niemand krijgt de kaart.'}
+      </h2>
+      {preview && <Timeline cards={preview} highlight={card.n} />}
+      {failed.length > 0 && (
+        <ul className="tries">
+          {failed.map((t) => {
+            const p = game.players[t.player];
+            if (t.slot === undefined)
+              return (
+                <li key={t.player}>
+                  <strong>{p.name}</strong> had de opdracht fout.
+                </li>
+              );
+            return (
+              <li key={t.player}>
+                <strong>{p.name}</strong> koos {slotText(p.timeline, t.slot)}, het hoort {right(p.timeline)}.
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {adjust ? (
+        <div className="adjust">
+          <p>Wie krijgt de kaart?</p>
+          {attempts.map(({ player }) => (
+            <button key={player} type="button" aria-pressed={to === player} onClick={() => onChoose(player)}>
+              {game.players[player].name}
+            </button>
+          ))}
+          <button type="button" aria-pressed={to === null} onClick={() => onChoose('none')}>
+            Niemand
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="link" onClick={() => onAdjust(true)}>
+          Uitslag aanpassen
+        </button>
+      )}
+    </section>
+  );
+}
+
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+}
+
+/** Uitleg van de toetsen; alleen zichtbaar op een laptop of pc (zie CSS). */
+function Keys({ list }) {
+  return (
+    <p className="keys">
+      {list.map(([key, text]) => (
+        <span key={key}>
+          <kbd>{key}</kbd> {text}
+        </span>
+      ))}
+      <button type="button" className="link" onClick={toggleFullscreen}>
+        <kbd>F</kbd> Volledig scherm
+      </button>
+    </p>
+  );
+}
+
+/** Eigen tekening van een microfoon; de kleur van de voet is de kleur van de opdracht. */
+function MicIcon({ color, flying }) {
+  return (
+    <svg className={`mic-icon ${flying ? 'flying' : ''}`} viewBox="0 0 120 150" aria-hidden>
+      <ellipse className="mic-base" cx="60" cy="138" rx="40" ry="9" style={color && { fill: color }} />
+      <g className="mic-body">
+        <path d="M50 58h20l-5 66a5 5 0 0 1-10 0z" fill="#c9c9d6" />
+        <rect x="45" y="50" width="30" height="11" rx="5" fill="#8d8da3" />
+        <circle cx="60" cy="30" r="24" fill="#ececf3" />
+        <path d="M38 22h44M36 32h48M41 42h38M50 8v44M60 6v48M70 8v44" stroke="#8d8da3" strokeWidth="2" fill="none" />
+      </g>
+    </svg>
+  );
+}
+
+/** Flying Mic, stap 1: wie vangt hem, en welke kleur? */
+function MicCatch({ game, flying, pick, onPick }) {
+  if (game.micType === 'virtual')
+    return (
+      <section className="place mic-catch" aria-live="polite">
+        <MicIcon flying={!!flying} />
+        <h2>{flying ? 'De microfoon vliegt…' : 'Herken je het nummer? Gooi de microfoon!'}</h2>
+      </section>
+    );
+  return (
+    <section className="place mic-catch">
+      <h2>Welk team heeft de microfoon gevangen?</h2>
+      <div className="mic-teams">
+        {game.players.map((p, i) => (
+          <button key={i} type="button" aria-pressed={pick.team === i} onClick={() => onPick({ ...pick, team: i })}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <h2>Welke kleur kreeg hij?</h2>
+      <div className="mic-colors">
+        {Object.entries(MIC_COLORS).map(([k, c]) => (
+          <button key={k} type="button" style={{ background: c.css }} aria-pressed={pick.color === k} onClick={() => onPick({ ...pick, color: k })}>
+            {c.name}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Flying Mic, stap 2: de opdracht. Het antwoord is alleen zichtbaar zolang je de knop vasthoudt. */
+function MicTask({ game, song }) {
+  const [show, setShow] = useState(false);
+  const color = MIC_COLORS[game.mic.color];
+  const hide = () => setShow(false);
+  const space = (e) => e.key === ' ' || e.key === 'Enter';
+  return (
+    <section className="place mic-task">
+      <div className="task" style={{ background: color.css }}>
+        <span>{color.name}</span>
+        <strong>{color.task}</strong>
+        {color.hint && <small>{color.hint}</small>}
+      </div>
+      <button
+        type="button"
+        className={`peek-answer ${show ? 'open' : ''}`}
+        onPointerDown={() => setShow(true)}
+        onPointerUp={hide}
+        onPointerLeave={hide}
+        onPointerCancel={hide}
+        onContextMenu={(e) => e.preventDefault()}
+        onKeyDown={(e) => space(e) && setShow(true)}
+        onKeyUp={hide}
+        onBlur={hide}
+      >
+        {show ? (
+          <>
+            <strong>{song.name}</strong>
+            <span>
+              {song.artist}
+              {game.mic.color === 'green' && song.artists?.length > 1 && ' (groep: meerdere artiesten)'}
+            </span>
+          </>
+        ) : (
+          <>
+            <strong>Antwoord bekijken</strong>
+            <span>Houd ingedrukt, alleen voor de spelleider</span>
+          </>
+        )}
+      </button>
+    </section>
+  );
+}
+
+const EraTag = ({ era }) => (
+  <em className="era-tag" style={{ background: ERAS[era].css }}>
+    {ERAS[era].tag}
+  </em>
+);
+
+const winnerDetail = (game) => `${usesTimeline(game.mode) ? 'Kaarten op de tijdlijn' : 'Geraden nummers'}: ${scoreOf(game, game.players[game.winner])}`;
+
+/** Groot scorebord voor een tweede toestel: kijkt live mee, verandert niets. */
+function Board({ initial, onBack }) {
+  const [game, , status] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const [party, endParty] = useCelebration(game.winner);
+  const { songs, years, lookup } = useCards(game.sku);
+  const song = game.winner === null && game.dealt ? songs?.get(game.deck.order[game.deck.pos]) : null;
+  const open = song && game.revealed;
+  useEffect(() => {
+    if (open) lookup(song);
+  }, [open, song]);
+  const year = song ? years[song.spotifyId] : undefined;
+  const withTimeline = usesTimeline(game.mode);
+  const active = activePlayer(game);
+  const waiting = game.mode === 'mic' && !game.mic;
+  const to = game.revealed && withTimeline ? receiver(game) : null;
+  const color = game.mode === 'mic' && game.mic && !game.revealed && !game.placing ? MIC_COLORS[game.mic.color] : null;
+  const name = game.players[active].name;
+  return (
+    <main className="board">
+      {party && game.winner !== null && <Celebration name={game.players[game.winner].name} detail={winnerDetail(game)} onClose={endParty} />}
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Edities
+        </button>
+        <div>
+          <strong>{MODES[game.mode].name}</strong>
+          <CodeButton code={game.code} status={status} />
+        </div>
+        <span className="muted">{game.goal ? `Tot ${game.goal}` : ''}</span>
+      </header>
+      <h1 className="turn">
+        {game.winner !== null
+          ? `${game.players[game.winner].name} wint!`
+          : game.revealed
+            ? to !== null
+              ? `De kaart gaat naar ${game.players[to].name}`
+              : withTimeline
+                ? 'Niemand krijgt de kaart'
+                : `Heeft ${name} het geraden?`
+            : waiting
+              ? 'Wie herkent dit nummer?'
+              : `${name} is aan de beurt`}
+      </h1>
+      <div className="board-body">
+        {song && (
+          <div className="board-card">
+            {game.revealed || game.placing ? (
+              <Solution song={song} year={year} hideYear={!game.revealed} />
+            ) : (
+              <div className="face front">
+                <Qr link={hitsterLink(song)} />
+              </div>
+            )}
+            {color && (
+              <div className="task" style={{ background: color.css }}>
+                <span>{color.name}</span>
+                <strong>{color.task}</strong>
+              </div>
+            )}
+          </div>
+        )}
+        <ol className="board-players">
+          {game.players.map((p, i) => (
+            <li key={i} className={game.winner === i || (game.revealed && i === to) ? 'got' : game.winner === null && !game.revealed && !waiting && i === active ? 'on' : ''}>
+              <div>
+                <span>
+                  {game.tries.some((t) => t.player === i) && '✕ '}
+                  {p.name}
+                  {p.era && <EraTag era={p.era} />}
+                </span>
+                <strong>{scoreOf(game, p)}</strong>
+              </div>
+              {withTimeline && <Timeline cards={p.timeline} />}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
+  );
+}
+
+function Play({ initial, host, onBack, onNew, onChange }) {
+  const [game, setGame, status] = useSync(initial);
+  const [party, endParty] = useCelebration(game.winner);
+  const [peek, setPeek] = useState(null); // speler waarvan de kaarten openstaan
+  const [dealError, setDealError] = useState(false);
+  const [checking, setChecking] = useState(false); // wacht op het jaartal
+  const [adjust, setAdjust] = useState(false); // uitslag aanpassen
+  const { songs, years, error, lookup, forget } = useCards(game.sku);
+  const numbers = useMemo(() => (songs ? [...songs.keys()] : []), [songs]);
+  const timelineMode = usesTimeline(game.mode);
+  const mic = game.mode === 'mic';
+  const [flying, setFlying] = useState(null); // worp die nog in de lucht is
+  const [pick, setPick] = useState({ team: null, color: null }); // echte microfoon
+  const flight = useRef(0);
+  useEffect(() => () => clearTimeout(flight.current), []);
+
+  useEffect(() => {
+    onChange(game);
+    if (game.decks) for (const [era, d] of Object.entries(game.decks)) saveDeck(`${game.sku}-${era}`, d);
+    else saveDeck(game.sku, game.deck);
+  }, [game]);
+
+  const cardOf = (song, year) => ({ n: song.cardNumber, year, artist: song.artist, name: song.name });
+
+  // Startkaart per speler. Kaarten zonder jaartal gaan ongebruikt opzij.
+  async function deal(isOff) {
+    setDealError(false);
+    const cards = [];
+    let deck = game.deck.pos + game.players.length < game.deck.order.length ? game.deck : newDeck(numbers);
+    let misses = 0;
+    while (cards.length < game.players.length) {
+      const song = songs.get(deck.order[deck.pos]);
+      const year = song ? await lookup(song) : null;
+      if (isOff()) return;
+      if (Number.isFinite(year)) {
+        cards.push(cardOf(song, year));
+        misses = 0;
+      } else if (++misses >= 6 || deck.pos + 1 >= deck.order.length) {
+        setDealError(true);
+        return;
+      }
+      deck = { ...deck, pos: deck.pos + 1 };
+    }
+    if (deck.pos >= deck.order.length) deck = newDeck(numbers);
+    // kan intussen al door een ander toestel zijn gedaan
+    setGame((g) => (g.dealt ? g : dealStart(g, cards, deck)));
+  }
+  useEffect(() => {
+    if (!songs || game.dealt) return undefined;
+    // Het toestel dat het spel begint deelt uit; een ander springt pas na een tijdje in.
+    let off = false;
+    const wait = setTimeout(() => deal(() => off), host || !game.code ? 0 : 10_000);
+    return () => {
+      off = true;
+      clearTimeout(wait);
+    };
+  }, [songs, game.dealt]);
+
+  const playing = songs && game.dealt && game.winner === null;
+  const song = playing ? songs.get(game.deck.order[game.deck.pos]) : null;
+  const upcoming = playing ? songs.get(game.deck.order[game.deck.pos + 1]) : null;
+  useEffect(() => {
+    if (song) lookup(song).then(() => upcoming && lookup(upcoming));
+  }, [song]);
+
+  const active = activePlayer(game);
+  const player = game.players[active];
+  const year = song ? years[song.spotifyId] : undefined;
+  const noYear = timelineMode && !game.revealed && year === null;
+  const to = timelineMode ? receiver(game) : null;
+  // Flying Mic: vangen -> opdracht -> leggen. Bij Tijdlijn meteen leggen.
+  const catching = mic && !game.revealed && !noYear && !game.mic;
+  const judging = mic && !game.revealed && !noYear && !!game.mic && !game.placing;
+  const canPlace = timelineMode && !game.revealed && !noYear && (!mic || game.placing);
+  const patch = (p) => setGame((g) => ({ ...g, ...p }));
+
+  function toss() {
+    const result = throwMic(game);
+    setFlying(result);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    flight.current = setTimeout(
+      () => {
+        setFlying(null);
+        setGame((g) => (g === game ? catchMic(g, result.team, result.color) : g));
+      },
+      calm ? 600 : 2600,
+    );
+  }
+  function land() {
+    setFlying(null);
+    clearTimeout(flight.current);
+    setPick({ team: null, color: null });
+  }
+  function judge(ok) {
+    setPeek(null);
+    setGame(judgeTask(game, ok));
+    window.scrollTo(0, 0);
+  }
+
+  function finish(player) {
+    land();
+    setPeek(null);
+    setAdjust(false);
+    setGame(finishTurn(game, cardOf(song, year), player, numbers));
+    forget(song);
+    window.scrollTo(0, 0);
+  }
+  async function check() {
+    setPeek(null);
+    setChecking(true);
+    const y = await lookup(song);
+    setChecking(false);
+    if (!Number.isFinite(y)) return; // dan verschijnt de knop voor een andere kaart
+    // intussen overgeslagen of ongedaan gemaakt? Dan niets doen.
+    setGame((g) => (g === game ? (mic ? placeMicCard(g, y) : attempt(g, y)) : g));
+    window.scrollTo(0, 0);
+  }
+  function skip() {
+    land();
+    setGame(skipCard(game, numbers));
+    forget(song);
+  }
+
+  function undo() {
+    if (!game.undo) return;
+    land();
+    setPeek(null);
+    setAdjust(false);
+    setGame(game.undo);
+  }
+
+  // Bediening met het toetsenbord. De ref houdt de functie actueel.
+  const onKey = useRef(null);
+  onKey.current = (e) => {
+    if ((e.repeat && e.key === 'Enter') || document.querySelector('.overlay')) return;
+    const placing = song && canPlace && !checking;
+    const guessing = song && !timelineMode && game.revealed;
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && key === 'z') undo();
+    else if (e.ctrlKey || e.metaKey || e.altKey) return;
+    else if (placing && (key === 'arrowleft' || key === 'arrowright')) {
+      const last = player.timeline.length;
+      const step = key === 'arrowleft' ? -1 : 1;
+      patch({ slot: game.slot === null ? (step < 0 ? 0 : last) : Math.max(0, Math.min(last, game.slot + step)) });
+    } else if (song && judging && key === 'j') judge(true);
+    else if (song && judging && key === 'n') judge(false);
+    else if (guessing && key === 'j') finish(game.turn);
+    else if (guessing && key === 'n') finish(null);
+    else if (key === 'f') toggleFullscreen();
+    else if (key === 'enter' && song && !document.activeElement?.matches('button:focus-visible, a:focus-visible'))
+      document.querySelector('.play footer .primary:not(:disabled)')?.click();
+    else return;
+    e.preventDefault();
+  };
+  useEffect(() => {
+    const listen = (e) => onKey.current(e);
+    window.addEventListener('keydown', listen);
+    return () => window.removeEventListener('keydown', listen);
+  }, []);
+
+  const alone = game.players.length === 1;
+  const wins = to !== null && game.goal !== null && scoreOf(game, game.players[to]) + 1 >= game.goal;
+  const tried = game.tries.map((t) => t.player);
+  const nameList = tried.map((i) => game.players[i].name).join(', ').replace(/, ([^,]*)$/, ' en $1');
+  const peeked = peek === null ? null : game.players[peek];
+
+  return (
+    <main className={`play ${mic ? 'timeline mic' : timelineMode ? 'timeline' : game.mode} ${game.revealed ? 'revealed' : ''}`}>
+      {party && game.winner !== null && <Celebration name={game.players[game.winner].name} detail={winnerDetail(game)} onClose={endParty} />}
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Edities
+        </button>
+        <div>
+          <strong>{MODES[game.mode].name}</strong>
+          <span>
+            <CodeButton code={game.code} status={status} />
+            {game.goal ? ` tot ${game.goal}` : ''}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="link"
+          disabled={!game.undo}
+          onClick={undo}
+        >
+          Ongedaan
+        </button>
+      </header>
+
+      <aside className="side">
+      <h2 className="board-title">Scorebord</h2>
+      <div className={`scores ${game.players.length > 5 ? 'many' : ''}`}>
+        {game.players.map((p, i) => (
+          <button
+            key={i}
+            type="button"
+            className={game.winner !== null || game.revealed ? (timelineMode && game.revealed && i === to ? 'got' : '') : i === active && !catching ? 'on' : tried.includes(i) ? 'out' : ''}
+            aria-expanded={timelineMode ? peek === i : undefined}
+            disabled={!timelineMode}
+            onClick={() => setPeek(peek === i ? null : i)}
+          >
+            <span className="who">
+              {tried.includes(i) && '✕ '}
+              {p.name}
+              {p.era && <EraTag era={p.era} />}
+            </span>
+            <strong>
+              {scoreOf(game, p)}
+              {game.goal && <em> / {game.goal}</em>}
+            </strong>
+            {timelineMode && (
+              <span className="mini" aria-hidden>
+                {p.timeline.map((c) => (
+                  <i key={c.n} style={yearStyle(c.year)}>
+                    {c.year}
+                  </i>
+                ))}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {peeked && (
+        <section className="peek">
+          <h2>Tijdlijn van {peeked.name}</h2>
+          <ol>
+            {peeked.timeline.map((c) => (
+              <li key={c.n}>
+                <strong style={yearStyle(c.year)}>{c.year}</strong>
+                <span>
+                  {c.artist} — {c.name}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="link" onClick={() => setPeek(null)}>
+            Sluiten
+          </button>
+        </section>
+      )}
+
+      </aside>
+
+      <div className="center">
+      {error && <div className="notice">Editie laden mislukt: {error}</div>}
+      {!error && !songs && <p className="muted">Laden…</p>}
+      {songs && !game.dealt && !dealError && <p className="muted">Startkaarten uitdelen…</p>}
+      {dealError && (
+        <div className="notice">
+          Er zijn geen jaartallen gevonden voor de startkaarten. Controleer de internetverbinding van je pc.{' '}
+          <button type="button" className="link" onClick={() => deal(() => false)}>
+            Opnieuw proberen
+          </button>
+        </div>
+      )}
+
+      {game.winner !== null && (
+        <div className="winner">
+          <h2>{game.players[game.winner].name} wint!</h2>
+          <p className="muted">
+            {winnerDetail(game)}
+          </p>
+        </div>
+      )}
+
+      {song && (
+        <>
+          {!(timelineMode && game.revealed) && (
+            <h1 className="turn">
+              {catching
+                ? 'Wie herkent dit nummer?'
+                : game.placing
+                  ? `${player.name} mag de kaart leggen`
+                  : tried.length
+                    ? `${player.name} mag het proberen`
+                    : mic
+                      ? `${player.name} heeft de microfoon`
+                      : `${player.name} is aan de beurt`}
+              {player.era && !tried.length && (
+                <small className="era-line">
+                  {ERAS[player.era].name}, {ERAS[player.era].text}
+                </small>
+              )}
+              {tried.length > 0 && !game.placing && <small>{nameList} had{tried.length > 1 ? 'den' : ''} het fout</small>}
+            </h1>
+          )}
+          <div className="stage">
+            {game.revealed || game.placing ? (
+              <Solution song={song} year={year} hideYear={!game.revealed} />
+            ) : (
+              <div className="face front">
+                <Qr link={hitsterLink(song)} />
+              </div>
+            )}
+          </div>
+
+          {noYear && <div className="notice">Van dit nummer is geen jaartal gevonden. Neem een andere kaart.</div>}
+        </>
+      )}
+      </div>
+
+      {song && (
+        <>
+          {catching && <MicCatch game={game} flying={flying} pick={pick} onPick={setPick} />}
+          {judging && <MicTask key={active} game={game} song={song} />}
+          {canPlace && (
+            <PlaceCard key={`${song.cardNumber}-${active}`} cards={player.timeline} slot={game.slot} onPlace={(slot) => patch({ slot })} />
+          )}
+          {timelineMode && game.revealed && Number.isFinite(year) && (
+            <Result game={game} to={to} card={cardOf(song, year)} adjust={adjust} onAdjust={setAdjust} onChoose={(override) => patch({ override })} />
+          )}
+        </>
+      )}
+
+      <footer>
+        {game.winner !== null && (
+          <>
+            <button type="button" className="primary" onClick={onNew}>
+              Nieuw spel
+            </button>
+            <button type="button" className="secondary" onClick={() => patch({ winner: null, goal: null })}>
+              Doorspelen zonder limiet
+            </button>
+          </>
+        )}
+        {song && catching && (
+          <>
+            {game.micType === 'virtual' ? (
+              <button type="button" className="primary" disabled={!!flying} onClick={toss}>
+                Gooi de microfoon
+              </button>
+            ) : (
+              <button type="button" className="primary" disabled={pick.team === null || !pick.color} onClick={() => setGame(catchMic(game, pick.team, pick.color))}>
+                {pick.team === null || !pick.color ? 'Kies team en kleur' : 'Toon opdracht'}
+              </button>
+            )}
+            <button type="button" className="secondary" disabled={!!flying} onClick={skip}>
+              Niemand herkent het
+            </button>
+          </>
+        )}
+        {song && judging && (
+          <div className="pair">
+            <button type="button" className="no" onClick={() => judge(false)}>
+              Fout
+            </button>
+            <button type="button" className="yes" onClick={() => judge(true)}>
+              Goed
+            </button>
+          </div>
+        )}
+        {song && !game.revealed && !catching && !judging && (
+          <>
+            {!noYear && (
+              <button
+                type="button"
+                className="primary"
+                disabled={timelineMode && (game.slot === null || checking)}
+                onClick={() => (timelineMode ? check() : patch({ revealed: true }))}
+              >
+                {!timelineMode ? 'Toon kaartje' : checking ? 'Jaartal wordt opgezocht…' : game.slot === null ? 'Leg eerst je kaartje neer' : 'Controleer'}
+              </button>
+            )}
+            {(noYear || (!tried.length && !mic)) && (
+              <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking} onClick={skip}>
+                Andere kaart
+              </button>
+            )}
+          </>
+        )}
+        {song && game.revealed && !timelineMode && (
+          <div className="pair">
+            <button type="button" className="no" onClick={() => finish(null)}>
+              Niet geraden
+            </button>
+            <button type="button" className="yes" onClick={() => finish(game.turn)}>
+              Geraden
+            </button>
+          </div>
+        )}
+        {song && game.revealed && timelineMode && year !== undefined && (
+          <button type="button" className="primary" onClick={() => finish(to)}>
+            {wins ? 'Naar de uitslag' : mic ? 'Volgend nummer' : alone ? 'Volgende kaart' : 'Volgende speler'}
+          </button>
+        )}
+        {song && (
+          <Keys
+            list={[
+              ...(canPlace ? [['← →', 'kaartje verplaatsen']] : []),
+              ...(judging
+                ? [['J', 'goed'], ['N', 'fout']]
+                : !timelineMode && game.revealed
+                  ? [['J', 'geraden'], ['N', 'niet geraden']]
+                  : [['Enter', catching ? (game.micType === 'virtual' ? 'gooien' : 'toon opdracht') : game.revealed || noYear ? 'verder' : timelineMode ? 'controleren' : 'toon kaartje']]),
+              ['Ctrl Z', 'ongedaan'],
+            ]}
+          />
+        )}
+      </footer>
+    </main>
+  );
+}
+
+function Free({ sku, onBack }) {
+  const { songs, years, error, lookup, forget } = useCards(sku);
+  const [deck, setDeck] = useState(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    if (songs) setDeck(loadDeck(sku, [...songs.keys()]));
+  }, [songs]);
+
+  useEffect(() => {
+    if (deck) saveDeck(sku, deck);
+  }, [sku, deck]);
+
+  const total = deck?.order.length ?? 0;
+  const done = deck && deck.pos >= total;
+  const song = deck && !done ? songs.get(deck.order[deck.pos]) : null;
+
+  // Zoek het jaartal alvast op terwijl de QR-code in beeld staat.
+  useEffect(() => {
+    if (song) lookup(song);
+  }, [song]);
+
+  function next() {
+    setShown(false);
+    forget(song);
+    setDeck((d) => ({ ...d, pos: d.pos + 1 }));
+  }
+  function reshuffle() {
+    setShown(false);
+    setDeck(newDeck([...songs.keys()]));
+  }
+
+  return (
+    <main className="game">
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Edities
+        </button>
+        <div>
+          <strong>{nameOf(sku)}</strong>
+          <span>{total ? (done ? `${total} kaarten gespeeld` : `Kaart ${deck.pos + 1} van ${total}`) : sku}</span>
+        </div>
+        <button type="button" className="link" disabled={!deck} onClick={() => confirm('Alle kaarten opnieuw schudden?') && reshuffle()}>
+          Schudden
+        </button>
+      </header>
+
+      <div className="stage">
+        {error && <div className="notice">Editie laden mislukt: {error}</div>}
+        {!error && !deck && <p className="muted">Laden…</p>}
+        {done && <p className="finished">Je hebt alle kaarten gehad.</p>}
+        {song &&
+          (shown ? (
+            <Solution song={song} year={years[song.spotifyId]} />
+          ) : (
+            <div className="face front">
+              <Qr link={hitsterLink(song)} />
+            </div>
+          ))}
+      </div>
+
+      <footer>
+        {done && (
+          <button type="button" className="primary" onClick={reshuffle}>
+            Opnieuw schudden
+          </button>
+        )}
+        {song && (
+          <>
+            <button type="button" className={shown ? 'secondary' : 'primary'} onClick={() => setShown(!shown)}>
+              {shown ? 'Toon QR-code' : 'Toon kaartje'}
+            </button>
+            <button type="button" className={shown ? 'primary' : 'secondary'} onClick={next}>
+              {shown ? 'Volgende kaart' : 'Overslaan'}
+            </button>
+          </>
+        )}
+      </footer>
+    </main>
+  );
+}
+
+/** ?spel=CODE uit een gedeelde link; daarna uit de adresbalk halen. */
+function codeFromLink() {
+  const code = new URLSearchParams(window.location.search).get('spel');
+  if (!code) return null;
+  window.history.replaceState(null, '', window.location.pathname);
+  return code.toUpperCase().slice(0, 4);
+}
+
+function Speel() {
+  const [game, setGame] = useState(() => upgrade(load(GAME)));
+  const [view, setView] = useState(() => {
+    const toBoard = new URLSearchParams(window.location.search).has('bord'); // link vanaf /admin
+    const code = codeFromLink();
+    if (code) return { name: toBoard ? 'reopen' : 'join', code };
+    const v = load(VIEW);
+    // Een scorebord moet eerst de actuele stand ophalen.
+    return v?.name === 'board' ? { name: 'reopen', code: v.code } : v || { name: 'picker' };
+  });
+  const go = (v, keepInitial) => {
+    save(VIEW, v);
+    setView({ ...v, ...keepInitial });
+    window.scrollTo(0, 0);
+  };
+  const keep = (g) => {
+    save(GAME, g);
+    setGame(g);
+  };
+  const toPicker = () => go({ name: 'picker' });
+  const play = (host = false) => go({ name: 'play', id: Date.now(), host });
+
+  async function start(sku, { mode, names, goal, micType, eras }, code) {
+    if (mode === 'free') return go({ name: 'free', sku });
+    try {
+      const { cards, years } = await api.gameset(sku);
+      const songs = parseSongsJson(JSON.stringify(cards), sku).songs.filter((s) => s.cardNumber);
+      const numbers = songs.map((s) => s.cardNumber);
+      let deck = loadDeck(sku, numbers);
+      if (deck.pos >= deck.order.length) deck = newDeck(numbers);
+      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType });
+      if (code) {
+        // Zelfde code houden, zodat de andere toestellen vanzelf meegaan.
+        writeMeta({ ...readMeta(code), dirty: true });
+        keep({ ...fresh, code });
+      } else keep(await share(fresh));
+      play(true);
+    } catch (e) {
+      alert(`Spel starten mislukt: ${e.message}`);
+    }
+  }
+
+  /** Per tijdperk een eigen stapel; alle jaartallen zijn hier al bekend. */
+  function startEras(options, songs, years) {
+    const byNumber = new Map(songs.map((s) => [s.cardNumber, { n: s.cardNumber, year: years[s.spotifyId], artist: s.artist, name: s.name }]));
+    const decks = Object.fromEntries(
+      Object.entries(splitEras([...byNumber.values()])).map(([era, list]) => {
+        const d = loadDeck(`${options.sku}-${era}`, list);
+        return [era, d.pos + options.names.length + 1 < list.length ? d : newDeck(list)];
+      }),
+    );
+    return dealEras(createGame({ ...options, decks }), (n) => byNumber.get(n));
+  }
+
+  /** Spel op de server zetten; lukt dat niet, dan speel je alleen op dit toestel. */
+  async function share(g) {
+    try {
+      const r = await api.newGame(g);
+      writeMeta({ code: r.code, rev: r.rev, dirty: false });
+      return r.state;
+    } catch {
+      return g;
+    }
+  }
+
+  async function resume() {
+    if (!game.code) keep(await share(game)); // spel van vóór het delen
+    play(true);
+  }
+
+  async function join(code, as) {
+    const r = await api.getGame(code);
+    if (as === 'board') return go({ name: 'board', code: r.code }, { initial: r });
+    if (game && game.winner === null && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
+    writeMeta({ code: r.code, rev: r.rev, dirty: false });
+    keep(upgrade(r.state));
+    return play(false);
+  }
+
+  useEffect(() => {
+    if (view.name === 'reopen') join(view.code, 'board').catch(toPicker);
+  }, []);
+
+  if (view.name === 'reopen') return <p className="muted loading">Laden…</p>;
+  if (view.name === 'join')
+    return (
+      <main className="picker">
+        <h1>Meedoen met een spel</h1>
+        <JoinForm initial={view.code} onJoin={join} />
+        <button type="button" className="link" onClick={toPicker}>
+          ‹ Naar alle edities
+        </button>
+      </main>
+    );
+  if (view.name === 'board') return <Board key={view.code} initial={view.initial} onBack={toPicker} />;
+  if (view.name === 'setup')
+    return <Setup sku={view.sku} hasGame={!!game && game.winner === null} onBack={toPicker} onStart={(o) => start(view.sku, o, view.code)} />;
+  if (view.name === 'free') return <Free sku={view.sku} onBack={toPicker} />;
+  if (view.name === 'play' && game)
+    return <Play key={view.id} initial={game} host={view.host} onBack={toPicker} onChange={keep} onNew={() => go({ name: 'setup', sku: game.sku, code: game.code })} />;
+  return <Picker game={game?.winner === null ? game : null} onResume={resume} onJoin={join} onPick={(sku) => go({ name: 'setup', sku })} />;
+}
+
+createRoot(document.getElementById('root')).render(
+  <Safety>
+    <Speel />
+  </Safety>,
+);

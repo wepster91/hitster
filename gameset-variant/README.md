@@ -1,0 +1,100 @@
+# Hitster Kaartengenerator — gameset-variant
+
+Variant van de Hitster Kaartengenerator die ook gameset-JSON van [Webster](https://codeberg.org/derkades/webster) inleest. Draait op poort 3001, dus naast het origineel.
+
+1. Klik **Open JSON-bestand** en kies bijvoorbeeld `aaaa0078.json` (meerdere tegelijk kan), of plak de JSON in het tekstvak.
+2. Klik **Jaartallen zoeken**. De JSON bevat geen jaartallen; controleer de gevonden jaren.
+3. De QR-code bevat standaard de originele Hitster-link: `http://www.hitstergame.com/nl/<SKU>/<card_number>`. Bij Instellingen kun je ook Spotify of Apple Music kiezen.
+4. Maak de PDF.
+
+De editie (SKU) komt uit de bestandsnaam. Staat die er niet in, of plak je JSON, dan vraagt de app erom. De parser staat in `web/src/gameset.js`, met tests via `cd web && npm test`.
+
+## Kaartlijsten
+
+De kaartlijsten (`<SKU>.json`) staan in `server/gamesets/` en komen uit [Webster](https://codeberg.org/derkades/webster).
+
+## Mobiel spelen
+
+Open op je telefoon `http://<ip-van-je-pc>:3001/speel` (het adres staat in het venster van `start-windows.bat`). Kies een editie, laat de QR-code met een ander apparaat scannen en tik op **Toon kaartje**. Elke kaart komt één keer langs.
+
+Zet de pagina op het beginscherm (iPhone/iPad: Safari, *Deel*, *Zet op beginscherm*) voor een eigen icoon en een schermvullend spel. Icoon en naam staan in `web/public/manifest.json` en `web/public/icons/`.
+
+Speltypes:
+
+- **Tijdlijn** — elke speler begint met één kaart en sleept per beurt het nieuwe kaartje naar de juiste plek: vóór, tussen of na de kaarten die er al liggen. Is het fout, dan blijft de kaart dicht en mag de volgende speler het op zijn eigen tijdlijn proberen. De kaart gaat open zodra iemand het goed heeft of iedereen fout zat. Daarna begint de speler na degene die als eerste mocht.
+- **Flying Mic** — teams vangen de microfoon (virtueel: de app kiest team en kleur; echt: je geeft het zelf aan) en doen de opdracht van de kleur. Fout: het volgende team mag. Goed: je mag de kaart op je tijdlijn leggen. Eerste team met 8 kaarten wint.
+- **Battle of the Generations** — elk team kiest een tijdperk (Vinyl Classics vóór 1985, Cassette & CD Hits 1985 t/m 2005, Streaming Era na 2005) en krijgt alleen kaarten uit die tijd. Bij een fout mag alleen een team met hetzelfde tijdperk het nog proberen.
+- **Titel en artiest raden** — tik na het tonen op *Geraden* of *Niet geraden*.
+- **Alleen kaarten** — zonder spelers of score.
+
+Op een iPad (staand en liggend) staat het scorebord naast de QR-code en de tijdlijn eronder. Kaarten krijgen de kleur van hun jaar. Op een laptop staan kaart, tijdlijn en scorebord naast elkaar en werkt ook het toetsenbord: pijltjes, Enter, J/N, Ctrl+Z en F voor volledig scherm. `speel-op-laptop.bat` start de app en opent het spel in een eigen venster. Tot 10 spelers. Het lopende spel staat op de server (`server/data/games/`, 30 dagen na de laatste beurt opgeruimd) en heeft een code van vier letters. Met die code, of de QR-code achter de knop *Code*, spelen andere toestellen mee of tonen ze alleen het scorebord. Valt de verbinding weg, dan speel je door en wordt de stand later verstuurd. Op `/admin` zie je alle lopende spellen met hun code, stand en verbonden toestellen, en ruim je oude spellen op. Bij het eerste bezoek kies je een wachtwoord. Vergeten? Verwijder `server/data/admin.json` en start de app opnieuw.
+
+Edities staan in `server/gamesets/<sku>.json`. Jaartallen worden bij de eerste keer opgezocht en bewaard in `server/data/years.json`; verbeteringen in de tabel van de kaartengenerator worden automatisch overgenomen. `server/verified-years.json` bevat nagekeken jaartallen (eigen lijst, plus zoekwerk gemarkeerd met `research`); die gaan boven automatisch gevonden jaren. Voor de overige kaarten vergelijkt `zoek-jaartallen.bat` Wikipedia (en/nl/de), MusicBrainz en Spotify; de uitkomst komt in `server/data/years-research.json` en wordt met `node tools/apply-years.js` verwerkt; handmatige keuzes staan in `tools/year-overrides.txt`.
+
+---
+
+Zelf-hostbare webapp die van Spotify-links printklare Hitster-kaarten maakt: QR-code met neonringen op de voorkant, artiest / jaartal / titel op een gekleurde achterkant. Herbouw in Node + React van [WhiteShunpo/hitster-card-generator](https://github.com/WhiteShunpo/hitster-card-generator) (Streamlit/Python, MIT).
+
+## Starten
+
+**Windows, zonder Docker:** dubbelklik `start-windows.bat` (vereist Node.js 20+). De eerste keer installeert en bouwt hij alles, daarna opent de app op http://localhost:3001.
+
+**Op een Linux-server, vanaf Windows:** dubbelklik `installeer-op-server.bat` (standaard 192.168.2.38; een ander adres geef je mee als parameter). Het script kopieert de app via SSH en start `install-linux.sh`. Dat gebruikt Docker Compose als dat er is, en anders een systemd-service met Node.js. Nogmaals uitvoeren werkt de app bij. De app heeft geen inlog: zet hem niet open naar internet.
+
+**Docker / homelab:**
+
+```bash
+docker compose up -d --build
+# → http://<host>:3001
+```
+
+Optioneel een Spotify API-sleutel voor playlists met meer dan ~100 nummers: `cp .env.example .env`, invullen, opnieuw `docker compose up -d`. Zonder sleutel werken losse tracklinks onbeperkt; je kunt de sleutel ook in de app zelf invullen (Instellingen → Algemeen).
+
+### Ontwikkelen
+
+```bash
+cd server && npm install && npm run dev     # API op :3000
+cd web    && npm install && npm run dev     # Vite op :5173, proxyt /api naar :3000
+cd server && npm test                       # offline tests (fetch gemockt)
+```
+
+## Gebruik
+
+1. **Nummers toevoegen** — in Spotify Desktop een playlist openen, `Ctrl+A`, `Ctrl+C`, plakken. Playlist- en albumlinks werken ook, net als `spotify:track:`-URI's en `intl-nl/`-links.
+2. **Controleren** — jaartallen worden opgezocht via iTunes → MusicBrainz → Spotify. Pas fouten direct aan in de tabel, of klik ↻ om opnieuw te zoeken na het corrigeren van artiest/titel. Lijst wordt in de browser bewaard; export/import als `songs.json` (compatibel met het origineel).
+3. **Apple Music (optioneel)** — kies bij Instellingen → *QR-code opent* voor Apple Music. Links worden via iTunes gezocht (alleen bij exact dezelfde artiest + titel); ontbrekende links zoek je in bulk of plak je via het ♫-icoon.
+4. **PDF maken** — A4, voor- en achterkanten om en om, achterkant gespiegeld. Dubbelzijdig printen op *werkelijke grootte*.
+
+## Architectuur
+
+```
+server/   Express (Node 22)
+  src/spotify.js   input parsen, track-/playlistpagina's scrapen, optioneel Web API
+  src/years.js     jaartal-lookup met globale rate limits (MusicBrainz 1 req/s,
+                   iTunes back-off bij 403/429) en 7 dagen cache
+  src/sanitize.js  "– Remastered 2011", "(feat. …)" etc. van titels halen
+web/      React + Vite
+  src/render.js    canvas-port van de Pillow-renderer (zelfde 2000×2000-maten)
+  src/pdf.js       PDF in de browser met jsPDF
+```
+
+Kaarten worden in de browser getekend en de PDF wordt daar ook gemaakt, dus de server doet alleen het ophalen van metadata en blijft licht.
+
+## Verschillen met het origineel
+
+- Jaartal: iTunes-resultaten van dezelfde artiest krijgen voorrang (het origineel pakte het oudste resultaat van wie dan ook, waardoor covers soms een te vroeg jaar gaven); en een eerder Spotify-jaar wint van een later opzoekresultaat.
+- Transparante QR op neonringen: de ringen lopen niet meer door de code heen, zodat elke kaart betrouwbaar scant.
+- Zwart/wit QR-modules passen zich automatisch aan de achterplaat aan (in het origineel kon wit-op-wit ontstaan).
+- Extra: kaartformaat, ruimte tussen kaarten, omslaan langs korte zijde, resolutie, albumlinks, JSON import/export, handmatige nummers, lange teksten krimpen automatisch.
+
+## Omgevingsvariabelen
+
+| Variabele | Standaard | |
+|---|---|---|
+| `PORT` | `3000` | |
+| `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` | — | voor grote playlists |
+| `MAX_TRACKS` | `1000` | max. per keer ophalen |
+| `ITUNES_COUNTRY` | `NL` | Apple Music-winkel voor jaartallen en links |
+| `MUSICBRAINZ_UA` | generiek | zet hier je contactadres in, volgens de MusicBrainz-etiquette |
+
+Niet gelieerd aan Hitster of Jumbo. Montserrat-font: SIL Open Font License.

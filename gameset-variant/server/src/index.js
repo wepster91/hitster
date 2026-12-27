@@ -1,0 +1,234 @@
+import express from 'express';
+import path from 'node:path';
+import fs from 'node:fs';
+import os from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
+import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
+import { createSharedGame, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { admin } from './admin.js';
+import { SPOTIFY_ID, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = Number(process.env.PORT) || 3000;
+const ENV_ID = process.env.SPOTIFY_CLIENT_ID || '';
+const ENV_SECRET = process.env.SPOTIFY_CLIENT_SECRET || '';
+const MAX_TRACKS = Number(process.env.MAX_TRACKS) || 1000;
+
+export const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '1mb' }));
+
+/** Adressen op het thuisnetwerk; virtuele netwerkkaarten achteraan. */
+function lanAddresses() {
+  const virtual = /virtual|vmware|vbox|hyper-v|wsl|vethernet|docker|tailscale|wireguard|^br-|^veth/i;
+  const list = Object.entries(os.networkInterfaces()).flatMap(([name, addrs]) =>
+    (addrs || []).filter((a) => a.family === 'IPv4' && !a.internal).map((a) => ({ name, address: a.address })),
+  );
+  const rank = (a) => (virtual.test(a.name) || a.address.startsWith('192.168.56.') || a.address.startsWith('169.254.') ? 2 : a.address.startsWith('192.168.') ? 0 : 1);
+  return list.sort((a, b) => rank(a) - rank(b));
+}
+
+const wrap = (fn) => (req, res) =>
+  fn(req, res).catch((err) => {
+    console.error(`[${req.method} ${req.path}]`, err.message);
+    res.status(err.status === 404 ? 404 : 502).json({ error: err.message });
+  });
+
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+app.get('/api/config', (_req, res) =>
+  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, lan: lanAddresses().map((a) => a.address) }),
+);
+
+// Turn pasted text into a flat, de-duplicated list of track ids.
+app.post(
+  '/api/resolve',
+  wrap(async (req, res) => {
+    const { input = '', clientId, clientSecret } = req.body || {};
+    const { tracks, collections } = parseInput(String(input));
+    const id = clientId || ENV_ID;
+    const secret = clientSecret || ENV_SECRET;
+    const warnings = [];
+    const all = [...tracks];
+
+    for (const c of collections) {
+      let ids = [];
+      if (id && secret) {
+        try {
+          ids = await apiCollection(c.type, c.id, id, secret);
+        } catch (e) {
+          warnings.push(`${e.message} — val terug op scrapen.`);
+        }
+      }
+      if (!ids.length) {
+        try {
+          ids = await scrapeCollection(c.type, c.id);
+        } catch (e) {
+          warnings.push(`${c.type} ${c.id}: ${e.message}${e.status === 404 ? ' (is de playlist openbaar?)' : ''}`);
+        }
+        if (ids.length >= 100 && !(id && secret)) {
+          warnings.push(
+            `${c.type === 'album' ? 'Album' : 'Playlist'}: zonder Spotify API-sleutel lukt het ophalen van max. ~100 nummers. Plak de losse tracklinks voor de rest.`,
+          );
+        }
+      }
+      if (!ids.length) warnings.push(`Geen nummers gevonden in ${c.type} ${c.id}.`);
+      for (const t of ids) if (!all.includes(t)) all.push(t);
+    }
+
+    if (all.length > MAX_TRACKS) {
+      warnings.push(`Afgekapt op ${MAX_TRACKS} nummers.`);
+      all.length = MAX_TRACKS;
+    }
+    res.json({ trackIds: all, warnings });
+  }),
+);
+
+app.get(
+  '/api/track/:id',
+  wrap(async (req, res) => {
+    if (!/^[A-Za-z0-9]{22}$/.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
+    res.json(await getTrack(req.params.id));
+  }),
+);
+
+// Re-run the year lookup after the user corrected artist/title.
+app.post(
+  '/api/year',
+  wrap(async (req, res) => {
+    const { title = '', artist = '' } = req.body || {};
+    if (!title || !artist) return res.status(400).json({ error: 'title en artist zijn verplicht' });
+    res.json(await lookupYear(String(title), String(artist), null));
+  }),
+);
+
+// Apple Music link for a song (waits out iTunes rate limits, so can be slow).
+app.post(
+  '/api/apple',
+  wrap(async (req, res) => {
+    const { title = '', artist = '' } = req.body || {};
+    if (!title || !artist) return res.status(400).json({ error: 'title en artist zijn verplicht' });
+    res.json(await appleMusicLink(String(title), String(artist), { wait: true }));
+  }),
+);
+
+// ---------- mobiele speelpagina ----------
+app.get('/api/gamesets', wrap(async (_req, res) => res.json(listGamesets())));
+
+app.get(
+  '/api/gamesets/:sku',
+  wrap(async (req, res) => {
+    const g = getGameset(req.params.sku);
+    if (!g) return res.status(404).json({ error: 'Editie niet gevonden' });
+    res.json(g);
+  }),
+);
+
+app.post(
+  '/api/card-year/:id',
+  wrap(async (req, res) => {
+    if (!SPOTIFY_ID.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
+    const { title = '', artist = '' } = req.body || {};
+    res.json(await yearFor(req.params.id, String(title), String(artist)));
+  }),
+);
+
+app.post('/api/years', wrap(async (req, res) => res.json({ changed: storeYears(req.body) })));
+
+// ---------- gedeelde spellen ----------
+const publicGame = ({ code, rev, state }) => ({ code, rev, state });
+const notFound = (res) => res.status(404).json({ error: 'Geen spel gevonden met deze code' });
+
+app.post(
+  '/api/games',
+  wrap(async (req, res) => {
+    const game = createSharedGame(req.body?.state);
+    if (!game) return res.status(400).json({ error: 'Ongeldig spel' });
+    res.json(publicGame(game));
+  }),
+);
+
+app.get(
+  '/api/games/:code',
+  wrap(async (req, res) => {
+    const code = normalizeCode(req.params.code);
+    const game = code && getGame(code);
+    if (!game) return notFound(res);
+    res.set('Cache-Control', 'no-store').json(publicGame(game));
+  }),
+);
+
+app.put(
+  '/api/games/:code',
+  wrap(async (req, res) => {
+    const code = normalizeCode(req.params.code);
+    if (!code) return notFound(res);
+    const { rev, state, client } = req.body || {};
+    const r = updateSharedGame(code, rev, state, client);
+    if (r.status === 400) return res.status(400).json({ error: 'Ongeldig spel' });
+    res.status(r.status).json(r.status === 200 ? { code, rev: r.game.rev } : publicGame(r.game));
+  }),
+);
+
+app.use('/api/admin', admin);
+
+// Live meekijken (server-sent events).
+app.get('/api/games/:code/events', (req, res) => {
+  const code = normalizeCode(req.params.code);
+  if (!code) return notFound(res);
+  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+  const send = (game) => res.write(`data: ${JSON.stringify(publicGame(game))}\n\n`);
+  const game = getGame(code);
+  if (game) send(game);
+  else res.write(': wacht\n\n');
+  const stop = listen(code, String(req.query.client || ''), send);
+  const beat = setInterval(() => res.write(': ok\n\n'), 25_000);
+  req.on('close', () => {
+    clearInterval(beat);
+    stop();
+  });
+});
+
+// Diagnostics: shows what each Spotify strategy and each year source returns.
+// e.g. /api/debug/track/4PTG3Z6ehGkBFwjybzWkR8
+app.get(
+  '/api/debug/track/:id',
+  wrap(async (req, res) => {
+    const { meta, log } = await trackMetaWithLog(req.params.id);
+    const years = meta
+      ? {
+          itunes: await yearFromItunes(meta.title, meta.artist),
+          musicbrainz: await yearFromMusicBrainz(meta.title, meta.artist),
+          appleMusic: await appleMusicLink(meta.title, meta.artist),
+        }
+      : null;
+    res.json({ meta, log, years });
+  }),
+);
+
+// Serve the built frontend (copied to server/public in the Docker image).
+const publicDir = process.env.PUBLIC_DIR || path.resolve(__dirname, '../public');
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir, { maxAge: '1h', index: false }));
+  app.get('/speel', (_req, res) => res.sendFile(path.join(publicDir, 'speel.html')));
+  app.get('/admin', (_req, res) => res.sendFile(path.join(publicDir, 'admin.html')));
+  app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  app
+    .listen(PORT, () => {
+      console.log(`Hitster app luistert op http://0.0.0.0:${PORT}`);
+      console.log('\nMobiel spelen, op hetzelfde wifi-netwerk:');
+      for (const { name, address } of lanAddresses()) console.log(`  http://${address}:${PORT}/speel   (${name})`);
+      console.log(`\nBeheer (lopende spellen en codes):\n  http://localhost:${PORT}/admin`);
+    })
+    .on('error', (e) => {
+      if (e.code === 'EADDRINUSE') {
+        console.error(`\nPoort ${PORT} is al in gebruik — er draait waarschijnlijk nog een oudere versie van de app.`);
+        console.error('Sluit dat venster (of stop node.exe in Taakbeheer) en start opnieuw.\n');
+      } else console.error(e);
+      process.exit(1);
+    });
+}

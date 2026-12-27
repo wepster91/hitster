@@ -1,0 +1,40 @@
+main.admin { max-width: 1100px; padding-bottom: 40px; }
+.admin h1 { font-size: 26px; margin: 16px 0; }
+.admin ul { list-style: none; margin: 0; padding: 0; }
+.admin p { margin: 0; }
+.admin .notice { margin-bottom: 14px; }
+.sessions { display: grid; gap: 12px; }
+.sessions > li { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.session-code strong { display: block; font-size: 34px; line-height: 1.1; letter-spacing: 0.12em; }
+.session-code span { font-size: 13px; }
+.session-code .online { color: #22e08a; }
+.session-info { min-width: 0; }
+.session-info h3 { margin: 0; font-size: 18px; }
+.session-info p { font-size: 14px; }
+.session-players { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px !important; }
+.session-players li { display: flex; gap: 10px; max-width: 100%; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 14px; }
+.session-players li span { overflow-wrap: anywhere; min-width: 0; }
+.session-players li small { color: var(--muted); }
+.session-players li strong { font-variant-numeric: tabular-nums; }
+.session-players li.won { border-color: #22e08a; }
+.session-side { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
+.session-side p { flex: 1 0 100%; font-size: 14px; }
+.session-side p span { display: block; font-size: 13px; }
+.session-side a, .session-side button, .cleanup { flex: 1; display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: inherit; font-size: 14px; text-decoration: none; }
+.session-side a:hover, .session-side button:hover, .cleanup:hover { border-color: var(--yellow); }
+.session-side a:focus-visible, .admin summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.admin details { margin-top: 24px; }
+.admin summary { padding: 12px 0; cursor: pointer; color: var(--muted); }
+@media (min-width: 800px) {
+  .sessions > li { grid-template-columns: 200px minmax(0, 1fr) 250px; gap: 20px; }
+}
+.admin > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.session-side button { color: #ff9a9a; }
+.cleanup { margin-bottom: 14px; color: #ff9a9a; }
+main.admin.login { max-width: 420px; }
+.login form { display: grid; gap: 8px; margin-top: 20px; }
+.login label { font-size: 14px; }
+.login input[type='password'] { width: 100%; min-height: 48px; margin-bottom: 8px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.login input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.login .bad { color: #ff9a9a; font-size: 14px; }
+.login .primary { margin-top: 8px; }
