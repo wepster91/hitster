@@ -38,6 +38,12 @@ export function choose({ wikipedia, musicbrainz, spotify }) {
   return null;
 }
 
+/** Nog open: liever een jaar dat misschien niet klopt dan geen jaar. Herkenbaar aan de bron 'Te controleren'. */
+export function guess({ wikipedia, musicbrainz, spotify }) {
+  const year = wikipedia?.year || Math.min(...[musicbrainz?.year, spotify?.year].filter(Boolean));
+  return Number.isFinite(year) ? [year, 'Te controleren'] : null;
+}
+
 const count = {};
 const open = [];
 const check = []; // twee bronnen spreken een eigen keuze tegen
@@ -49,11 +55,12 @@ for (const [id, x] of Object.entries(research)) {
   const auto = choose(x.sources);
   if (o?.own && auto && auto[0] !== o.year) check.push(`${name}: ${o.year}, bronnen zeggen ${auto[0]}`);
   // Eigen kennis die nu door bronnen is bevestigd, telt als bevestigd.
-  const pick = o && !(o.own && auto?.[0] === o.year) ? o.year && [o.year, o.own ? 'Eigen kennis' : 'Handmatig beoordeeld'] : auto;
+  const sure = o && !(o.own && auto?.[0] === o.year) ? o.year && [o.year, o.own ? 'Eigen kennis' : 'Handmatig beoordeeld'] : auto;
+  const pick = sure || guess(x.sources);
   const kind = pick ? pick[1] : 'nog open';
   count[kind] = (count[kind] || 0) + 1;
   if (pick) verified[id] = { year: pick[0], source: pick[1], research: true };
-  else open.push(name + ' ' + ['wikipedia', 'musicbrainz', 'spotify'].map((k) => `${k[0].toUpperCase()}${x.sources[k]?.year || '-'}`).join(' '));
+  if (!sure) open.push(`${pick ? pick[0] : '????'}  ${name} ` + ' ' + ['wikipedia', 'musicbrainz', 'spotify'].map((k) => `${k[0].toUpperCase()}${x.sources[k]?.year || '-'}`).join(' '));
 }
 fs.writeFileSync(FILE, JSON.stringify(verified, null, 1));
 console.log(count);
