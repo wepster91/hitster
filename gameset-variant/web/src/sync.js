@@ -32,6 +32,7 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
   const [game, setGame] = useState(initial);
   const [status, setStatus] = useState(initial.code ? 'ok' : 'local');
   const [answers, setAnswers] = useState({});
+  const [clock, setClock] = useState(null); // Bingo-klok: { startedAt uit de stand, at: begin op de klok van dit toestel }
   const code = initial.code;
   const meta = useRef(null);
   if (!meta.current) meta.current = readOnly || remote ? { rev: startRev, dirty: false } : readMeta(code);
@@ -80,6 +81,8 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
   }
 
   function receive(remote) {
+    const { startedAt } = remote.state;
+    if (startedAt && Number.isFinite(remote.clock)) setClock((c) => (c?.startedAt === startedAt ? c : { startedAt, at: Date.now() - remote.clock }));
     setAnswers(remote.answers || {});
     setStatus('ok');
     if (remote.rev <= rev.current) return dirty() && push();
@@ -147,5 +150,7 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
     };
   }, []);
 
-  return [game, setGame, status, answers];
+  // Zelf gestart, of nog niets van de server gehoord: dan de tijd uit de stand.
+  const startedAt = game.startedAt ? (clock?.startedAt === game.startedAt ? clock.at : game.startedAt) : null;
+  return [game, setGame, status, answers, startedAt];
 }

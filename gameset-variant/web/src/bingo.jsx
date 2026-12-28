@@ -49,6 +49,18 @@ export function DiscoBall({ spinning }) {
   );
 }
 
+/** Zijn de 25 seconden om? Dan kan niemand meer een antwoord geven of wijzigen. */
+export function useTimeUp(startedAt) {
+  const [, tick] = useState(0);
+  const left = startedAt ? startedAt + SECONDS * 1000 - Date.now() : Infinity;
+  useEffect(() => {
+    if (!startedAt || left <= 0) return undefined;
+    const t = setTimeout(() => tick((n) => n + 1), left + 20);
+    return () => clearTimeout(t);
+  }, [startedAt, left <= 0]);
+  return left <= 0;
+}
+
 /** Aftellen; loopt op elk toestel op de eigen klok. */
 export function Countdown({ startedAt }) {
   const [, tick] = useState(0);
@@ -138,7 +150,7 @@ export function AnswerForm({ catKey, cat, initial = '', button = 'OK', label, on
 }
 
 /** Bij de spelleider: antwoorden invullen, zonder dat anderen ze later nog zien staan. */
-export function AnswerList({ game, answers, onType }) {
+export function AnswerList({ game, answers, onType, closed }) {
   const [edit, setEdit] = useState(null);
   const cat = catsOf(game)[game.cat];
   const list = answering(game);
@@ -150,13 +162,17 @@ export function AnswerList({ game, answers, onType }) {
       {list.map((i) => (
         <div key={i} className="answer-row">
           <strong>{game.players[i].name}</strong>
-          {answers[i] && edit !== i ? (
+          {answers[i] && (edit !== i || closed) ? (
             <span className="done">
               <span className="good">✓ ingevuld</span>
-              <button type="button" className="link" onClick={() => setEdit(i)}>
-                Wijzig
-              </button>
+              {!closed && (
+                <button type="button" className="link" onClick={() => setEdit(i)}>
+                  Wijzig
+                </button>
+              )}
             </span>
+          ) : closed ? (
+            <span className="muted">geen antwoord</span>
           ) : (
             <AnswerForm
               catKey={game.cat}

@@ -17,6 +17,8 @@ const MAX_GAMES = 2000;
 const games = new Map(); // code -> { code, rev, updated, state }
 const listeners = new Map(); // code -> Set<{ client, send }>
 const ended = new Map(); // net beëindigde spellen, zodat een toestel dat even weg was ze niet laat herleven
+const ANSWER_MS = 25_000; // Bingo: gelijk aan SECONDS in web/src/bingo.js
+const GRACE_MS = 1000; // een antwoord dat op tijd is verstuurd, mag nog onderweg zijn
 const WON_AGE = 15 * 60 * 1000; // zo lang blijft een gewonnen spel staan nadat iedereen weg is
 
 export const normalizeCode = (c) => {
@@ -74,7 +76,10 @@ function validState(s) {
 }
 
 function store(code, rev, state, client) {
-  return keep(code, { code, rev, updated: Date.now(), state: { ...state, code }, answers: games.get(code)?.answers || {} }, client);
+  const before = games.get(code);
+  // Bingo: de klok loopt vanaf het moment dat de server het hoort, niet op de klok van een telefoon.
+  const clockAt = !state.startedAt ? null : before?.state?.startedAt === state.startedAt && before.clockAt ? before.clockAt : Date.now();
+  return keep(code, { code, rev, updated: Date.now(), state: { ...state, code }, answers: before?.answers || {}, clockAt }, client);
 }
 
 /** Bewaren en doorsturen naar alle andere toestellen. */
@@ -121,6 +126,7 @@ export function addAnswer(code, { player, round, value } = {}) {
   if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
   const open = mode === 'bingo' ? !!cat && !revealed : mode === 'beat' && !revealed && (winner ?? null) === null;
   if (!open) return 409;
+  if (mode === 'bingo' && game.clockAt && Date.now() - game.clockAt > ANSWER_MS + GRACE_MS) return 410;
   keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });
   return 200;
 }

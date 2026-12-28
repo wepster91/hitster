@@ -143,3 +143,22 @@ test('verdwenen bestand geeft 404 en een pagina wordt nooit uit het geheugen geh
     });`], { env: { ...process.env, PUBLIC_DIR: pub, NODE_USE_ENV_PROXY: '' }, encoding: 'utf8' });
   assert.deepEqual(JSON.parse(run.stdout.trim().split('\n').at(-1)), [[404, null], [200, 'no-store'], [200, 'no-store']]);
 });
+
+test('bingo: na 25 seconden neemt de server geen antwoord meer aan, op zijn eigen klok', async (t) => {
+  const { addAnswer, createSharedGame, getGame, updateSharedGame } = await import('../src/games.js');
+  t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+  const state = { sku: 'aaaa0001', mode: 'bingo', cat: 'year4', revealed: false, startedAt: null, players: [{ name: 'A' }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const say = (value) => addAnswer(code, { player: 0, round: 'r', value });
+  t.mock.timers.tick(60_000);
+  assert.equal(say('1980'), 200); // klok loopt nog niet
+  updateSharedGame(code, 1, { ...state, startedAt: 5 }, 'x'); // telefoon met een klok die flink achterloopt
+  t.mock.timers.tick(20_000);
+  updateSharedGame(code, 2, { ...state, startedAt: 5, x: 1 }, 'x'); // andere wijziging: klok loopt door
+  assert.equal(say('1981'), 200);
+  t.mock.timers.tick(6_500);
+  assert.equal(say('1982'), 410);
+  assert.equal(getGame(code).answers[0].value, '1981');
+  updateSharedGame(code, 3, { ...state, startedAt: 9 }, 'x'); // nieuwe kaart, nieuwe klok
+  assert.equal(say('1983'), 200);
+});

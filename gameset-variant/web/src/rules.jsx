@@ -90,7 +90,7 @@ const RULES = {
           'De speler aan de beurt draait aan de discobal. De kleur bepaalt de vraag.',
           'Speel het fragment af: de klok van 25 seconden start dan vanzelf. Scan je de QR-code, start de klok dan zelf met de knop.',
           'Iedereen antwoordt tegelijk: op zijn eigen telefoon, op het toestel van de spelleider of op papier.',
-          'Tik op Toon antwoord. De app kijkt de ingevulde antwoorden na; wie het spel bedient, kan dat aanpassen.',
+          'Zijn de 25 seconden om, dan kan niemand nog een antwoord geven of wijzigen.', 'Tik op Toon antwoord. De app kijkt de ingevulde antwoorden na; wie het spel bedient, kan dat aanpassen.',
           'Had je het goed, dan krijg je een kruisje in een vakje van die kleur. Wie het spel bedient, kan een ander vakje kiezen.',
         ],
       ],

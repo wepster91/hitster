@@ -164,7 +164,8 @@ app.get(
 app.post('/api/years', wrap(async (req, res) => res.json({ changed: storeYears(req.body) })));
 
 // ---------- gedeelde spellen ----------
-const publicGame = ({ code, rev, state, answers }) => ({ code, rev, state, answers: answers || {} });
+// clock: hoeveel milliseconden de Bingo-klok al loopt, zodat hij op elk toestel gelijk staat.
+const publicGame = ({ code, rev, state, answers, clockAt }) => ({ code, rev, state, answers: answers || {}, clock: clockAt ? Date.now() - clockAt : null });
 const notFound = (res) => res.status(404).json({ error: 'Geen spel gevonden met deze code' });
 
 app.post(
@@ -232,7 +233,7 @@ app.post(
     const code = normalizeCode(req.params.code);
     const status = code ? addAnswer(code, req.body) : 404;
     if (status === 404) return notFound(res);
-    res.status(status).json(status === 200 ? { ok: true } : { error: status === 409 ? 'Te laat, het antwoord is al te zien' : 'Ongeldig antwoord' });
+    res.status(status).json(status === 200 ? { ok: true } : { error: { 409: 'Te laat, het antwoord is al te zien', 410: 'De tijd is om' }[status] || 'Ongeldig antwoord' });
   }),
 );
 

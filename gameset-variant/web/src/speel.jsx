@@ -51,7 +51,7 @@ import {
   withNext,
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, skipSpinner, spin, startClock } from './bingo.js';
-import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall } from './bingo.jsx';
+import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall, useTimeUp } from './bingo.jsx';
 import { Editor } from './edit.jsx';
 import { InfoButton } from './rules.jsx';
 import { EditionIcon, EditionTile, editionName } from './editions.jsx';
@@ -846,7 +846,7 @@ async function remoteClock(code) {
 
 /** Groot scorebord voor een tweede toestel: kijkt live mee, verandert niets. */
 function Board({ initial, onBack }) {
-  const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const [game, , status, sent, startedAt] = useSync(initial.state, { readOnly: true, rev: initial.rev });
   const [party, endParty] = useCelebration(game.winner);
   const { songs, years, lookup } = useCards(game.sku);
   const song = game.winner === null && game.dealt ? songs?.get(game.deck.order[game.deck.pos]) : null;
@@ -918,7 +918,7 @@ function Board({ initial, onBack }) {
                 answer={game.revealed && (Number.isFinite(year) || !catsOf(game)[game.cat].year) ? answerText(game.cat, catsOf(game)[game.cat], song, year) : undefined}
               />
             )}
-            {bingo && game.startedAt && !game.revealed && <Countdown startedAt={game.startedAt} />}
+            {bingo && game.startedAt && !game.revealed && <Countdown startedAt={startedAt} />}
             {color && (
               <div className="task" style={{ background: color.css }}>
                 <span>{color.name}</span>
@@ -1001,7 +1001,8 @@ function RemoteEdit({ initial, onBack }) {
 }
 
 function Play({ initial, host, onBack, onNew, onChange }) {
-  const [game, setGame, status, sent] = useSync(initial);
+  const [game, setGame, status, sent, startedAt] = useSync(initial);
+  const timeUp = useTimeUp(startedAt);
   const [party, endParty] = useCelebration(game.winner);
   const [peek, setPeek] = useState(null); // speler waarvan de kaarten openstaan
   const [dealError, setDealError] = useState(false);
@@ -1401,8 +1402,8 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           {cat && !game.revealed && !noYear && (
             <section className="place bingo-ask">
               <BingoTask cat={cat} />
-              {game.startedAt && <Countdown startedAt={game.startedAt} />}
-              <AnswerList key={roundOf(game)} game={game} answers={answers} onType={(i, v) => setGame((g) => ({ ...g, typed: { ...g.typed, [i]: v } }))} />
+              {game.startedAt && <Countdown startedAt={startedAt} />}
+              <AnswerList key={roundOf(game)} game={game} answers={answers} closed={timeUp} onType={(i, v) => !timeUp && setGame((g) => ({ ...g, typed: { ...g.typed, [i]: v } }))} />
             </section>
           )}
           {cat && game.revealed && (
@@ -1579,7 +1580,8 @@ function Seat({ initial, onPlayer, onHost, onBack }) {
 }
 
 function Phone({ initial, player: me, invite, onBack, onSwitch }) {
-  const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const [game, , status, sent, startedAt] = useSync(initial.state, { readOnly: true, rev: initial.rev });
+  const timeUp = useTimeUp(startedAt);
   const [party, endParty] = useCelebration(game.winner);
   const { songs, years, lookup, error: cardError } = useCards(game.sku);
   const [edit, setEdit] = useState(false);
@@ -1676,7 +1678,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
       await act(game.code, (g, sentNow) => (g.mode === 'bingo' && g.cat && !g.revealed && roundOf(g) === round ? reveal(g, answersOf(g, sentNow), current, y) : g));
     });
   const finish = () => change((g) => (g.cat && g.revealed ? finishBingo(g, numbers) : g));
-  const form = cat && joins && !game.revealed && (!mine || edit) && (
+  const form = cat && joins && !game.revealed && !timeUp && (!mine || edit) && (
     <AnswerForm key={round} catKey={game.cat} cat={cat} initial={mine || ''} button={busy ? 'Bezig…' : 'Verstuur'} label="Jouw antwoord" onSend={send} busy={busy} />
   );
   return (
@@ -1727,7 +1729,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
         )}
         {cat && <BingoTask cat={cat} answer={song && (Number.isFinite(years[song.spotifyId]) || !cat.year) ? answerText(game.cat, cat, song, years[song.spotifyId]) : undefined} />}
         {song && <Solution song={song} year={years[song.spotifyId]} />}
-        {cat && !game.revealed && game.startedAt && <Countdown startedAt={game.startedAt} />}
+        {cat && !game.revealed && game.startedAt && <Countdown startedAt={startedAt} />}
         {leading && cat && !game.revealed && current && !noYear && (
           <div className="stage">
             <Cue song={current} phone onPlay={() => change(startClock)} />
@@ -1735,17 +1737,18 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
         )}
         {leading && noYear && <p className="notice">Van dit nummer is geen jaartal bekend. Neem een andere kaart.</p>}
         {form}
-        {cat && mine && !edit && (
+        {cat && joins && timeUp && !mine && !game.revealed && <p className="notice">De tijd is om. Je hebt deze ronde geen antwoord gegeven.</p>}
+        {cat && mine && (!edit || timeUp) && (
           <p className="my-answer">
             Jouw antwoord: <strong>{showAnswer(game.cat, mine)}</strong>
-            {!game.revealed && (
+            {!game.revealed && !timeUp && (
               <button type="button" className="link" onClick={() => setEdit(true)}>
                 Wijzig
               </button>
             )}
           </p>
         )}
-        {leading && cat && !game.revealed && <p className="beat-hint">{waiting.length ? `Nog geen antwoord van: ${waiting.join(', ')}` : '✓ Alle antwoorden zijn binnen'}</p>}
+        {leading && cat && !game.revealed && <p className="beat-hint">{!waiting.length ? '✓ Alle antwoorden zijn binnen' : timeUp ? `Geen antwoord van: ${waiting.join(', ')}. Tik op Toon antwoord.` : `Nog geen antwoord van: ${waiting.join(', ')}`}</p>}
         {leading && game.revealed && <BingoMarks game={game} setGame={(fn) => change(fn)} answers={answers} />}
         <div className="bingo-cards">
           <BingoCard game={game} player={player} chosen={game.right?.[me] ?? null} label="Jouw bingokaart" />
