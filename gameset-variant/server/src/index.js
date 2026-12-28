@@ -9,6 +9,7 @@ import { addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, li
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
+import { reportProblem } from './problems.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -213,6 +214,12 @@ app.post(
   }),
 );
 
+// Storingen op telefoons (leeg scherm, fout in de pagina), om de oorzaak te kunnen vinden.
+app.post('/api/problem', (req, res) => {
+  if (allow('problem', req, 20, 60_000)) reportProblem(req.body, req.get('user-agent'));
+  res.status(204).end();
+});
+
 app.use('/api/admin', admin);
 
 // Live meekijken (server-sent events).
@@ -270,9 +277,13 @@ app.get(
 const publicDir = process.env.PUBLIC_DIR || path.resolve(__dirname, '../public');
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir, { maxAge: '1h', index: false }));
-  app.get('/speel', (_req, res) => res.sendFile(path.join(publicDir, 'speel.html')));
-  app.get('/admin', (_req, res) => res.sendFile(path.join(publicDir, 'admin.html')));
-  app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+  // De pagina's verwijzen naar bestanden van één versie: nooit een oude pagina hergebruiken na een
+  // update, en een verdwenen bestand is echt weg (anders krijgt een telefoon HTML als script: leeg scherm).
+  const page = (name) => (_req, res) => res.set('Cache-Control', 'no-store').sendFile(path.join(publicDir, name), { cacheControl: false });
+  app.use('/assets', (_req, res) => res.status(404).type('text').send('Niet gevonden'));
+  app.get('/speel', page('speel.html'));
+  app.get('/admin', page('admin.html'));
+  app.get(/^\/(?!api\/).*/, page('index.html'));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

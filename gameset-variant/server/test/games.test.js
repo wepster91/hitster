@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'hitster-games-'));
 const state = (turn) => ({ sku: 'aaaa0001', mode: 'timeline', players: [{ name: 'A' }], deck: { order: ['1'], pos: 0 }, turn });
@@ -127,4 +128,18 @@ test('gewonnen spel verdwijnt een kwartier nadat iedereen weg is', async (t) => 
   listen(watched, 'y', () => {});
   t.mock.timers.tick(15 * 60 * 1000 + 1);
   assert.deepEqual([getGame(won), !!getGame(open), !!getGame(watched)], [null, true, true]);
+});
+
+test('verdwenen bestand geeft 404 en een pagina wordt nooit uit het geheugen gehaald', async () => {
+  const pub = fs.mkdtempSync(path.join(os.tmpdir(), 'pub-'));
+  fs.writeFileSync(path.join(pub, 'speel.html'), 'ja');
+  fs.writeFileSync(path.join(pub, 'index.html'), 'ja');
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    const { app } = await import('${new URL('../src/index.js', import.meta.url).href}');
+    const s = app.listen(0, async () => {
+      const get = async (p) => { const r = await fetch('http://127.0.0.1:' + s.address().port + p); return [r.status, r.headers.get('cache-control')]; };
+      console.log(JSON.stringify([await get('/assets/speel-oud.js'), await get('/speel'), await get('/iets')]));
+      process.exit();
+    });`], { env: { ...process.env, PUBLIC_DIR: pub, NODE_USE_ENV_PROXY: '' }, encoding: 'utf8' });
+  assert.deepEqual(JSON.parse(run.stdout.trim().split('\n').at(-1)), [[404, null], [200, 'no-store'], [200, 'no-store']]);
 });

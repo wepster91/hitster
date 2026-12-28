@@ -103,6 +103,9 @@ class Safety extends Component {
   static getDerivedStateFromError(error) {
     return { error };
   }
+  componentDidCatch(error, info) {
+    window.reportProblem?.('schermfout', `${error?.stack || error} ${info?.componentStack || ''}`);
+  }
   render() {
     if (!this.state.error) return this.props.children;
     const restart = (wipe) => {

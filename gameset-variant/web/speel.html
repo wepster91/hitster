@@ -15,6 +15,47 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Vangnet: is het scherm leeg of ontbreekt een bestand, dan opnieuw laden. De stand staat op
+      // de server. Hooguit twee keer per minuut, zodat het nooit blijft herhalen.
+      (function () {
+        var KEY = 'hitster.speel.herstel';
+        window.reportProblem = function (kind, detail) {
+          try {
+            var view = JSON.parse(localStorage.getItem('hitster.speel.view') || '{}');
+            var body = JSON.stringify({ kind: kind, detail: String(detail || ''), screen: (view.name || '') + ' ' + innerWidth + 'x' + innerHeight + ' ' + (document.querySelector('main') || {}).className });
+            navigator.sendBeacon('/api/problem', new Blob([body], { type: 'application/json' }));
+          } catch (e) {}
+        };
+        function repair(kind, detail) {
+          try {
+            var times = JSON.parse(sessionStorage.getItem(KEY) || '[]').filter(function (t) { return Date.now() - t < 60000; });
+            if (times.length >= 2) return;
+            sessionStorage.setItem(KEY, JSON.stringify(times.concat(Date.now())));
+          } catch (e) { return; }
+          window.reportProblem(kind, detail);
+          setTimeout(function () { location.reload(); }, 200);
+        }
+        var sent = 0;
+        addEventListener('error', function (e) {
+          var el = e.target;
+          if (el && (el.tagName === 'SCRIPT' || el.tagName === 'LINK')) repair('bestand ontbreekt', el.src || el.href);
+          else if (e.message && sent++ < 5) window.reportProblem('fout', e.message + ' ' + (e.error && e.error.stack || '').slice(0, 300));
+        }, true);
+        addEventListener('unhandledrejection', function (e) {
+          if (sent++ < 5) window.reportProblem('fout', (e.reason && (e.reason.stack || e.reason.message)) || e.reason);
+        });
+        var empty = 0;
+        addEventListener('load', function () {
+          setInterval(function () {
+            var root = document.getElementById('root');
+            var blank = document.visibilityState === 'visible' && (!root || !root.innerText.trim() || !root.getBoundingClientRect().height);
+            empty = blank ? empty + 1 : 0;
+            if (empty === 3) repair('leeg scherm', root ? root.innerHTML.length + ' tekens' : 'geen root');
+          }, 1000);
+        });
+      })();
+    </script>
     <script type="module" src="/src/speel.jsx"></script>
   </body>
 </html>
