@@ -88,6 +88,17 @@ const ICONS = {
       <path d="M32 16l4.700 10.200 11.100 1.300-8.200 7.600 2.200 11L32 40.600l-9.800 5.500 2.200-11-8.200-7.600 11.100-1.300z" fill="#ffd23f" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
     </>
   ),
+  popper: (
+    <>
+      <path d="M20 22L6 54a3 3 0 0 0 4 4l32-14z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M15.500 32.500l16 16M10.500 44l9.500 9.500" {...line} strokeWidth="3" />
+      <ellipse cx="31" cy="33" rx="6" ry="15.500" transform="rotate(-45 31 33)" fill="#7a5cff" stroke={INK} strokeWidth="4" />
+      <path d="M31 21c-3-5 3-8 0-14M43 33c5 3 8-3 14 0M37 27L49 15" {...line} strokeWidth="3.500" />
+      <circle cx="42" cy="8" r="3.500" fill="#2f7dff" />
+      <circle cx="56" cy="22" r="3.500" fill="#f0394b" />
+      <path d="M54 6l1.800 3.700 4 .6-2.900 2.800.7 4L54 15.200l-3.600 1.900.7-4-2.900-2.800 4-.6z" fill="#fff" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+    </>
+  ),
   vinyl: (
     <>
       <circle cx="32" cy="32" r="27" fill={INK} />
@@ -123,6 +134,7 @@ const STYLE = {
   aaaa0029: ['tulip', '#ffb14d', '#8fc7ff'],
   aaaa0036: ['rock', '#ff9a6b', '#ff7d7d'],
   aaaa0037: ['santaHat', '#8ff0b0', '#5cc9c0'],
+  aaaa0041: ['popper', '#ffd95c', '#ff9ac2'],
   aaaa0054: ['platinum', '#dfe5f2', '#a9b9dc'],
   aaaa0060: ['boombox', '#c8b4ff', '#8fb0ff'],
   aaaa0062: ['sun', '#8fe3ff', '#ffe14d'],

@@ -61,7 +61,8 @@
         "artists": [
             "Miss Montreal"
         ],
-        "title": "Being Alone At Christmas"
+        "title": "Being Alone At Christmas",
+        "artist_type": "solo"
     },
     {
         "card_number": "00008",

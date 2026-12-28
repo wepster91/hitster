@@ -15,6 +15,7 @@ export const GAMESET_NAMES = {
   aaaa0029: '100% NL',
   aaaa0036: 'Rock',
   aaaa0037: 'Kerst',
+  aaaa0041: 'Celebration',
   aaaa0054: 'Platinum Edition',
   aaaa0060: 'Urban & Hip-Hop',
   aaaa0062: 'Summer Party (Scandinavië)',
