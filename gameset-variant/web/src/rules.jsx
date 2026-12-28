@@ -109,19 +109,19 @@ const RULES = {
   beat: {
     goal: 'Win als eerste 5 rondes door steeds het kaartje te spelen dat volgens de jury het best bij het nummer past. Een ander aantal kiezen kan ook.',
     parts: [
-      ['Voorbereiding', ['Je speelt met 3 tot 10 spelers. Iedereen krijgt van de app 7 kaartjes met een uitspraak over muziek.', 'Na Start zie je de QR-code om mee te doen. Scan die met je telefoon, kies Meespelen en tik op je naam. Sta je er niet bij, dan voeg je jezelf toe; dat kan ook als het spel al bezig is.', 'De QR-code bij de vraag is die van het nummer. De code om mee te doen vind je terug onder Telefoon of speler toevoegen.', 'Geen telefoon? Tik op Kies hier en geef het toestel even door.']],
+      ['Voorbereiding', ['Je speelt met 3 tot 10 spelers. Iedereen krijgt van de app 7 kaartjes met een uitspraak over muziek.', 'Iedereen op zijn eigen telefoon: je hebt geen extra toestel nodig. De jury speelt de muziek af en bedient de ronde.', 'Met een gedeeld toestel: een tablet of laptop op tafel speelt de muziek. Wie geen telefoon heeft, kiest daar via Kies hier.', 'Na Start zie je de QR-code om mee te doen. Scan die met je telefoon, kies Meespelen en tik op je naam. Sta je er niet bij, dan voeg je jezelf toe; dat kan ook als het spel al bezig is.']],
       [
         'Zo gaat een ronde',
         [
           'Eén speler is de jury. Die kiest zelf geen kaartje.',
-          'Laat de QR-code scannen, speel het fragment af, of start een nummer uit je eigen afspeellijst.',
+          'De jury (of het gedeelde toestel) speelt het fragment af. De QR-code scannen of een nummer uit je eigen afspeellijst starten kan ook.',
           'De anderen spelen elk het kaartje dat het best, of het grappigst, bij het nummer past.',
-          'Tik op Toon de kaartjes en lees ze voor. Je ziet nog niet van wie ze zijn.',
+          'De jury tikt op Toon de kaartjes en leest ze voor. Je ziet nog niet van wie ze zijn.',
           'De jury tikt het beste kaartje aan. De speler van dat kaartje krijgt 1 punt.',
-          'Iedereen krijgt een nieuw kaartje en de volgende speler is de jury.',
+          'Na Volgende ronde krijgt iedereen een nieuw kaartje en is de volgende speler de jury.',
         ],
       ],
-      ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SOUND, UNDO, SHARE]],
+      ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE]],
     ],
   },
   free: {

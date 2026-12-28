@@ -2,15 +2,16 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
-import { MIN_BEAT, OWN, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards } from './beat.js';
+import { MIN_BEAT, OWN, again, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards, skipJury } from './beat.js';
 import { saveDeck } from './deck.js';
 import { Editor } from './edit.jsx';
 import { editionName } from './editions.jsx';
 import { Celebration, useCelebration } from './fireworks.jsx';
 import { MAX_PLAYERS, MODES } from './game.js';
 import { InfoButton } from './rules.jsx';
-import { CodeButton, Cue, Share, Solution, useCards } from './shared.jsx';
-import { CLIENT, useSync } from './sync.js';
+import { stopClip } from './clip.js';
+import { ClipButton, CodeButton, Cue, Share, Solution, useCards, usesClip } from './shared.jsx';
+import { useSync } from './sync.js';
 
 const winText = (g) => `Gewonnen rondes: ${g.players[g.winner].score}`;
 const goalText = (g) => (g.goal ? `tot ${g.goal}` : '');
@@ -111,7 +112,7 @@ function PassOverlay({ player, pick, onPlay, onClose }) {
 }
 
 /** Het nummer: QR-code van de editie, of een seintje om je eigen lijst te starten. */
-function Song({ song, open, year }) {
+function Song({ song, open, year, phone }) {
   if (!song)
     return (
       <div className="face beat-own">
@@ -126,7 +127,7 @@ function Song({ song, open, year }) {
   return open ? (
     <Solution song={song} year={year} />
   ) : (
-    <Cue song={song} />
+    <Cue song={song} phone={phone} />
   );
 }
 
@@ -145,12 +146,13 @@ export function BeatSetup({ sku, names: last, hasGame, saved, onSave, onBack, on
   });
   const [goal, setGoal] = useState(old.goal === undefined ? 5 : old.goal);
   const [newYear, setNewYear] = useState(old.newYear !== false);
+  const [lead, setLead] = useState(old.lead !== false);
   const count = (n) => setNames((list) => Array.from({ length: n }, (_, i) => list[i] ?? ''));
   function start(e) {
     e.preventDefault();
-    if (hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
-    onSave({ names, goal, newYear });
-    onStart({ names, goal, newYear });
+    if (!lead && hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
+    onSave({ names, goal, newYear, lead });
+    onStart({ names, goal, newYear, lead });
   }
   return (
     <main className="setup">
@@ -163,7 +165,25 @@ export function BeatSetup({ sku, names: last, hasGame, saved, onSave, onBack, on
         </h1>
         <p className="muted beat-music">Muziek: {editionName(sku)}</p>
         <fieldset>
+          <legend>Hoe spelen jullie?</legend>
+          <label className={`option ${lead ? 'on' : ''}`}>
+            <input type="radio" name="lead" checked={lead} onChange={() => setLead(true)} />
+            <span>
+              <strong>Iedereen op zijn eigen telefoon</strong>
+              <small>Geen extra toestel nodig. De jury speelt de muziek af en bedient de ronde.</small>
+            </span>
+          </label>
+          <label className={`option ${lead ? '' : 'on'}`}>
+            <input type="radio" name="lead" checked={!lead} onChange={() => setLead(false)} />
+            <span>
+              <strong>Met een gedeeld toestel</strong>
+              <small>Een tablet of laptop op tafel speelt de muziek. Meedoen zonder telefoon kan ook.</small>
+            </span>
+          </label>
+        </fieldset>
+        <fieldset>
           <legend>Spelers (minstens {MIN_BEAT})</legend>
+          {lead && <p className="muted small">Namen mag je leeg laten: iedereen vult na het scannen zijn eigen naam in.</p>}
           <div className="stepper">
             <button type="button" aria-label="Speler minder" disabled={names.length <= MIN_BEAT} onClick={() => count(names.length - 1)}>
               −
@@ -204,19 +224,33 @@ export function BeatSetup({ sku, names: last, hasGame, saved, onSave, onBack, on
   );
 }
 
-/** Naam op de server zetten; wijzigt een ander tegelijk het spel, dan op de nieuwste stand opnieuw. */
-async function claim(code, name, seat) {
+/**
+ * Het spel vanaf een telefoon wijzigen: change(stand, antwoorden) geeft de nieuwe stand, of
+ * dezelfde als er niets hoeft. Wijzigt een ander het tegelijk, dan opnieuw op de nieuwste stand.
+ */
+export async function act(code, change) {
   let game = await api.getGame(code);
   for (let attempt = 0; ; attempt++) {
-    const [state, player] = joinBeat(game.state, name, seat);
+    const state = change(game.state, game.answers || {});
+    if (state === game.state) return;
     try {
-      await api.putGame(code, { rev: game.rev, state, client: CLIENT });
-      return player;
+      await api.putGame(code, { rev: game.rev, state });
+      return;
     } catch (e) {
       if (e.status !== 409 || attempt > 5) throw e;
       game = e.body;
     }
   }
+}
+
+async function claim(code, name, seat) {
+  let player;
+  await act(code, (state) => {
+    const [next, i] = joinBeat(state, name, seat);
+    player = i;
+    return next;
+  });
+  return player;
 }
 
 /** Na het scannen van de spelcode: wie ben je? Nieuwe spelers mogen zo aansluiten. */
@@ -279,7 +313,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
         </button>
       )}
       <button type="button" className="secondary seat-host" onClick={onHost}>
-        Ik ben de spelleider (spel bedienen)
+        {initial.state.lead ? 'Dit is een gedeeld toestel, zonder speler' : 'Ik ben de spelleider (spel bedienen)'}
       </button>
       <button type="button" className="link" onClick={onBack}>
         ‹ Naar het menu
@@ -451,62 +485,105 @@ export function BeatPlay({ initial, invite, onBack, onNew, onChange }) {
   );
 }
 
-/** Je eigen kaartjes op je eigen telefoon. */
-export function BeatPhone({ game, player: me, sent, status, party, endParty, onBack, onSwitch }) {
+/** Je eigen kaartjes op je eigen telefoon. Met game.lead bedient de jury van hieruit de ronde. */
+export function BeatPhone({ game, player: me, sent, status, party, endParty, songs, years, lookup, invite, onBack, onSwitch }) {
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [choice, setChoice] = useState(null);
+  const [title, setTitle] = useState(false);
+  const [sharing, setSharing] = useState(!!invite);
   const key = beatRound(game);
   const jury = game.turn === me;
+  const leading = !!game.lead && jury && game.winner === null;
   const player = game.players[me];
-  const mine = picksOf(game, sent)[me];
-  const count = Object.keys(picksOf(game, sent)).length;
+  const picks = picksOf(game, sent);
+  const mine = picks[me];
+  const list = pickers(game);
+  const count = Object.keys(picks).length;
+  const ready = count === list.length;
+  const enough = list.length + 1 >= MIN_BEAT;
   const playing = game.winner === null;
   const chosen = judged(game, sent);
+  const song = leading ? songs?.get(game.deck.order[game.deck.pos]) : null;
+  const wins = game.phase === 'result' && game.goal !== null && game.players[game.solver].score + 1 >= game.goal;
   useEffect(() => {
     setEdit(false);
     setError(null);
     setChoice(null);
     window.scrollTo(0, 0);
   }, [key]);
-  async function send(value) {
+  useEffect(() => setTitle(false), [game.round, game.deck.pos]);
+  useEffect(() => {
+    if (title && song) lookup(song);
+  }, [title, song]);
+  // Ben je geen jury meer, dan speelt de volgende de muziek.
+  useEffect(() => {
+    if (!leading) stopClip();
+  }, [leading]);
+  useEffect(() => stopClip, []);
+  async function run(work) {
     setBusy(true);
     setError(null);
     try {
-      await api.answer(game.code, { player: me, round: key, value: String(value) });
-      setEdit(false);
+      await work();
     } catch (e) {
       setError(e.message);
     }
     setBusy(false);
   }
+  /** Alleen als het spel nog op hetzelfde punt is: zo telt dubbel tikken niet dubbel. */
+  const change = (fn) => run(() => act(game.code, (g, answers) => (g.mode === 'beat' && beatRound(g) === key ? fn(g, answers) : g)));
+  const send = (value) =>
+    run(async () => {
+      await api.answer(game.code, { player: me, round: key, value: String(value) });
+      setEdit(false);
+    });
   const choosing = playing && game.phase === 'choose' && !jury && (mine === undefined || edit);
   const judging = playing && game.phase === 'judge' && jury && chosen === null;
+  const missing = list.filter((i) => !(i in picks)).map((i) => game.players[i].name);
   return (
-    <main className="play beat phone">
+    <main className={`play beat phone ${leading ? 'leading' : ''}`}>
       {party && !playing && <Celebration name={game.players[game.winner].name} detail={winText(game)} onClose={endParty} />}
+      {sharing && <Share code={game.code} players onClose={() => setSharing(false)} />}
       <header>
         <button type="button" className="link" onClick={onBack}>
           ‹ Menu
         </button>
         <div>
           <strong>
-            {player.name} · {player.score} {player.score === 1 ? 'punt' : 'punten'}
+            {player.name} <InfoButton mode="beat" />
           </strong>
-          <CodeButton code={game.code} status={status} />
+          <span>
+            <CodeButton code={game.code} status={status} /> {goalText(game)}
+          </span>
         </div>
         <button type="button" className="link" onClick={onSwitch}>
           Wissel
         </button>
       </header>
+      <div className="scores">
+        {game.players.map((p, i) => (
+          (!game.lead || !isFree(p)) && (
+            <button key={i} type="button" disabled className={playing && game.phase === 'result' && i === game.solver ? 'got' : playing && i === game.turn ? 'on' : ''}>
+              <span className="who">
+                {p.name}
+                {playing && i === game.turn && <small className="jury"> jury</small>}
+              </span>
+              <strong>{p.score}</strong>
+            </button>
+          )
+        ))}
+      </div>
       <div className="center">
         <h1 className="turn" aria-live="polite">
           {!playing
             ? headline(game)
             : game.phase === 'choose'
               ? jury
-                ? 'Jij bent de jury'
+                ? leading
+                  ? 'Jij bent de jury: speel het nummer af'
+                  : 'Jij bent de jury'
                 : mine === undefined || edit
                   ? 'Welk kaartje past bij dit nummer?'
                   : 'Je kaartje ligt op tafel'
@@ -517,13 +594,25 @@ export function BeatPhone({ game, player: me, sent, status, party, endParty, onB
                 : game.solver === me
                   ? 'Jij wint deze ronde!'
                   : headline(game)}
-          {playing && game.phase === 'choose' && !jury && <small className="era-line">{game.players[game.turn].name} is de jury</small>}
+          {playing && game.phase === 'choose' && !jury && (
+            <small className="era-line">
+              {game.players[game.turn].name} is de jury{game.lead ? ' en speelt de muziek' : ''}
+            </small>
+          )}
         </h1>
         {error && <div className="notice bad">{error}</div>}
-        {playing && game.phase === 'choose' && jury && (
+        {playing && game.phase === 'choose' && jury && !leading && (
           <p className="muted beat-hint">
-            Luister mee. {count} van {game.players.length - 1} kaartjes gekozen. Straks kies jij hier het beste.
+            Luister mee. {count} van {list.length} kaartjes gekozen. Straks kies jij hier het beste.
           </p>
+        )}
+        {leading && game.phase === 'choose' && (
+          <>
+            {!songs ? <p className="muted beat-hint">Laden…</p> : <div className="stage"><Song song={song} open={title} year={song && years[song.spotifyId]} phone /></div>}
+            <p className="beat-hint">
+              {!enough ? `Wacht tot er minstens ${MIN_BEAT} spelers meedoen.` : ready ? '✓ Alle kaartjes zijn binnen' : `${count} van ${list.length} gekozen. Nog bezig: ${missing.join(', ')}`}
+            </p>
+          </>
         )}
         {choosing && <Hand key={key} hand={player.hand} initial={mine ?? null} busy={busy} button={busy ? 'Bezig…' : 'Speel dit kaartje'} onPlay={send} />}
         {playing && game.phase === 'choose' && !jury && !choosing && (
@@ -536,15 +625,65 @@ export function BeatPhone({ game, player: me, sent, status, party, endParty, onB
             </button>
           </>
         )}
-        {playing && game.phase !== 'choose' && <Table game={game} on={judging ? choice : (chosen ?? null)} onPick={judging ? setChoice : undefined} />}
+        {leading && game.phase === 'judge' && <p className="muted beat-hint">Lees ze voor en tik het beste aan.</p>}
+        {playing && game.phase !== 'choose' && (
+          <Table
+            game={game}
+            on={judging ? choice : (chosen ?? null)}
+            onPick={judging ? setChoice : leading && game.phase === 'result' ? (i) => change((g) => chooseBest(g, i)) : undefined}
+          />
+        )}
         {judging && (
           <div className="beat-send">
-            <button type="button" className="primary" disabled={choice === null || busy} onClick={() => send(choice)}>
+            <button type="button" className="primary" disabled={choice === null || busy} onClick={() => (leading ? change((g) => chooseBest(g, choice)) : send(choice))}>
               {choice === null ? 'Tik op het beste kaartje' : 'Dit is de winnaar'}
             </button>
           </div>
         )}
+        {leading && game.phase !== 'choose' && title && song && <Solution song={song} year={years[song.spotifyId]} />}
+        {playing && game.lead && !jury && game.phase !== 'result' && (
+          <button type="button" className="link beat-skip" onClick={() => confirm(`Reageert ${game.players[game.turn].name} niet? Dan wordt de volgende speler de jury en begint deze ronde opnieuw.`) && change(skipJury)}>
+            Jury reageert niet?
+          </button>
+        )}
       </div>
+      {game.lead && (leading || !playing || game.phase === 'result') && (
+        <footer>
+          {leading && game.phase === 'choose' && (
+            <button type="button" className={ready && enough ? 'primary' : 'secondary'} disabled={!count || !enough || busy} onClick={() => change((g, answers) => showCards(g, answers))}>
+              {ready || !count ? 'Toon de kaartjes' : 'Toon alvast, zonder de rest'}
+            </button>
+          )}
+          {playing && game.phase === 'result' && (
+            <button type="button" className={jury ? 'primary' : 'secondary'} disabled={busy} onClick={() => change(nextRound)}>
+              {wins ? 'Naar de uitslag' : 'Volgende ronde'}
+            </button>
+          )}
+          {leading && song && game.phase !== 'choose' && usesClip(true) && <ClipButton song={song} />}
+          {leading && song && (
+            <div className={game.phase === 'choose' ? 'pair' : ''}>
+              <button type="button" className="secondary" onClick={() => setTitle(!title)}>
+                {title ? 'Verberg titel' : 'Toon titel'}
+              </button>
+              {game.phase === 'choose' && (
+                <button type="button" className="secondary" disabled={busy} onClick={() => change(otherSong)}>
+                  Ander nummer
+                </button>
+              )}
+            </div>
+          )}
+          {leading && game.phase === 'choose' && (
+            <button type="button" className="secondary" onClick={() => setSharing(true)}>
+              + Speler toevoegen
+            </button>
+          )}
+          {!playing && (
+            <button type="button" className="primary" disabled={busy} onClick={() => change(again)}>
+              Nog een keer spelen
+            </button>
+          )}
+        </footer>
+      )}
     </main>
   );
 }

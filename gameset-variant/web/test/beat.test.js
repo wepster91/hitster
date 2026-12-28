@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BEAT_CARDS, BEAT_CATS, NEW_YEAR } from '../src/beat-cards.js';
-import { HAND, beatRound, chooseBest, createBeat, isFree, joinBeat, judged, nextRound, otherSong, picksOf, setPick, showCards } from '../src/beat.js';
+import { HAND, again, pickers, skipJury, beatRound, chooseBest, createBeat, isFree, joinBeat, judged, nextRound, otherSong, picksOf, setPick, showCards } from '../src/beat.js';
 import { setScore } from '../src/edit.js';
 
 const make = (n = 3, more = {}) => createBeat({ sku: 'own', goal: 3, names: Array(n).fill(''), deck: { order: ['1', '2'], pos: 0 }, ...more });
@@ -77,4 +77,28 @@ test('meedoen: vrije plek krijgt een naam, een nieuwe speler sluit aan met 7 eig
   assert.ok(b.players.every((p) => p.hand.length === HAND) && new Set(all(b)).size === 28);
   for (let n = 4; n < 10; n++) [b] = joinBeat(b, `N${n}`);
   assert.throws(() => joinBeat(b, 'Te veel'), /al 10/);
+});
+
+test('zonder gedeeld toestel: vrije plekken doen niet mee en worden nooit jury', () => {
+  let g = make(3, { lead: true });
+  [g] = joinBeat(g, 'Bram', 1); // wie als eerste meedoet, wordt de jury
+  assert.equal(g.turn, 1);
+  assert.deepEqual(pickers(g), []);
+  [g] = joinBeat(g, 'Anna');
+  [g] = joinBeat(g, 'Cas');
+  assert.deepEqual([g.turn, pickers(g)], [1, [3, 4]]);
+  g = nextRound(chooseBest(showCards(setPick(setPick(g, 3, g.players[3].hand[0]), 4, g.players[4].hand[0])), 3));
+  assert.equal(g.turn, 3);
+  const over = skipJury(g);
+  assert.deepEqual([over.turn, over.phase, over.deck.pos, over.round], [4, 'choose', g.deck.pos, g.round + 1]);
+  assert.equal(skipJury(over).turn, 1);
+});
+
+test('nog een keer: zelfde spelers en instellingen, stand op nul', () => {
+  const g = { ...make(3, { names: ['A', 'B', 'C'], lead: true, newYear: false }), code: 'BBBB' };
+  assert.equal(again(g), g);
+  const won = { ...g, winner: 2, players: g.players.map((p) => ({ ...p, score: 3 })) };
+  const n = again(won);
+  assert.deepEqual([n.code, n.lead, n.newYear, n.winner, n.players.map((p) => [p.name, p.score])], ['BBBB', true, false, null, [['A', 0], ['B', 0], ['C', 0]]]);
+  assert.notEqual(n.id, g.id);
 });

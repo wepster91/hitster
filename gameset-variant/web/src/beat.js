@@ -9,15 +9,17 @@ export const OWN = 'own'; // geen editie, maar je eigen afspeellijst
 export const HAND = 7;
 export const MIN_BEAT = 3;
 
-export function createBeat({ sku, goal, names, deck, newYear = true, id = Math.random().toString(36).slice(2, 8) }) {
+export function createBeat({ sku, goal, names, deck, newYear = true, lead = false, turn = 0, id = Math.random().toString(36).slice(2, 8) }) {
   const order = shuffle(BEAT_CARDS.flatMap(([cat], i) => (newYear || cat !== NEW_YEAR ? [i] : [])));
   return {
+    lead, // true: iedereen speelt op zijn eigen telefoon en de jury bedient het spel
+    newYear,
     id, // houdt antwoorden van een vorig spel met dezelfde code uit elkaar
     sku,
     mode: 'beat',
     goal,
     players: names.map((name, i) => ({ name: name.trim() || `Speler ${i + 1}`, score: 0, hand: order.slice(i * HAND, (i + 1) * HAND) })),
-    turn: 0, // de jury
+    turn, // de jury
     deck, // stapel met nummers
     pile: { order, pos: names.length * HAND }, // stapel met kaartjes
     round: 1,
@@ -36,7 +38,15 @@ export function createBeat({ sku, goal, names, deck, newYear = true, id = Math.r
 
 /** Antwoorden van telefoons gelden alleen voor precies deze stap van deze ronde. */
 export const beatRound = (g) => `${g.id}:${g.round}:${g.phase}:${g.deck.order[g.deck.pos]}`;
-export const pickers = (g) => g.players.flatMap((_, i) => (i === g.turn ? [] : [i]));
+/** Wie er een kaartje spelen. Zonder gedeeld toestel doet een vrije plek (nog) niet mee. */
+export const pickers = (g) => g.players.flatMap((p, i) => (i === g.turn || (g.lead && isFree(p)) ? [] : [i]));
+
+/** Volgende jury; vrije plekken worden overgeslagen als de jury het spel bedient. */
+function nextJury(g) {
+  const n = g.players.length;
+  for (let k = 1; k < n; k++) if (!g.lead || !isFree(g.players[(g.turn + k) % n])) return (g.turn + k) % n;
+  return g.turn;
+}
 
 /** Gespeelde kaartjes: op dit toestel gekozen, en anders vanaf de eigen telefoon. */
 export function picksOf(g, sent = {}) {
@@ -90,7 +100,9 @@ export function joinBeat(g, name, seat = null) {
   if (g.mode !== 'beat' || g.winner !== null) throw new Error('Dit spel is al afgelopen');
   if (g.players.some((p, i) => i !== seat && p.name.toLowerCase() === clean.toLowerCase())) throw new Error('Deze naam is al in gebruik');
   const add = (s) => {
-    if (seat !== null) return { ...s, players: s.players.map((p, i) => (i === seat ? { ...p, name: clean } : p)) };
+    // De jury bedient het spel, dus die plek mag niet leeg zijn.
+    const turn = s.lead && isFree(s.players[s.turn]) ? (seat ?? s.players.length) : s.turn;
+    if (seat !== null) return { ...s, turn, players: s.players.map((p, i) => (i === seat ? { ...p, name: clean } : p)) };
     const hand = [];
     let pile = s.pile;
     for (let i = 0; i < HAND; i++) {
@@ -98,7 +110,7 @@ export function joinBeat(g, name, seat = null) {
       hand.push(card);
       pile = rest;
     }
-    return { ...s, pile, players: [...s.players, { name: clean, score: 0, hand }] };
+    return { ...s, turn, pile, players: [...s.players, { name: clean, score: 0, hand }] };
   };
   if (seat !== null && !(g.players[seat] && isFree(g.players[seat]))) throw new Error('Deze plek is net bezet');
   if (seat === null && g.players.length >= MAX_PLAYERS) throw new Error(`Er doen al ${MAX_PLAYERS} spelers mee`);
@@ -125,8 +137,14 @@ export function nextRound(g) {
     }
   const players = g.players.map((p, i) => ({ ...p, hand: left[i], score: p.score + (i === g.solver ? 1 : 0) }));
   const won = g.goal !== null && players[g.solver].score >= g.goal;
-  return { ...g, ...cleanRound, players, pile, deck: nextSong(g.deck), round: g.round + 1, turn: (g.turn + 1) % players.length, winner: won ? g.solver : null, undo: snapshot(g) };
+  return { ...g, ...cleanRound, players, pile, deck: nextSong(g.deck), round: g.round + 1, turn: nextJury(g), winner: won ? g.solver : null, undo: snapshot(g) };
 }
+
+/** De jury reageert niet: de volgende neemt het over, met hetzelfde nummer. */
+export const skipJury = (g) => (g.winner === null && g.phase !== 'result' ? { ...g, ...cleanRound, round: g.round + 1, turn: nextJury(g), undo: snapshot(g) } : g);
+
+/** Nog een potje met dezelfde spelers, muziek en instellingen. */
+export const again = (g) => (g.winner === null ? g : { ...createBeat({ sku: g.sku, goal: g.goal, names: g.players.map((p) => p.name), deck: g.deck, newYear: g.newYear, lead: g.lead, turn: g.turn }), code: g.code });
 
 /** Ander nummer in dezelfde ronde; wie al koos, kiest opnieuw. */
 export const otherSong = (g) => (g.phase === 'choose' ? { ...g, ...cleanRound, deck: nextSong(g.deck), undo: snapshot(g) } : g);

@@ -606,3 +606,8 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 
 .bingo-names.seats small { display: block; font-size: 12px; font-weight: 600; opacity: 0.75; }
 .beat .answers > .secondary { min-height: 48px; font-size: 15px; }
+
+.play.phone.beat .scores { flex: none; }
+.play.phone.beat .scores button { flex: 1 1 28%; }
+.beat-skip { justify-self: center; text-decoration: underline; }
+.play.phone.beat footer { width: 100%; grid-auto-flow: row; grid-template-columns: 1fr; }

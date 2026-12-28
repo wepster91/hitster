@@ -31,7 +31,7 @@ Zet de pagina op het beginscherm (iPhone/iPad: Safari, *Deel*, *Zet op beginsche
 
 De speelpagina vraagt eerst welk spel je wilt: **Hitster** of **Match my Beat**. Een lopend spel hervat je bovenaan dat startscherm; na herladen ga je gewoon verder waar je was.
 
-**Match my Beat** (3 tot 10 spelers): iedereen heeft 7 kaartjes met een uitspraak over muziek, op zijn eigen telefoon of via *Kies hier* op het gedeelde toestel. Eén speler is de jury en kiest welk gespeeld kaartje het best bij het nummer past. De muziek komt uit een editie of uit je eigen afspeellijst. De 200 kaartjes staan in `web/src/beat-cards.js` (nieuwe achteraan toevoegen), de regels in `web/src/beat.js` en de schermen in `web/src/beat.jsx`.
+**Match my Beat** (3 tot 10 spelers): iedereen heeft 7 kaartjes met een uitspraak over muziek, op zijn eigen telefoon of via *Kies hier* op het gedeelde toestel. Eén speler is de jury en kiest welk gespeeld kaartje het best bij het nummer past. Speelt iedereen op zijn eigen telefoon, dan speelt de jury ook de muziek af en bedient de ronde; een gedeeld toestel is dan niet nodig. De muziek komt uit een editie of uit je eigen afspeellijst. De 200 kaartjes staan in `web/src/beat-cards.js` (nieuwe achteraan toevoegen), de regels in `web/src/beat.js` en de schermen in `web/src/beat.jsx`.
 
 Onder elke QR-code kies je per toestel **QR-code** of **Fragment**: een stukje van ongeveer 30 seconden in de browser, via de openbare Deezer-API (`server/src/previews.js`). De server bewaart geen links of geluid. Deezer staat dit alleen toe voor niet-commercieel gebruik.
 

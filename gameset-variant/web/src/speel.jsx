@@ -6,7 +6,7 @@ import { api } from './api.js';
 import { stopClip } from './clip.js';
 import { parseSongsJson } from './gameset.js';
 import { OWN, createBeat } from './beat.js';
-import { BeatBoard, BeatPhone, BeatPlay, BeatSeat, BeatSetup } from './beat.jsx';
+import { BeatBoard, BeatPhone, BeatPlay, BeatSeat, BeatSetup, act } from './beat.jsx';
 import { CodeButton, Cue, JoinForm, Solution, useCards, yearStyle } from './shared.jsx';
 import { loadDeck, newDeck, saveDeck } from './deck.js';
 import {
@@ -1554,7 +1554,7 @@ function Seat({ initial, onPlayer, onHost, onBack }) {
   );
 }
 
-function Phone({ initial, player: me, onBack, onSwitch }) {
+function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
   const [party, endParty] = useCelebration(game.winner);
   const { songs, years, lookup } = useCards(game.sku);
@@ -1574,7 +1574,7 @@ function Phone({ initial, player: me, onBack, onSwitch }) {
     setError(null);
     window.scrollTo(0, 0);
   }, [round, game.revealed]);
-  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, onBack, onSwitch }} player={me} />;
+  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onBack, onSwitch }} player={me} />;
   if (!bingo)
     return (
       <main className="picker">
@@ -1812,6 +1812,18 @@ function Speel() {
     play(true, { invite: !code });
   }
 
+  /** Match my Beat zonder gedeeld toestel: ook wie het spel start, speelt mee op zijn telefoon. */
+  async function beginPhones(fresh, code) {
+    let game;
+    if (code) {
+      await act(code, () => ({ ...fresh, code }));
+      keep(null); // dit toestel was de spelleider en wordt nu een speler
+      game = await api.getGame(code);
+    } else game = await api.newGame(fresh);
+    if (game.state.sku !== OWN) saveDeck(game.state.sku, { ...fresh.deck, pos: Math.min(fresh.deck.pos + 10, fresh.deck.order.length) }); // volgende keer andere nummers
+    go({ name: 'seat', code: game.code }, { initial: game, invite: true });
+  }
+
   async function startBeat(sku, options, code) {
     try {
       let deck = { order: [OWN], pos: 0 };
@@ -1821,7 +1833,9 @@ function Speel() {
         deck = loadDeck(sku, numbers);
         if (deck.pos >= deck.order.length) deck = newDeck(numbers);
       }
-      await begin(createBeat({ sku, deck, ...options }), code);
+      const fresh = createBeat({ sku, deck, ...options });
+      if (options.lead) return await beginPhones(fresh, code);
+      await begin(fresh, code);
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);
     }
@@ -1855,10 +1869,10 @@ function Speel() {
     play(true);
   }
 
-  async function join(code, as, player) {
+  async function join(code, as, player, invite) {
     const r = await api.getGame(code);
     if ((as === 'play' || as === 'phone') && ['bingo', 'beat'].includes(r.state.mode) && !(as === 'play' && game?.code === r.code)) {
-      if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r });
+      if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r, invite });
       return go({ name: 'seat', code: r.code }, { initial: r });
     }
     if (as === 'edit') {
@@ -1906,12 +1920,12 @@ function Speel() {
     return (
       <SeatView
         initial={view.initial}
-        onPlayer={(player) => join(view.code, 'phone', player).catch((e) => alert(e.message))}
+        onPlayer={(player) => join(view.code, 'phone', player, view.invite).catch((e) => alert(e.message))}
         onHost={() => join(view.code, 'host').catch((e) => alert(e.message))}
         onBack={toHome}
       />
     );
-  if (view.name === 'phone') return <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} onBack={toHome} onSwitch={() => join(view.code, 'phone').catch(toHome)} />;
+  if (view.name === 'phone') return <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} invite={view.invite} onBack={toHome} onSwitch={() => join(view.code, 'phone').catch(toHome)} />;
   if (view.name === 'setup')
     return <Setup sku={view.sku} hasGame={!!game && game.winner === null} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
   if (view.name === 'free') return <Free sku={view.sku} onBack={() => toPicker()} />;

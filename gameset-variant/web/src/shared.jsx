@@ -98,23 +98,37 @@ function Clip({ song, onPlay }) {
   );
 }
 
-const SOUND = 'hitster.speel.geluid'; // 'qr' of 'clip', per toestel
-function savedSound() {
-  try {
-    return localStorage.getItem(SOUND) === 'clip' ? 'clip' : 'qr';
-  } catch {
-    return 'qr';
-  }
+/** Kleine knop om het fragment te stoppen of te hervatten als de kaart niet in beeld is. */
+export function ClipButton({ song }) {
+  const { status, toggle } = useClip(song.spotifyId);
+  if (!['ready', 'playing'].includes(status)) return null;
+  return (
+    <button type="button" className="secondary" onClick={toggle}>
+      {status === 'playing' ? '❚❚ Stop de muziek' : '▶ Speel de muziek'}
+    </button>
+  );
 }
 
+const SOUND = 'hitster.speel.geluid'; // 'qr' of 'clip', per toestel
+const PHONE_SOUND = 'hitster.speel.geluid.telefoon'; // idem voor de jury op een telefoon
+function savedSound(phone) {
+  const standard = phone ? 'clip' : 'qr'; // je eigen telefoon kun je niet scannen
+  try {
+    return localStorage.getItem(phone ? PHONE_SOUND : SOUND) || standard;
+  } catch {
+    return standard;
+  }
+}
+export const usesClip = (phone) => savedSound(phone) === 'clip';
+
 /** Zo hoor je het nummer: QR-code scannen, of een fragment in de browser. */
-export function Cue({ song, onPlay }) {
-  const [sound, setSound] = useState(savedSound);
+export function Cue({ song, onPlay, phone = false }) {
+  const [sound, setSound] = useState(() => savedSound(phone));
   function choose(v) {
     setSound(v);
     if (v === 'qr') stopClip();
     try {
-      localStorage.setItem(SOUND, v);
+      localStorage.setItem(phone ? PHONE_SOUND : SOUND, v);
     } catch {
       /* opslag geblokkeerd: alleen voor nu */
     }
