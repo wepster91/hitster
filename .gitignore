@@ -3,6 +3,7 @@ dist/
 server/public/
 .env
 server/data/
+_opruimen/
 android-sleutel/
 *.p12
 KEYSTORE_*.txt

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set PORT=3001
 set "ADRES=http://localhost:%PORT%"
 
@@ -10,7 +10,7 @@ if not exist "server\node_modules" goto :eerst
 curl.exe -s -f "%ADRES%/api/health" >nul
 if not errorlevel 1 goto :open
 
-start "Hitster-server" /min /d "%~dp0server" node src\index.js
+start "Hitster-server" /min /d "%~dp0..\server" node src\index.js
 set /a POGING=0
 :wacht
 curl.exe -s -f "%ADRES%/api/health" >nul

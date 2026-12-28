@@ -1,7 +1,7 @@
 @echo off
 setlocal
 title Editie toevoegen
-cd /d "%~dp0server"
+cd /d "%~dp0..\server"
 if not exist node_modules (
   echo Start eerst een keer start-windows.bat.
   pause

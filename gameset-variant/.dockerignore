@@ -6,3 +6,5 @@ server/test
 .git
 *.md
 .env
+scripts
+documenten

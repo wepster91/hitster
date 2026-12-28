@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Installeert of vernieuwt de Hitster gameset-app op deze Linux-server.
 # Met Docker Compose als dat er is, anders als systemd-service met Node.js.
-# Andere poort: PORT=3002 bash install-linux.sh
+# Andere poort: PORT=3002 bash scripts/install-linux.sh
 set -euo pipefail
-cd "$(dirname "$(readlink -f "$0")")"
+cd "$(dirname "$(readlink -f "$0")")/.."
 APP=$PWD
 PORT=${PORT:-3001}
 NAME=hitster-gameset
@@ -19,7 +19,7 @@ SUDO=sudo
 [ -z "$SUDO" ] || command -v sudo >/dev/null || die "sudo ontbreekt. Log in als root en probeer het opnieuw."
 
 port_free() { ! (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; }
-port_taken() { die "poort $PORT is al in gebruik. Kies een andere: PORT=3002 bash $APP/install-linux.sh"; }
+port_taken() { die "poort $PORT is al in gebruik. Kies een andere: PORT=3002 bash $APP/scripts/install-linux.sh"; }
 
 if command -v docker >/dev/null && docker compose version >/dev/null 2>&1; then
   say "Docker gevonden: container bouwen en starten"
