@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { catchMic, createGame, judgeTask } from '../src/game.js';
-import { micAnswer, micCheck, micOpen, micRound, micVotes } from '../src/mic.js';
+import { catchMic, createGame, dealStart, judgeTask } from '../src/game.js';
+import { micAnswer, micCheck, micOpen, micRound, micVotes, placeFromPhone } from '../src/mic.js';
 
 const start = () => createGame({ sku: 'aaaa0078', mode: 'mic', goal: 8, names: ['A', 'B', 'C'], deck: { order: [1, 2, 3], pos: 0 }, micType: 'real' });
 const song = { name: 'Vogue - Remastered', artist: 'Madonna', artists: ['Madonna'], artistType: 'solo' };
@@ -34,4 +34,18 @@ test('bij zingen stemmen alleen de andere teams', () => {
   assert.deepEqual(micVotes(g, sent), { yes: [1], no: [2] });
   assert.deepEqual(micVotes(g, { 1: { round: 'oud', value: 'yes' } }), { yes: [], no: [] });
   assert.equal(micAnswer(g, sent), null);
+});
+
+test('kaart leggen vanaf de telefoon kan één keer en alleen in de eigen beurt', () => {
+  const cards = [1970, 1980, 1990].map((year, i) => ({ n: 10 + i, year, artist: 'x', name: 'y' }));
+  const deck = { order: [1, 2, 3], pos: 0 };
+  const open = catchMic(dealStart(start(), cards, deck), 1, 'pink');
+  const round = micRound(open);
+  assert.equal(placeFromPhone(open, round, 1, 1985), open); // antwoord nog niet goedgekeurd
+  const g = judgeTask(open, true);
+  assert.equal(placeFromPhone(g, 'oud', 1, 1985), g);
+  assert.equal(placeFromPhone(g, round, 1, 1985).solver, 1);
+  const wrong = placeFromPhone(g, round, 0, 1985);
+  assert.deepEqual([wrong.solver, wrong.misplaced], [null, { player: 1, slot: 0 }]);
+  assert.equal(placeFromPhone(wrong, round, 1, 1985), wrong); // geen tweede kans
 });

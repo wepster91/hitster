@@ -4,7 +4,8 @@ import { api } from './api.js';
 import { MIC_COLORS, activePlayer, scoreOf } from './game.js';
 import { showAnswer } from './bingo.js';
 import { AnswerForm } from './bingo.jsx';
-import { micCheck, micOpen, micQuestion, micRound, micVotes } from './mic.js';
+import { act } from './beat.jsx';
+import { micCheck, micOpen, micQuestion, micRound, micVotes, placeFromPhone } from './mic.js';
 import { CodeButton, Solution } from './shared.jsx';
 import { InfoButton } from './rules.jsx';
 import { Celebration } from './fireworks.jsx';
@@ -53,7 +54,8 @@ export function MicInbox({ game, answer, votes, song }) {
   );
 }
 
-export function MicPhone({ game, sent, status, party, endParty, songs, years, lookup, player: me, onBack, onSwitch, children }) {
+export function MicPhone({ game, sent, status, party, endParty, songs, years, lookup, player: me, onBack, onSwitch, PlaceCard, children }) {
+  const [slot, setSlot] = useState(null);
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -63,16 +65,18 @@ export function MicPhone({ game, sent, status, party, endParty, songs, years, lo
   const active = activePlayer(game);
   const mine = game.winner === null && !!game.mic && active === me;
   const name = game.players[active].name;
+  const placing = mine && game.placing && !game.revealed;
   const question = open ? micQuestion(game) : null;
   const value = open && sent[me]?.round === round ? sent[me].value : null;
   const color = open ? MIC_COLORS[game.mic.color] : null;
   const song = game.winner === null && (game.placing || game.revealed) ? songs?.get(game.deck.order[game.deck.pos]) : null;
   const year = song ? years[song.spotifyId] : undefined;
   useEffect(() => {
-    if (song && game.revealed) lookup(song);
-  }, [song, game.revealed]);
+    if (song && (game.revealed || placing)) lookup(song);
+  }, [song, game.revealed, placing]);
   useEffect(() => {
     setEdit(false);
+    setSlot(null);
     setError(null);
     window.scrollTo(0, 0);
   }, [round, game.placing, game.revealed]);
@@ -90,11 +94,24 @@ export function MicPhone({ game, sent, status, party, endParty, songs, years, lo
     setBusy(false);
   }
 
+  async function place() {
+    setBusy(true);
+    setError(null);
+    try {
+      const y = await lookup(song);
+      if (Number.isFinite(y)) await act(game.code, (g) => placeFromPhone(g, micRound(game), slot, y));
+      else setError('Van dit nummer is geen jaartal gevonden. Vraag de spelleider om een andere kaart.');
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  }
+
   let title;
   if (game.winner !== null) title = `${game.players[game.winner].name} wint!`;
   else if (game.revealed) title = game.solver === null ? (game.misplaced ? 'Helaas, verkeerd gelegd' : 'Niemand had het goed') : game.solver === me ? 'De kaart is voor jullie!' : `De kaart is voor ${game.players[game.solver].name}`;
   else if (!game.mic) title = 'Herken je het nummer? Vang de microfoon!';
-  else if (game.placing) title = mine ? 'Goed! Leg de kaart bij de spelleider' : `${name} mag de kaart leggen`;
+  else if (game.placing) title = mine ? 'Goed! Leg de kaart in jullie tijdlijn' : `${name} mag de kaart leggen`;
   else title = mine ? (game.tries.length ? 'Nu mogen jullie het proberen' : 'Jullie hebben de microfoon!') : game.tries.length ? `${name} mag het nu proberen` : `${name} heeft de microfoon`;
   const votes = micVotes(game, sent);
 
@@ -156,8 +173,15 @@ export function MicPhone({ game, sent, status, party, endParty, songs, years, lo
           </section>
         )}
         {song && <Solution song={song} year={year} hideYear={!game.revealed} />}
-        {children}
+        {placing ? <PlaceCard cards={player.timeline} slot={slot} onPlace={setSlot} /> : children}
       </div>
+      {placing && (
+        <footer>
+          <button type="button" className="primary" disabled={slot === null || busy || !song} onClick={place}>
+            {busy ? 'Bezig…' : slot === null ? 'Leg eerst je kaartje neer' : 'Klaar, de kaart ligt'}
+          </button>
+        </footer>
+      )}
     </main>
   );
 }

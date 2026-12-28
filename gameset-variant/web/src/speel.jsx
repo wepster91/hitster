@@ -1376,6 +1376,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                 </small>
               )}
               {classic && !betting && player.tokens < MAX_TOKENS && <small className="era-line">Noem ook titel en artiest voor een extra token</small>}
+              {mic && game.placing && <small className="era-line">Op de eigen telefoon of hier</small>}
               {game.duel && <small className="era-line">Beslissingsronde: {names(game, game.duel)}</small>}
               {tried.length > 0 && !game.placing && <small>{nameList} had{tried.length > 1 ? 'den' : ''} het fout</small>}
             </h1>
@@ -1630,7 +1631,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
   if (game.mode === 'mic' && player)
     return (
-      <MicPhone {...{ game, sent, status, party, endParty, songs, years, lookup, onSwitch }} onBack={leave} player={me}>
+      <MicPhone {...{ game, sent, status, party, endParty, songs, years, lookup, onSwitch, PlaceCard }} onBack={leave} player={me}>
         <section className="mic-own">
           <h2>
             Jullie tijdlijn: {scoreOf(game, player)}

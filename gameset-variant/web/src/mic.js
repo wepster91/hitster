@@ -1,7 +1,7 @@
 // Flying Mic met eigen telefoons: het team met de microfoon typt zijn antwoord,
 // en bij zingen of neuriën stemmen de andere teams of het goed was.
 // De spelleider houdt altijd het laatste woord.
-import { MIC_COLORS, activePlayer } from './game.js';
+import { MIC_COLORS, activePlayer, placeMicCard } from './game.js';
 import { checkAnswer } from './bingo.js';
 
 const QUESTIONS = { pink: 'title', blue: 'artist', green: 'solo' };
@@ -11,6 +11,10 @@ export const micOpen = (g) => g.mode === 'mic' && !!g.mic && !g.placing && !g.re
 
 /** Kenmerk van deze beurt: bij het volgende team telt een oud antwoord niet meer. */
 export const micRound = (g) => `mic-${g.deck.order[g.deck.pos]}-${g.mic.color}-${activePlayer(g)}`;
+
+/** Kaart leggen vanaf de telefoon van het team; alleen als datzelfde team nog aan zet is met deze kaart. */
+export const placeFromPhone = (g, round, slot, year) =>
+  g.mode === 'mic' && g.mic && g.placing && !g.revealed && g.winner === null && micRound(g) === round ? placeMicCard({ ...g, slot }, year) : g;
 
 /** De vraag zoals het invulveld van Bingo hem kent; null bij zingen of neuriën. */
 export const micQuestion = (g) => (QUESTIONS[g.mic.color] ? { key: QUESTIONS[g.mic.color], cat: { name: g.mic.color === 'pink' ? 'Titel' : 'Artiest of groep', css: MIC_COLORS[g.mic.color].css } } : null);

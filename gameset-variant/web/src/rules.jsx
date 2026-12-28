@@ -54,7 +54,7 @@ const RULES = {
           'Herkent iemand het nummer? Gooi dan de microfoon. Bij de virtuele kiest de app een team en een kleur; bij de echte geven jullie zelf aan wie hem ving en welke kleur hij kreeg.',
           'Dat team doet de opdracht van de kleur, hardop of op de eigen telefoon. De spelleider ziet het antwoord en beslist. Twijfel je? Houd Antwoord bekijken ingedrukt.',
           'Opdracht fout? Dan mag het volgende team dezelfde opdracht proberen.',
-          'Opdracht goed? Dan zien jullie de titel en artiest, en mag het team de kaart leggen. ' + TIMELINE,
+          'Opdracht goed? Dan zien jullie de titel en artiest, en mag het team de kaart leggen, op de eigen telefoon of bij de spelleider. ' + TIMELINE,
           'Ligt de kaart verkeerd, dan is hij weg. Er is geen tweede kans.',
         ],
       ],
