@@ -617,3 +617,17 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .leave .primary, .leave .secondary { min-height: 52px; }
 .danger { border-color: #ff8080; color: #ff8080; }
 .end-link { display: block; margin: 2px 0 0 auto; text-decoration: underline; }
+
+.play.phone.bingo footer { width: 100%; grid-auto-flow: row; grid-template-columns: 1fr; }
+.play.phone.bingo .cue .face { width: min(100%, 200px); min-width: 0; }
+.play.phone.bingo .disco { width: min(46vw, 200px); }
+.play.phone.bingo .solution { width: 100%; aspect-ratio: auto; padding: 16px; gap: 6px; }
+.play.phone.bingo .solution .year { font-size: 52px; }
+/* Wie de muziek speelt, vult ook zelf een antwoord in: speler klein ernaast, zodat alles in beeld past. */
+.play.phone.bingo .cue:has(.clip) { grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 14px; }
+.play.phone.bingo .cue .clip { width: 124px; padding: 8px; gap: 4px; }
+.play.phone.bingo .cue .clip a { font-size: 10px; }
+.play.phone.bingo .cue .clip p { font-size: 11px; line-height: 1.2; }
+.play.phone.bingo .cue:has(.clip) .cue-pick { grid-template-columns: 1fr; width: 100%; }
+.play.phone.bingo.leading .task { padding: 10px 14px; }
+.play.phone.bingo.leading .task strong { font-size: 18px; }

@@ -7,9 +7,11 @@ import { stopClip } from './clip.js';
 import { parseSongsJson } from './gameset.js';
 import { OWN, createBeat } from './beat.js';
 import { BeatBoard, BeatPhone, BeatPlay, BeatSeat, BeatSetup, act } from './beat.jsx';
-import { CodeButton, Cue, Ended, JoinForm, LeaveDialog, Solution, useCards, yearStyle } from './shared.jsx';
+import { takesPart } from './seats.js';
+import { ClipButton, CodeButton, Cue, Ended, HowToPlay, JoinForm, LeaveDialog, Share, usesClip, Solution, useCards, yearStyle } from './shared.jsx';
 import { loadDeck, newDeck, saveDeck } from './deck.js';
 import {
+  againBingo,
   ERAS,
   MAX_PLAYERS,
   MAX_TEAMS,
@@ -48,7 +50,7 @@ import {
   usesTimeline,
   withNext,
 } from './game.js';
-import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, spin, startClock } from './bingo.js';
+import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, skipSpinner, spin, startClock } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall } from './bingo.jsx';
 import { Editor } from './edit.jsx';
 import { InfoButton } from './rules.jsx';
@@ -242,7 +244,9 @@ function Setup({ sku, hasGame, onBack, onStart }) {
   const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, mic: 8, generations: 10, ...last.goals, bingo: 1 });
   const [micType, setMicType] = useState(last.micType || 'virtual');
   const [level, setLevel] = useState(LEVELS[last.level] ? last.level : 'easy');
+  const [lead, setLead] = useState(last.lead !== false);
   const isBingo = mode === 'bingo';
+  const phones = isBingo && lead;
   const isMic = mode === 'mic';
   const isEras = mode === 'generations';
   const isTeams = usesTeams(mode);
@@ -269,9 +273,9 @@ function Setup({ sku, hasGame, onBack, onStart }) {
 
   function start(e) {
     e.preventDefault();
-    if (mode !== 'free' && hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
-    save(SETUP, { mode, names: people, teams, goals, micType, level, eras: isEras ? eras : chosen });
-    onStart({ mode, names, goal, micType, eras, level });
+    if (mode !== 'free' && !phones && hasGame && !confirm('Je hebt nog een lopend spel. Een nieuw spel starten?')) return;
+    save(SETUP, { mode, names: people, teams, goals, micType, level, lead, eras: isEras ? eras : chosen });
+    onStart({ mode, names, goal, micType, eras, level, lead: phones });
   }
 
   return (
@@ -314,6 +318,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                 </p>
               </fieldset>
             )}
+            {isBingo && <HowToPlay lead={lead} onChange={setLead} leader="Wie aan de discobal draait" />}
             {isBingo && (
               <fieldset>
                 <legend>Hoe moeilijk?</legend>
@@ -325,11 +330,12 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                   ))}
                 </div>
                 <BingoLegend level={level} />
-                <p className="muted small">Iedereen vult zijn antwoord in op zijn eigen telefoon of op dit toestel; de app kijkt het na. Op papier kan ook. Wie als eerste een volle rij, kolom of diagonaal heeft, wint.</p>
+                <p className="muted small">{lead ? 'Iedereen vult zijn antwoord in op zijn eigen telefoon; de app kijkt het na.' : 'Iedereen vult zijn antwoord in op zijn eigen telefoon of op dit toestel; de app kijkt het na. Op papier kan ook.'} Wie als eerste een volle rij, kolom of diagonaal heeft, wint.</p>
               </fieldset>
             )}
             <fieldset>
               <legend>{isTeams ? 'Teams' : 'Spelers'}</legend>
+              {phones && <p className="muted small">Namen mag je leeg laten: iedereen vult na het scannen zijn eigen naam in.</p>}
               {isEras && !stock && <p className="muted small">Kaarten per tijdperk tellen…</p>}
               {isEras && stock && (
                 <ul className="eras">
@@ -922,7 +928,7 @@ function Board({ initial, onBack }) {
           </div>
         )}
         <ol className={`board-players ${bingo ? 'cards' : ''}`}>
-          {game.players.map((p, i) => (
+          {game.players.map((p, i) => takesPart(game, p) && (
             <li key={i} className={game.winner === i || (game.revealed && (bingo ? i in game.right : i === to)) ? 'got' : game.winner === null && !game.revealed && !waiting && i === active ? 'on' : ''}>
               <div>
                 <span>
@@ -1583,7 +1589,27 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const bingo = game.mode === 'bingo' && !!player;
   const cat = bingo && game.winner === null && game.cat ? catsOf(game)[game.cat] : null;
   const round = cat ? roundOf(game) : null;
-  const song = cat && game.revealed ? songs?.get(game.deck.order[game.deck.pos]) : null;
+  const current = bingo && game.winner === null ? songs?.get(game.deck.order[game.deck.pos]) : null;
+  const song = cat && game.revealed ? current : null;
+  // Met game.lead bedient wie aan de beurt is de ronde vanaf zijn eigen telefoon.
+  const leading = bingo && !!game.lead && game.turn === me && game.winner === null;
+  const [sharing, setSharing] = useState(!!invite && initial.state.mode === 'bingo');
+  const [flying, setFlying] = useState(false);
+  const flight = useRef(0);
+  useEffect(() => {
+    if (leading && current) lookup(current);
+  }, [leading, current]);
+  useEffect(() => {
+    if (!bingo) return undefined;
+    clearTimeout(flight.current);
+    setFlying(false);
+    if (!leading) stopClip();
+    return undefined;
+  }, [leading, bingo]);
+  useEffect(() => () => {
+    clearTimeout(flight.current);
+    stopClip();
+  }, []);
   useEffect(() => {
     if (song) lookup(song);
   }, [song]);
@@ -1605,28 +1631,66 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
         </button>
       </main>
     );
-  const mine = cat ? answersOf(game, sent)[me] : null;
-  const joins = answering(game).includes(me);
-  async function send(value) {
+  const answers = cat ? answersOf(game, sent) : {};
+  const mine = answers[me] ?? null;
+  const list = answering(game);
+  const joins = list.includes(me);
+  const waiting = list.filter((i) => !(i in answers)).map((i) => game.players[i].name);
+  const spinner = game.players[game.turn].name;
+  const noYear = !!cat?.year && !game.revealed && !!current && years[current.spotifyId] === null;
+  const outcome = cat && game.revealed ? scoreRound(game) : null;
+  const numbers = songs ? [...songs.keys()] : [];
+  async function run(work) {
     setBusy(true);
     setError(null);
     try {
-      await api.answer(game.code, { player: me, round, value });
-      setEdit(false);
+      await work();
     } catch (e) {
       setError(e.message);
     }
     setBusy(false);
   }
+  const send = (value) =>
+    run(async () => {
+      await api.answer(game.code, { player: me, round, value });
+      setEdit(false);
+    });
+  /** Het spel bedienen vanaf deze telefoon; alleen als het nog op hetzelfde punt is. */
+  const change = (fn) => run(() => act(game.code, (g, sentNow) => (g.mode === 'bingo' && roundOf(g) === roundOf(game) && g.revealed === game.revealed && g.winner === game.winner ? fn(g, sentNow) : g)));
+  function toss() {
+    setFlying(true);
+    const key = spin(game);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    flight.current = setTimeout(
+      () => {
+        setFlying(false);
+        change((g) => (g.cat ? g : { ...g, cat: key }));
+      },
+      calm ? 600 : 2600,
+    );
+  }
+  const show = () =>
+    run(async () => {
+      const y = cat.year ? await lookup(current) : years[current.spotifyId];
+      if (cat.year && !Number.isFinite(y)) return; // dan verschijnt de knop voor een andere kaart
+      await act(game.code, (g, sentNow) => (g.mode === 'bingo' && g.cat && !g.revealed && roundOf(g) === round ? reveal(g, answersOf(g, sentNow), current, y) : g));
+    });
+  const finish = () => change((g) => (g.cat && g.revealed ? finishBingo(g, numbers) : g));
+  const form = cat && joins && !game.revealed && (!mine || edit) && (
+    <AnswerForm key={round} catKey={game.cat} cat={cat} initial={mine || ''} button={busy ? 'Bezig…' : 'Verstuur'} label="Jouw antwoord" onSend={send} busy={busy} />
+  );
   return (
-    <main className="play bingo phone">
+    <main className={`play bingo phone ${leading ? 'leading' : ''}`}>
       {party && game.winner !== null && <Celebration name={game.players[game.winner].name} detail={winnerDetail(game)} onClose={endParty} />}
+      {sharing && <Share code={game.code} players onClose={() => setSharing(false)} />}
       <header>
         <button type="button" className="link" onClick={leave}>
           ‹ Menu
         </button>
         <div>
-          <strong>{player.name}</strong>
+          <strong>
+            {player.name} <InfoButton mode="bingo" />
+          </strong>
           <CodeButton code={game.code} status={status} />
         </div>
         <button type="button" className="link" onClick={onSwitch}>
@@ -1640,22 +1704,37 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
             : !cat
               ? game.turn === me
                 ? 'Jij mag aan de discobal draaien'
-                : `${game.players[game.turn].name} draait aan de discobal`
+                : `${spinner} draait aan de discobal`
               : !game.revealed
                 ? joins
-                  ? 'Wat denk jij?'
+                  ? leading ? 'Speel het nummer af. Wat denk jij?' : 'Wat denk jij?'
                   : 'Beslissingsronde'
                 : !joins
                   ? 'Beslissingsronde'
                   : me in game.right
                     ? 'Goed!'
                     : 'Geen kruisje deze ronde'}
+          {game.lead && !leading && cat && !game.revealed && <small className="era-line">{spinner} speelt de muziek</small>}
           {game.duel && <small className="era-line">Beslissingsronde: {names(game, game.duel)}</small>}
         </h1>
+        {status === 'offline' && <div className="notice">Even geen verbinding. We proberen het vanzelf opnieuw.</div>}
+        {error && <div className="notice bad">{error}</div>}
+        {leading && !songs && <p className="notice">{cardError ? `De muziek laden lukt nog niet (${cardError}). We blijven het proberen.` : 'De muziek laden…'}</p>}
+        {game.lead && !cat && game.winner === null && (
+          <div className="stage">
+            <DiscoBall spinning={flying} />
+          </div>
+        )}
         {cat && <BingoTask cat={cat} answer={song && (Number.isFinite(years[song.spotifyId]) || !cat.year) ? answerText(game.cat, cat, song, years[song.spotifyId]) : undefined} />}
         {song && <Solution song={song} year={years[song.spotifyId]} />}
         {cat && !game.revealed && game.startedAt && <Countdown startedAt={game.startedAt} />}
-        {cat && joins && !game.revealed && (!mine || edit) && <AnswerForm key={round} catKey={game.cat} cat={cat} initial={mine || ''} button={busy ? 'Bezig…' : 'Verstuur'} label="Jouw antwoord" onSend={send} busy={busy} />}
+        {leading && cat && !game.revealed && current && !noYear && (
+          <div className="stage">
+            <Cue song={current} phone onPlay={() => change(startClock)} />
+          </div>
+        )}
+        {leading && noYear && <p className="notice">Van dit nummer is geen jaartal bekend. Neem een andere kaart.</p>}
+        {form}
         {cat && mine && !edit && (
           <p className="my-answer">
             Jouw antwoord: <strong>{showAnswer(game.cat, mine)}</strong>
@@ -1666,11 +1745,67 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
             )}
           </p>
         )}
-        {error && <div className="notice bad">{error}</div>}
+        {leading && cat && !game.revealed && <p className="beat-hint">{waiting.length ? `Nog geen antwoord van: ${waiting.join(', ')}` : '✓ Alle antwoorden zijn binnen'}</p>}
+        {leading && game.revealed && <BingoMarks game={game} setGame={(fn) => change(fn)} answers={answers} />}
         <div className="bingo-cards">
           <BingoCard game={game} player={player} chosen={game.right?.[me] ?? null} label="Jouw bingokaart" />
         </div>
+        {game.lead && !leading && game.winner === null && (
+          <button
+            type="button"
+            className="link beat-skip"
+            onClick={() => confirm(`Reageert ${spinner} niet? Dan gaat het spel verder met de volgende speler.`) && (game.revealed ? finish() : change(skipSpinner))}
+          >
+            {spinner} reageert niet?
+          </button>
+        )}
       </div>
+      {game.lead && (leading || game.winner !== null) && (
+        <footer>
+          {leading && !cat && (
+            <>
+              <button type="button" className="primary" disabled={flying || busy || !songs} onClick={toss}>
+                {flying ? 'De discobal draait…' : 'Draai aan de discobal'}
+              </button>
+              <button type="button" className="secondary" onClick={() => setSharing(true)}>
+                + Speler toevoegen
+              </button>
+            </>
+          )}
+          {leading && cat && !game.revealed && (
+            <>
+              {!noYear && (
+                <button type="button" className={game.startedAt || !waiting.length ? 'primary' : 'secondary'} disabled={busy || !current} onClick={show}>
+                  Toon antwoord
+                </button>
+              )}
+              <div className={noYear || game.startedAt ? '' : 'pair'}>
+                {!noYear && !game.startedAt && (
+                  <button type="button" className="secondary" disabled={busy} onClick={() => change(startClock)}>
+                    Start {SECONDS} seconden
+                  </button>
+                )}
+                <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={busy || !songs} onClick={() => change((g) => skipCard(g, numbers))}>
+                  Andere kaart
+                </button>
+              </div>
+            </>
+          )}
+          {leading && game.revealed && (
+            <>
+              <button type="button" className="primary" disabled={busy || !songs} onClick={finish}>
+                {outcome.winner !== null ? 'Naar de uitslag' : outcome.duel ? 'Beslissingsronde' : 'Volgende speler'}
+              </button>
+              {current && usesClip(true) && <ClipButton song={current} />}
+            </>
+          )}
+          {game.winner !== null && (
+            <button type="button" className="primary" disabled={busy} onClick={() => run(() => act(game.code, (g) => (g.mode === 'bingo' ? againBingo(g) : g)))}>
+              Nog een keer spelen
+            </button>
+          )}
+        </footer>
+      )}
     </main>
   );
 }
@@ -1840,7 +1975,7 @@ function Speel() {
   const toPicker = (kind = 'hitster') => go({ name: 'picker', kind });
   const play = (host = false, once) => go({ name: 'play', id: Date.now(), host }, once);
 
-  async function start(sku, { mode, names, goal, micType, eras, level }, code) {
+  async function start(sku, { mode, names, goal, micType, eras, level, lead }, code) {
     if (mode === 'free') return go({ name: 'free', sku });
     try {
       const { cards, years } = await api.gameset(sku);
@@ -1848,7 +1983,8 @@ function Speel() {
       const numbers = songs.map((s) => s.cardNumber);
       let deck = loadDeck(sku, numbers);
       if (deck.pos >= deck.order.length) deck = newDeck(numbers);
-      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType, level });
+      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType, level, lead });
+      if (lead) return await beginPhones(fresh, code);
       await begin(fresh, code);
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);
@@ -1864,7 +2000,7 @@ function Speel() {
     play(true, { invite: !code });
   }
 
-  /** Match my Beat zonder gedeeld toestel: ook wie het spel start, speelt mee op zijn telefoon. */
+  /** Bingo of Match my Beat zonder gedeeld toestel: ook wie het spel start, speelt mee op zijn telefoon. */
   async function beginPhones(fresh, code) {
     let game;
     if (code) {
@@ -1872,7 +2008,7 @@ function Speel() {
       keep(null); // dit toestel was de spelleider en wordt nu een speler
       game = await api.getGame(code);
     } else game = await api.newGame(fresh);
-    if (game.state.sku !== OWN) saveDeck(game.state.sku, { ...fresh.deck, pos: Math.min(fresh.deck.pos + 10, fresh.deck.order.length) }); // volgende keer andere nummers
+    if (game.state.sku !== OWN) saveDeck(game.state.sku, { ...fresh.deck, pos: Math.min(fresh.deck.pos + 15, fresh.deck.order.length) }); // volgende keer andere nummers
     go({ name: 'seat', code: game.code }, { initial: game, invite: true });
   }
 
@@ -2001,7 +2137,7 @@ function Speel() {
         }}
       />
     );
-  const SeatView = view.initial?.state.mode === 'beat' ? BeatSeat : Seat;
+  const SeatView = view.initial?.state.mode === 'beat' || view.initial?.state.lead ? BeatSeat : Seat;
   if (view.name === 'seat')
     return (
       <SeatView
@@ -2014,7 +2150,7 @@ function Speel() {
   if (view.name === 'phone')
     return (
       <>
-        <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} invite={view.invite} onBack={(g) => leave(g, g.mode === 'beat' && g.lead)} onSwitch={() => join(view.code, 'phone').catch(toHome)} />
+        <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} invite={view.invite} onBack={(g) => leave(g, !!g.lead)} onSwitch={() => join(view.code, 'phone').catch(toHome)} />
         {dialog}
       </>
     );

@@ -1,6 +1,7 @@
 // Schermen van Match my Beat: instellen, spelen, op je eigen telefoon en het scorebord.
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
+import { joinBingo } from './bingo.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
 import { MIN_BEAT, OWN, again, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards, skipJury } from './beat.js';
 import { saveDeck } from './deck.js';
@@ -10,7 +11,7 @@ import { Celebration, useCelebration } from './fireworks.jsx';
 import { MAX_PLAYERS, MODES, wasEnded } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { stopClip } from './clip.js';
-import { ClipButton, CodeButton, Cue, Ended, Share, Solution, useCards, usesClip } from './shared.jsx';
+import { ClipButton, CodeButton, Cue, Ended, HowToPlay, Share, Solution, useCards, usesClip } from './shared.jsx';
 import { useSync } from './sync.js';
 
 const winText = (g) => `Gewonnen rondes: ${g.players[g.winner].score}`;
@@ -164,23 +165,7 @@ export function BeatSetup({ sku, names: last, hasGame, saved, onSave, onBack, on
           {MODES.beat.name} <InfoButton mode="beat" />
         </h1>
         <p className="muted beat-music">Muziek: {editionName(sku)}</p>
-        <fieldset>
-          <legend>Hoe spelen jullie?</legend>
-          <label className={`option ${lead ? 'on' : ''}`}>
-            <input type="radio" name="lead" checked={lead} onChange={() => setLead(true)} />
-            <span>
-              <strong>Iedereen op zijn eigen telefoon</strong>
-              <small>Geen extra toestel nodig. De jury speelt de muziek af en bedient de ronde.</small>
-            </span>
-          </label>
-          <label className={`option ${lead ? '' : 'on'}`}>
-            <input type="radio" name="lead" checked={!lead} onChange={() => setLead(false)} />
-            <span>
-              <strong>Met een gedeeld toestel</strong>
-              <small>Een tablet of laptop op tafel speelt de muziek. Meedoen zonder telefoon kan ook.</small>
-            </span>
-          </label>
-        </fieldset>
+        <HowToPlay lead={lead} onChange={setLead} leader="De jury" />
         <fieldset>
           <legend>Spelers (minstens {MIN_BEAT})</legend>
           {lead && <p className="muted small">Namen mag je leeg laten: iedereen vult na het scannen zijn eigen naam in.</p>}
@@ -246,7 +231,7 @@ export async function act(code, change) {
 async function claim(code, name, seat) {
   let player;
   await act(code, (state) => {
-    const [next, i] = joinBeat(state, name, seat);
+    const [next, i] = (state.mode === 'bingo' ? joinBingo : joinBeat)(state, name, seat);
     player = i;
     return next;
   });
@@ -293,7 +278,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
   return (
     <main className="picker">
       <h1>Wie ben jij?</h1>
-      <p className="muted">Je ziet dan je eigen kaartjes op deze telefoon.</p>
+      <p className="muted">Je ziet dan je eigen {initial.state.mode === 'bingo' ? 'bingokaart' : 'kaartjes'} op deze telefoon.</p>
       <div className="bingo-names seats">
         {players.map((p, i) => !isFree(p) && (
           <button key={i} type="button" onClick={() => onPlayer(i)}>

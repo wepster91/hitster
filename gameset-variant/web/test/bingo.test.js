@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS, LINES, answerText, answersOf, bestCell, checkAnswer, reveal, roundOf, validAnswer, chooseErase, dealCards, lineOf, scoreRound, startClock, toggleExact, toggleRight } from '../src/bingo.js';
-import { createGame, finishBingo, scoreOf, skipCard } from '../src/game.js';
+import { LEVELS, LINES, answering, joinBingo, skipSpinner, answerText, answersOf, bestCell, checkAnswer, reveal, roundOf, validAnswer, chooseErase, dealCards, lineOf, scoreRound, startClock, toggleExact, toggleRight } from '../src/bingo.js';
+import { againBingo, createGame, finishBingo, scoreOf, skipCard } from '../src/game.js';
 
 const nrs = ['1', '2', '3', '4'];
 const make = (names = ['A', 'B', 'C']) => createGame({ sku: 'aaaa0001', mode: 'bingo', goal: 1, names, deck: { order: nrs, pos: 0 }, level: 'easy' });
@@ -99,4 +99,23 @@ test('klok: start één keer, en alleen bij een open vraag', () => {
   assert.ok(on.startedAt > 0);
   assert.equal(startClock(on), on);
   for (const no of [{ cat: null }, { revealed: true }, { winner: 0 }]) assert.equal(startClock({ ...g, ...no }).startedAt, null);
+});
+
+test('zonder gedeeld toestel: vrije plekken doen niet mee, nieuwe speler krijgt een eigen kaart', () => {
+  let g = createGame({ sku: 'aaaa0001', mode: 'bingo', goal: 1, names: ['', '', ''], deck: { order: nrs, pos: 0 }, level: 'easy', lead: true });
+  assert.deepEqual(answering(g), []);
+  [g] = joinBingo(g, 'Bram', 1);
+  assert.deepEqual([g.turn, answering(g)], [1, [1]]);
+  let seat;
+  [g, seat] = joinBingo(g, 'Anna');
+  assert.deepEqual([seat, answering(g), g.players[3].card.length, new Set(g.players.map((p) => p.card.join())).size], [3, [1, 3], 25, 4]);
+  assert.throws(() => joinBingo(g, 'Speler 9'), /eigen naam/);
+  const over = skipSpinner({ ...g, cat: 'solo', startedAt: 5 });
+  assert.deepEqual([over.turn, over.cat, over.startedAt], [3, null, null]);
+  g = finishBingo({ ...g, cat: 'solo', revealed: true }, nrs);
+  assert.equal(g.turn, 3);
+  assert.equal(finishBingo({ ...g, cat: 'solo', revealed: true }, nrs).turn, 1);
+  assert.equal(againBingo(g), g);
+  const n = againBingo({ ...g, winner: 1, code: 'BBBB' });
+  assert.deepEqual([n.code, n.lead, n.winner, n.players.map((p) => p.name), n.players.every((p) => !p.crosses.length)], ['BBBB', true, null, ['Speler 1', 'Bram', 'Speler 3', 'Anna'], true]);
 });

@@ -83,15 +83,15 @@ const RULES = {
   bingo: {
     goal: 'Heb als eerste een volle rij, kolom of diagonaal op je bingokaart.',
     parts: [
-      ['Voorbereiding', ['Kies Beginner of Expert. Iedereen krijgt een eigen bingokaart met 25 vakjes in vijf kleuren.', 'Op je eigen telefoon meedoen? Scan de QR-code achter de spelcode, kies Meespelen en tik op je naam.']],
+      ['Voorbereiding', ['Kies Beginner of Expert. Iedereen krijgt een eigen bingokaart met 25 vakjes in vijf kleuren.', 'Iedereen op zijn eigen telefoon: je hebt geen extra toestel nodig. Wie aan de discobal draait, speelt de muziek af en bedient die ronde, en vult zelf ook een antwoord in.', 'Met een gedeeld toestel: een tablet of laptop op tafel bedient het spel. Meedoen op je eigen telefoon, op dat toestel of op papier kan allebei.', 'Scan na Start de QR-code om mee te doen, kies Meespelen en tik op je naam. Sta je er niet bij, dan voeg je jezelf toe.']],
       [
         'Zo gaat een ronde',
         [
           'De speler aan de beurt draait aan de discobal. De kleur bepaalt de vraag.',
           'Speel het fragment af: de klok van 25 seconden start dan vanzelf. Scan je de QR-code, start de klok dan zelf met de knop.',
           'Iedereen antwoordt tegelijk: op zijn eigen telefoon, op het toestel van de spelleider of op papier.',
-          'Tik op Toon antwoord. De app kijkt de ingevulde antwoorden na; de spelleider kan dat aanpassen.',
-          'Had je het goed, dan krijg je een kruisje in een vakje van die kleur. De spelleider kan een ander vakje kiezen.',
+          'Tik op Toon antwoord. De app kijkt de ingevulde antwoorden na; wie het spel bedient, kan dat aanpassen.',
+          'Had je het goed, dan krijg je een kruisje in een vakje van die kleur. Wie het spel bedient, kan een ander vakje kiezen.',
         ],
       ],
       ['Vragen voor Beginner', ['Is het een soloartiest of een groep?', 'Is het nummer van vóór 2000?', 'Uit welk decennium komt het?', 'Uit welk jaar komt het? Je mag er 4 jaar naast zitten.', 'Uit welk jaar komt het? Je mag er 2 jaar naast zitten.', 'Raad je bij een van de laatste twee precies het goede jaar, dan mag je ook een kruisje van een ander wissen.']],

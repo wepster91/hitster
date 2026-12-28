@@ -146,6 +146,29 @@ export function Ended({ onBack }) {
   );
 }
 
+/** Instellen: iedereen op zijn eigen telefoon, of een gedeeld toestel op tafel. */
+export function HowToPlay({ lead, onChange, leader }) {
+  return (
+    <fieldset>
+      <legend>Hoe spelen jullie?</legend>
+      <label className={`option ${lead ? 'on' : ''}`}>
+        <input type="radio" name="lead" checked={lead} onChange={() => onChange(true)} />
+        <span>
+          <strong>Iedereen op zijn eigen telefoon</strong>
+          <small>Geen extra toestel nodig. {leader} speelt de muziek af en bedient de ronde.</small>
+        </span>
+      </label>
+      <label className={`option ${lead ? '' : 'on'}`}>
+        <input type="radio" name="lead" checked={!lead} onChange={() => onChange(false)} />
+        <span>
+          <strong>Met een gedeeld toestel</strong>
+          <small>Een tablet of laptop op tafel speelt de muziek. Meedoen zonder telefoon kan ook.</small>
+        </span>
+      </label>
+    </fieldset>
+  );
+}
+
 /** Kleine knop om het fragment te stoppen of te hervatten als de kaart niet in beeld is. */
 export function ClipButton({ song }) {
   const { status, toggle } = useClip(song.spotifyId);

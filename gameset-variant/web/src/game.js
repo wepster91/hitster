@@ -8,6 +8,7 @@
 //   bingo:    iedereen beantwoordt de vraag van de discobal (zie bingo.js)
 //   guess:    raad titel en artiest, één punt per geraden nummer
 import { shuffle } from './deck.js';
+import { MAX_PLAYERS, nextSeat } from './seats.js';
 import { LEVELS, cleanBingo, dealCards, scoreRound } from './bingo.js';
 
 export const MODES = {
@@ -19,7 +20,7 @@ export const MODES = {
   beat: { name: 'Match my Beat', text: 'Speel het kaartje dat het best bij het nummer past. De jury kiest de winnaar.' }, // eigen spel, zie beat.js
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },
 };
-export const MAX_PLAYERS = 10;
+export { MAX_PLAYERS };
 export const MAX_TEAMS = 6;
 
 /** Tokens bij Classic. */
@@ -58,14 +59,14 @@ export function splitEras(cards) {
 /** Classic, per kaart: betting = kaart ligt, anderen mogen HITSTER roepen; named = titel en artiest genoemd. */
 const cleanClassic = { betting: false, bets: [], named: false, misplaced: null };
 
-export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', eras, decks, level = 'easy' }) {
+export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', eras, decks, level = 'easy', lead = false, turn = 0 }) {
   const cards = mode === 'bingo' ? dealCards(names.length, Object.keys(LEVELS[level].cats)) : null;
   return {
     sku,
     mode,
     goal, // aantal kaarten of punten om te winnen, null = geen limiet
     players: names.map((name, i) => ({ name: name.trim() || `${usesTeams(mode) ? 'Team' : 'Speler'} ${i + 1}`, score: 0, timeline: [], ...(eras ? { era: eras[i] } : {}), ...(cards ? { card: cards[i], crosses: [] } : {}), ...(mode === 'timeline' ? { tokens: START_TOKENS } : {}) })),
-    turn: 0, // wie bij deze kaart als eerste mag
+    turn, // wie bij deze kaart als eerste mag
     deck: decks ? decks[eras[0]] : deck, // stapel van de speler aan de beurt
     ...(decks ? { decks } : {}),
     dealt: !usesTimeline(mode), // tijdlijn: iedereen begint met één open kaart
@@ -76,7 +77,7 @@ export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', 
     override: null, // uitslag handmatig aangepast: spelernummer of 'none'
     ...(mode === 'mic' ? { micType, mic: null, placing: false, misplaced: null } : {}),
     ...(mode === 'timeline' ? cleanClassic : {}),
-    ...(cards ? { level, duel: null, ...cleanBingo } : {}),
+    ...(cards ? { level, lead, duel: null, ...cleanBingo } : {}),
     winner: null,
     undo: null,
   };
@@ -288,9 +289,13 @@ export function finishTurn(game, card, to, allNumbers) {
 
 /** Bingo: ronde afronden met de aangegeven antwoorden, en door naar de volgende speler. */
 export function finishBingo(game, allNumbers) {
-  const turn = (game.turn + 1) % game.players.length;
+  const turn = nextSeat(game);
   return { ...game, ...clean(game), ...scoreRound(game), turn, ...moveOn(game, game.players, turn, allNumbers), undo: snapshot(game) };
 }
+
+/** Bingo: nog een potje met dezelfde spelers en instellingen, op nieuwe kaarten. */
+export const againBingo = (game) =>
+  game.winner === null ? game : { ...createGame({ sku: game.sku, mode: 'bingo', goal: 1, names: game.players.map((p) => p.name), deck: game.deck, level: game.level, lead: game.lead, turn: game.turn }), code: game.code };
 
 /** Andere kaart voor dezelfde speler; bij Classic kost dat een token (pay). Bij Bingo blijft de gedraaide kleur staan. */
 export function skipCard(game, allNumbers, pay = false) {

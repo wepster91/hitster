@@ -3,6 +3,7 @@
 // wie het goed heeft zet een kruisje in een vakje van die kleur. De eerste volle
 // lijn (rij, kolom of diagonaal) wint.
 import { shuffle } from './deck.js';
+import { nextSeat, takeSeat, takesPart } from './seats.js';
 
 export const SECONDS = 25;
 export const SIZE = 5;
@@ -91,7 +92,19 @@ export function bestCell(player, cat) {
 export const cleanBingo = { cat: null, startedAt: null, typed: {}, right: {}, exact: [], erase: {} };
 
 /** Wie meedoet: iedereen, of alleen de spelers in de beslissingsronde. */
-export const answering = (game) => game.duel ?? game.players.map((_, i) => i);
+export const answering = (game) => game.duel ?? game.players.flatMap((p, i) => (takesPart(game, p) ? [i] : []));
+
+/** Meedoen vanaf een telefoon; een nieuwe speler krijgt een eigen, andere bingokaart. */
+export const joinBingo = (g, name, seat = null) =>
+  takeSeat(g, name, seat, (s) => {
+    let card;
+    do [card] = dealCards(1, Object.keys(catsOf(s)));
+    while (s.players.some((p) => p.card.join() === card.join()));
+    return [s, { card, crosses: [], timeline: [] }];
+  });
+
+/** Wie draait reageert niet: de volgende neemt het over, met dezelfde kaart. */
+export const skipSpinner = (g) => (g.winner === null && !g.revealed ? { ...g, ...cleanBingo, turn: nextSeat(g), undo: { ...g, undo: null } } : g);
 
 export function spin(game, rnd = Math.random) {
   const keys = Object.keys(catsOf(game));
@@ -99,10 +112,10 @@ export function spin(game, rnd = Math.random) {
 }
 
 // ---------- ingevulde antwoorden ----------
-/** Kenmerk van deze ronde, zodat een laat antwoord niet bij de volgende vraag terechtkomt. */
 /** De 25 seconden laten lopen; doet niets als ze al lopen of er geen vraag open staat. */
 export const startClock = (g) => (g.mode === 'bingo' && g.winner === null && g.cat && !g.revealed && !g.startedAt ? { ...g, startedAt: Date.now() } : g);
 
+/** Kenmerk van deze ronde, zodat een laat antwoord niet bij de volgende vraag terechtkomt. */
 export const roundOf = (game) => `${game.deck.order[game.deck.pos]}-${game.cat}-${game.turn}`;
 
 /** Antwoorden per speler: op het toestel van de spelleider ingevuld, of van een eigen telefoon. */
