@@ -88,6 +88,14 @@ const ICONS = {
       <path d="M32 16l4.700 10.200 11.100 1.300-8.200 7.600 2.200 11L32 40.600l-9.800 5.500 2.200-11-8.200-7.600 11.100-1.300z" fill="#ffd23f" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
     </>
   ),
+  clapper: (
+    <>
+      <rect x="7" y="27" width="50" height="30" rx="5" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M7 27L5.500 18.500 53.500 6l2.500 9z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M17 15.500l7 7M29 12.500l7 7M41 9.500l7 7" {...line} strokeWidth="5" />
+      <path d="M28 35v14l12-7z" fill={INK} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
+    </>
+  ),
   popper: (
     <>
       <path d="M20 22L6 54a3 3 0 0 0 4 4l32-14z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
@@ -132,6 +140,7 @@ const STYLE = {
   aaaa0012: ['cocktail', '#6ff0d0', '#6cc6ff'],
   aaaa0015: ['heart', '#d9a6ff', '#ff9ec7'],
   aaaa0020: ['bingo', '#a8f06a', '#4fdc9a'],
+  aaaa0026: ['clapper', '#ffd23f', '#ff8f6b'],
   aaaa0029: ['tulip', '#ffb14d', '#8fc7ff'],
   aaaa0036: ['rock', '#ff9a6b', '#ff7d7d'],
   aaaa0037: ['santaHat', '#8ff0b0', '#5cc9c0'],
