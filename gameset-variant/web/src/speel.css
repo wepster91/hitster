@@ -476,3 +476,41 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
   .play.bingo footer > :first-child:not(:nth-last-child(2)) { grid-column: 1 / -1; }
   .play.bingo footer > .keys { display: none; }
 }
+
+/* ---------- Classic: tokens ---------- */
+.tokens { display: inline-flex; gap: 3px; vertical-align: middle; overflow: visible; }
+.tokens i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.35; }
+.tokens i.full { opacity: 1; background: var(--pink); border-color: #fff; }
+.scores .tokens { display: flex; margin-top: 5px; padding: 1px; }
+.scores .on .tokens i.full, .scores .got .tokens i.full { border-color: #000; }
+.board-tokens { display: flex; align-items: center; gap: 12px; }
+.board-tokens .tokens i { width: 16px; height: 16px; }
+.board-tokens em { font-style: normal; color: var(--yellow); }
+.bets { justify-items: stretch; }
+.bets h2 { justify-self: center; }
+.bets .mic-teams { width: 100%; max-width: 640px; justify-self: center; }
+.bets .mic-teams button { overflow-wrap: anywhere; }
+.bets .mic-teams small { display: block; font-size: 13px; }
+.bets .gap { opacity: 0.35; }
+.bets .gap.open { opacity: 1; border-color: var(--yellow); background: rgba(255, 210, 63, 0.18); }
+.drag.still { cursor: default; }
+.chip.bet { background: var(--pink); border: 3px solid #fff; color: #000; font-weight: 700; font-size: 14px; }
+.named { min-height: 48px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-wrap: anywhere; }
+.named[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.shop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.shop button { min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); }
+
+/* ---------- uitleg per spelsoort ---------- */
+.option-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.info { width: 28px; height: 28px; padding: 0; border: 2px solid #6a6a82; border-radius: 50%; background: none; color: var(--text); font: italic 700 16px/1 Georgia, serif; position: relative; }
+.info::after { content: ''; position: absolute; inset: -9px; }
+.option-row .info { width: 44px; height: 44px; font-size: 21px; }
+.play header .info, .board header .info { width: 24px; height: 24px; font-size: 14px; margin-left: 4px; vertical-align: middle; }
+.rules-overlay { place-items: center; text-align: left; font-weight: 600; }
+.rules { width: min(100%, 640px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.rules-text { overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; }
+.rules h2 { margin: 0 0 12px; font-size: 26px; }
+.rules h3 { margin: 20px 0 8px; font-size: 17px; color: var(--yellow); }
+.rules p { margin: 0; }
+.rules ol, .rules ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.rules li, .rules p { font-size: 16px; line-height: 1.5; }

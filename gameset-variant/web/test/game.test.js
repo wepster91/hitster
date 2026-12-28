@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ERAS, MIC_COLORS, contenders, dealEras, splitEras, activePlayer, catchMic, judgeTask, placeMicCard, throwMic, attempt, createGame, dealStart, finishTurn, fits, insertCard, receiver, scoreOf, skipCard, upgrade } from '../src/game.js';
+import { buyCard, canBet, dropNext, flip, placeBet, removeBet, reopen, withNext, ERAS, MIC_COLORS, contenders, dealEras, splitEras, activePlayer, catchMic, judgeTask, placeMicCard, throwMic, attempt, createGame, dealStart, finishTurn, fits, insertCard, receiver, scoreOf, skipCard, upgrade } from '../src/game.js';
 
 const nrs = ['1', '2', '3', '4', '5', '6'];
 const deck = { order: nrs, pos: 0 };
@@ -148,4 +148,66 @@ test('Battle of the Generations: eigen stapel per team', () => {
   g = { ...g, winner: null, turn: 0, deck: { ...g.decks.vinyl, pos: 5 } };
   g = skipCard(g, nrs);
   assert.deepEqual([...g.deck.order].sort(), ['v5', 'v6']);
+});
+
+const classic = (years = [1980, 1990, 2000], goal = 10) =>
+  dealStart(createGame({ sku: 'aaaa0001', mode: 'timeline', goal, names: ['A', 'B', 'C'].slice(0, years.length), deck: { order: ['1', '2', '3', '4', '5', '6', '7', '8'], pos: 0 } }), years.map((y, i) => c(`s${i}`, y)), { order: ['1', '2', '3', '4', '5', '6'], pos: 0 });
+const tokens = (g) => g.players.map((p) => p.tokens);
+
+test('Classic: HITSTER roepen en stelen', () => {
+  let g = { ...classic(), slot: 0, betting: true };
+  assert.deepEqual([tokens(g), canBet(g)], [[2, 2, 2], [1, 2]]);
+  assert.equal(placeBet(g, 1, 0), g, 'niet op de plek van de speler zelf');
+  assert.equal(placeBet(g, 0, 1), g, 'niet op je eigen kaart');
+  g = placeBet(g, 1, 1);
+  assert.equal(placeBet(g, 2, 1), g, 'elke plek maar één token');
+  assert.deepEqual([tokens(g), canBet(g)], [[2, 1, 2], [2]]);
+  assert.deepEqual(tokens(removeBet(g, 1)), [2, 2, 2]);
+  assert.deepEqual([tokens(reopen(g)), reopen(g).bets, reopen(g).betting], [[2, 2, 2], [], false]);
+
+  const stolen = flip(g, 1985); // A legde vóór 1980, B zei erna
+  assert.deepEqual([receiver(stolen), stolen.misplaced], [1, { player: 0, slot: 0 }]);
+  const next = finishTurn({ ...stolen, named: true }, c('1', 1985), 1, nrs);
+  assert.deepEqual(next.players.map((p) => p.timeline.map((x) => x.year)), [[1980], [1985, 1990], [2000]]);
+  assert.deepEqual([tokens(next), next.turn, next.bets, next.named, next.slot], [[3, 1, 2], 1, [], false, null]);
+
+  const own = flip(g, 1970); // A had gelijk: B is zijn token kwijt
+  assert.deepEqual([receiver(own), tokens(finishTurn(own, c('1', 1970), 0, nrs))], [0, [2, 1, 2]]);
+  const same = flip(g, 1980); // gelijk jaar: beide plekken goed, de speler houdt de kaart
+  assert.equal(receiver(same), 0);
+  assert.equal(receiver(flip({ ...g, bets: [] }, 1985)), null);
+});
+
+test('Classic: overslaan, hooguit 5 tokens, kaart kopen en beurt overslaan', () => {
+  let g = classic();
+  assert.deepEqual(tokens(skipCard(g, nrs, true)), [1, 2, 2]);
+  assert.deepEqual(tokens(skipCard(g, nrs)), [2, 2, 2]);
+  const rich = { ...g, players: g.players.map((p, i) => ({ ...p, tokens: i === 1 ? 4 : 5 })) };
+  assert.deepEqual(tokens(finishTurn({ ...rich, named: true }, c('1', 1970), null, nrs)), [5, 4, 5]);
+  assert.equal(buyCard(g, 1, c('2', 1995), g.deck), g, 'te weinig tokens');
+
+  const deck = dropNext(withNext(rich, nrs));
+  assert.deepEqual([deck.order, deck.pos], [['1', '3', '4', '5', '6'], 0]);
+  g = buyCard({ ...rich, slot: 1 }, 1, c('2', 1985), deck);
+  assert.deepEqual([tokens(g), g.slot, g.turn, g.players[1].timeline.map((x) => x.year)], [[5, 1, 5], 1, 0, [1985, 1990]]);
+  g = finishTurn(g, c('1', 1970), null, nrs);
+  assert.deepEqual([g.turn, g.players[1].skips], [2, undefined], 'B slaat één beurt over');
+  g = finishTurn(finishTurn(g, c('3', 1970), null, nrs), c('4', 1970), null, nrs);
+  assert.equal(g.turn, 1);
+
+  const all = { ...rich, players: rich.players.map((p) => ({ ...p, skips: true })) };
+  assert.equal(finishTurn(all, c('1', 1970), null, nrs).turn, 1);
+  assert.equal(buyCard({ ...rich, goal: 2 }, 2, c('2', 1985), deck).winner, 2);
+  const solo = classic([1980]);
+  assert.equal(buyCard({ ...solo, players: [{ ...solo.players[0], tokens: 3 }] }, 0, c('2', 1985), deck).players[0].skips, undefined);
+  const last = withNext({ ...rich, deck: { order: ['1', '2', '3'], pos: 2 } }, ['1', '2', '3', '4']);
+  assert.deepEqual([last.pos, last.order[0], last.order.length], [0, '3', 4]);
+});
+
+test('Classic: oud Tijdlijn-spel krijgt tokens', () => {
+  const g = classic();
+  const old = { ...g, tries: [{ player: 0, slot: 0 }], players: g.players.map(({ tokens: t, ...p }) => p) };
+  delete old.bets;
+  const now = upgrade(old);
+  assert.deepEqual([tokens(now), now.bets, now.tries, now.players[0].timeline.length], [[2, 2, 2], [], [], 1]);
 });

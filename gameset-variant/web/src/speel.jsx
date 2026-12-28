@@ -14,18 +14,27 @@ import {
   MAX_TEAMS,
   MIC_COLORS,
   MIN_ERA_CARDS,
+  CARD_PRICE,
+  MAX_TOKENS,
   MODES,
   activePlayer,
   attempt,
+  buyCard,
+  canBet,
   catchMic,
   createGame,
   dealEras,
   dealStart,
+  dropNext,
   finishBingo,
   finishTurn,
+  flip,
   judgeTask,
+  placeBet,
   placeMicCard,
   receiver,
+  removeBet,
+  reopen,
   scoreOf,
   skipCard,
   splitEras,
@@ -33,9 +42,11 @@ import {
   upgrade,
   usesTeams,
   usesTimeline,
+  withNext,
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, spin } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall } from './bingo.jsx';
+import { InfoButton } from './rules.jsx';
 import { EditionTile, editionName } from './editions.jsx';
 import { readMeta, useSync, writeMeta } from './sync.js';
 import { Celebration, useCelebration } from './fireworks.jsx';
@@ -383,13 +394,16 @@ function Setup({ sku, hasGame, onBack, onStart }) {
         <fieldset>
           <legend>Wat wil je spelen?</legend>
           {Object.entries(MODES).map(([k, m]) => (
-            <label key={k} className={`option ${mode === k ? 'on' : ''}`}>
+            <div key={k} className="option-row">
+            <label className={`option ${mode === k ? 'on' : ''}`}>
               <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} />
               <span>
                 <strong>{m.name}</strong>
                 <small>{m.text}</small>
               </span>
             </label>
+            <InfoButton mode={k} />
+            </div>
           ))}
         </fieldset>
         {mode !== 'free' && (
@@ -591,7 +605,7 @@ function DragCard({ onHover, onDrop, ...rest }) {
 }
 
 /** Tijdlijn waarin je het kaartje sleept (of een plek aantikt). */
-function PlaceCard({ cards, slot, onPlace }) {
+function PlaceCard({ cards, slot, onPlace, children }) {
   const [hover, setHover] = useState(null);
   const drag = { onHover: setHover, onDrop: onPlace };
   const gap = (i) =>
@@ -625,6 +639,7 @@ function PlaceCard({ cards, slot, onPlace }) {
           gap(i + 1),
         ])}
       </div>
+      {children}
     </section>
   );
 }
@@ -646,10 +661,77 @@ function slotText(cards, slot) {
   return `tussen ${cards[slot - 1].year} en ${cards[slot].year}`;
 }
 
+const Tokens = ({ n }) => (
+  <span className="tokens" role="img" aria-label={`${n} token${n === 1 ? '' : 's'}`}>
+    {Array.from({ length: MAX_TOKENS }, (_, i) => (
+      <i key={i} className={i < n ? 'full' : ''} />
+    ))}
+  </span>
+);
+
+/** Classic: de kaart ligt, nu mogen de anderen HITSTER roepen en een token inzetten. */
+function BetCard({ game, setGame }) {
+  const [who, setWho] = useState(null);
+  const cards = game.players[game.turn].timeline;
+  const free = canBet(game);
+  const picking = who !== null && free.includes(who);
+  const spot = (i) => {
+    const bet = game.bets.find((b) => b.slot === i);
+    if (game.slot === i)
+      return (
+        <span key={`g${i}`} className="chip drag still" title={`Kaart van ${game.players[game.turn].name}`}>
+          ?
+        </span>
+      );
+    if (bet)
+      return (
+        <span key={`g${i}`} className="chip bet" title={`Token van ${game.players[bet.player].name}`}>
+          {game.players[bet.player].name.slice(0, 3)}
+        </span>
+      );
+    return (
+      <button
+        key={`g${i}`}
+        type="button"
+        className={`gap ${picking ? 'open' : ''}`}
+        disabled={!picking}
+        aria-label={slotText(cards, i)}
+        onClick={() => {
+          setGame((g) => placeBet(g, who, i));
+          setWho(null);
+        }}
+      />
+    );
+  };
+  return (
+    <section className="place bets">
+      <h2 aria-live="polite">{picking ? `Waar hoort de kaart volgens ${game.players[who].name}?` : 'Ligt hij verkeerd? Roep HITSTER!'}</h2>
+      <div className="mic-teams">
+        {game.players.map((p, i) => {
+          if (i === game.turn) return null;
+          const bet = game.bets.find((b) => b.player === i);
+          return (
+            <button key={i} type="button" disabled={!bet && !p.tokens} aria-pressed={who === i || !!bet} onClick={() => (bet ? setGame((g) => removeBet(g, i)) : setWho(who === i ? null : i))}>
+              {p.name}
+              <small>{bet ? `${slotText(cards, bet.slot)} (tik om terug te nemen)` : p.tokens ? `${p.tokens} token${p.tokens === 1 ? '' : 's'}` : 'geen tokens'}</small>
+            </button>
+          );
+        })}
+      </div>
+      <div className="timeline">
+        {spot(0)}
+        {cards.map((c, i) => [<YearCard key={c.n} card={c} />, spot(i + 1)])}
+      </div>
+    </section>
+  );
+}
+
 /** Uitslag nadat de kaart open is: wie krijgt hem, en wat koos iedereen? */
-function Result({ game, to, card, adjust, onAdjust, onChoose }) {
+function Result({ game, to, card, adjust, onAdjust, onChoose, onNamed }) {
+  const classic = game.mode === 'timeline';
+  const owner = game.players[game.turn];
   const attempts =
-    game.mode === 'mic' ? game.players.map((_, player) => ({ player })) : [...game.tries, ...(game.solver === null ? [] : [{ player: game.solver, slot: game.slot }])];
+    game.mode === 'mic' || classic ? game.players.map((_, player) => ({ player })) : [...game.tries, ...(game.solver === null ? [] : [{ player: game.solver, slot: game.slot }])];
   const failed = [...game.tries, ...(game.misplaced ? [game.misplaced] : [])];
   const right = (cards) => slotText(cards, cards.filter((c) => c.year <= card.year).length);
   // Het kaartje wordt pas bij het afronden toegevoegd; toon het alvast.
@@ -657,7 +739,7 @@ function Result({ game, to, card, adjust, onAdjust, onChoose }) {
   return (
     <section className="place" aria-live="polite">
       <h2 className={to === null ? 'bad' : 'good'}>
-        {to !== null ? `Goed! De kaart gaat naar ${game.players[to].name}.` : game.players.length === 1 ? 'Fout.' : 'Niemand krijgt de kaart.'}
+        {classic && to !== null && to !== game.turn ? `HITSTER! ${game.players[to].name} krijgt de kaart van ${owner.name}.` : to !== null ? `Goed! De kaart gaat naar ${game.players[to].name}.` : game.players.length === 1 ? 'Fout.' : 'Niemand krijgt de kaart.'}
       </h2>
       {preview && <Timeline cards={preview} highlight={card.n} />}
       {failed.length > 0 && (
@@ -677,6 +759,20 @@ function Result({ game, to, card, adjust, onAdjust, onChoose }) {
             );
           })}
         </ul>
+      )}
+      {classic && game.bets.length > 0 && (
+        <ul className="tries">
+          {game.bets.map((b) => (
+            <li key={b.player}>
+              <strong>{game.players[b.player].name}</strong> riep HITSTER en koos {slotText(owner.timeline, b.slot)}: {game.solver === b.player ? 'goed!' : 'token kwijt.'}
+            </li>
+          ))}
+        </ul>
+      )}
+      {classic && (
+        <button type="button" className="named" aria-pressed={game.named} disabled={owner.tokens >= MAX_TOKENS} onClick={onNamed}>
+          {owner.tokens >= MAX_TOKENS ? `${owner.name} heeft al ${MAX_TOKENS} tokens` : `${game.named ? '✓ ' : ''}${owner.name} noemde titel én artiest: +1 token`}
+        </button>
       )}
       {adjust ? (
         <div className="adjust">
@@ -848,7 +944,9 @@ function Board({ initial, onBack }) {
           ‹ Edities
         </button>
         <div>
-          <strong>{MODES[game.mode].name}</strong>
+          <strong>
+            {MODES[game.mode].name} <InfoButton mode={game.mode} />
+          </strong>
           <CodeButton code={game.code} status={status} />
         </div>
         <span className="muted">{goalText(game)}</span>
@@ -868,6 +966,8 @@ function Board({ initial, onBack }) {
               : withTimeline
                 ? 'Niemand krijgt de kaart'
                 : `Heeft ${name} het geraden?`
+            : game.betting
+              ? 'Ligt hij verkeerd? Roep HITSTER!'
             : waiting
               ? 'Wie herkent dit nummer?'
               : `${name} is aan de beurt`}
@@ -912,6 +1012,13 @@ function Board({ initial, onBack }) {
                 </span>
                 <strong>{scoreOf(game, p)}</strong>
               </div>
+              {p.tokens !== undefined && (
+                <span className="board-tokens">
+                  <Tokens n={p.tokens} />
+                  {game.bets?.some((b) => b.player === i) && <em>HITSTER!</em>}
+                  {p.skips && <small>slaat een beurt over</small>}
+                </span>
+              )}
               {withTimeline && <Timeline cards={p.timeline} />}
               {bingo && <BingoCard game={game} player={p} chosen={game.right[i] ?? null} />}
             </li>
@@ -934,6 +1041,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   const timelineMode = usesTimeline(game.mode);
   const mic = game.mode === 'mic';
   const bingo = game.mode === 'bingo';
+  const classic = game.mode === 'timeline';
   const sentNow = useRef(sent);
   sentNow.current = sent;
   const answers = bingo && game.cat ? answersOf(game, sent) : {};
@@ -1000,7 +1108,8 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   // Flying Mic: vangen -> opdracht -> leggen. Bij Tijdlijn meteen leggen.
   const catching = mic && !game.revealed && !noYear && !game.mic;
   const judging = mic && !game.revealed && !noYear && !!game.mic && !game.placing;
-  const canPlace = timelineMode && !game.revealed && !noYear && (!mic || game.placing);
+  const betting = classic && game.betting && !game.revealed;
+  const canPlace = timelineMode && !betting && !game.revealed && !noYear && (!mic || game.placing);
   const patch = (p) => setGame((g) => ({ ...g, ...p }));
 
   /** De microfoon of de discobal: eerst de animatie, dan de uitkomst. */
@@ -1061,13 +1170,37 @@ function Play({ initial, host, onBack, onNew, onChange }) {
     setChecking(false);
     if (!Number.isFinite(y)) return; // dan verschijnt de knop voor een andere kaart
     // intussen overgeslagen of ongedaan gemaakt? Dan niets doen.
-    setGame((g) => (g === game ? (mic ? placeMicCard(g, y) : attempt(g, y)) : g));
+    setGame((g) => (g === game ? (mic ? placeMicCard(g, y) : classic ? flip(g, y) : attempt(g, y)) : g));
     window.scrollTo(0, 0);
   }
   function skip() {
     land();
-    setGame(skipCard(game, numbers));
+    setGame(skipCard(game, numbers, classic && !noYear));
     forget(song);
+  }
+  /** Classic: kaart neerleggen. Kan niemand HITSTER roepen, dan gaat hij meteen om. */
+  function layDown() {
+    setPeek(null);
+    if (canBet(game).length) patch({ betting: true });
+    else check();
+  }
+  /** Classic: 3 tokens ruilen voor de volgende kaart van de stapel. */
+  async function buy(i) {
+    if (!confirm(`${game.players[i].name}: ${CARD_PRICE} tokens ruilen voor een kaart?${game.players.length > 1 ? ' Je slaat daarna je volgende beurt over.' : ''}`)) return;
+    setChecking(true);
+    let deck = game.deck;
+    let card = null;
+    for (let t = 0; t < 6 && !card; t++) {
+      deck = withNext({ ...game, deck }, numbers);
+      const next = songs.get(deck.order[deck.pos + 1]);
+      deck = dropNext(deck);
+      const y = next ? await lookup(next) : null;
+      if (Number.isFinite(y)) card = cardOf(next, y);
+    }
+    setChecking(false);
+    if (!card) return alert('Er is geen kaart met een jaartal gevonden. Probeer het nog eens.');
+    setGame((g) => (g === game ? buyCard(g, i, card, deck) : g));
+    setPeek(i);
   }
 
   function undo() {
@@ -1122,7 +1255,9 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           ‹ Edities
         </button>
         <div>
-          <strong>{MODES[game.mode].name}</strong>
+          <strong>
+            {MODES[game.mode].name} <InfoButton mode={game.mode} />
+          </strong>
           <span>
             <CodeButton code={game.code} status={status} />
             {game.goal ? ` ${goalText(game)}` : ''}
@@ -1154,6 +1289,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
               {tried.includes(i) && '✕ '}
               {p.name}
               {p.era && <EraTag era={p.era} />}
+              {p.tokens !== undefined && <Tokens n={p.tokens} />}
             </span>
             <strong>
               {scoreOf(game, p)}
@@ -1245,6 +1381,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                   {ERAS[player.era].name}, {ERAS[player.era].text}
                 </small>
               )}
+              {classic && !betting && player.tokens < MAX_TOKENS && <small className="era-line">Noem ook titel en artiest voor een extra token</small>}
               {game.duel && <small className="era-line">Beslissingsronde: {names(game, game.duel)}</small>}
               {tried.length > 0 && !game.placing && <small>{nameList} had{tried.length > 1 ? 'den' : ''} het fout</small>}
             </h1>
@@ -1284,10 +1421,22 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           {catching && <MicCatch game={game} flying={flying} pick={pick} onPick={setPick} />}
           {judging && <MicTask key={active} game={game} song={song} />}
           {canPlace && (
-            <PlaceCard key={`${song.cardNumber}-${active}`} cards={player.timeline} slot={game.slot} onPlace={(slot) => patch({ slot })} />
+            <PlaceCard key={`${song.cardNumber}-${active}`} cards={player.timeline} slot={game.slot} onPlace={(slot) => patch({ slot })}>
+              {classic && game.players.some((p) => p.tokens >= CARD_PRICE) && (
+                <div className="shop">
+                  <span>{CARD_PRICE} tokens ruilen voor een kaart:</span>
+                  {game.players.map((p, i) => p.tokens >= CARD_PRICE && (
+                    <button key={i} type="button" disabled={checking} onClick={() => buy(i)}>
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </PlaceCard>
           )}
+          {betting && <BetCard key={song.cardNumber} game={game} setGame={setGame} />}
           {timelineMode && game.revealed && Number.isFinite(year) && (
-            <Result game={game} to={to} card={cardOf(song, year)} adjust={adjust} onAdjust={setAdjust} onChoose={(override) => patch({ override })} />
+            <Result onNamed={() => setGame((g) => ({ ...g, named: !g.named }))} game={game} to={to} card={cardOf(song, year)} adjust={adjust} onAdjust={setAdjust} onChoose={(override) => patch({ override })} />
           )}
         </>
       )}
@@ -1363,14 +1512,19 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                 type="button"
                 className="primary"
                 disabled={timelineMode && (game.slot === null || checking)}
-                onClick={() => (timelineMode ? check() : patch({ revealed: true }))}
+                onClick={() => (classic && !betting ? layDown() : timelineMode ? check() : patch({ revealed: true }))}
               >
-                {!timelineMode ? 'Toon kaartje' : checking ? 'Jaartal wordt opgezocht…' : game.slot === null ? 'Leg eerst je kaartje neer' : 'Controleer'}
+                {!timelineMode ? 'Toon kaartje' : checking ? 'Jaartal wordt opgezocht…' : game.slot === null ? 'Leg eerst je kaartje neer' : betting ? 'Draai de kaart om' : classic ? 'Klaar, de kaart ligt' : 'Controleer'}
               </button>
             )}
-            {(noYear || (!tried.length && !mic)) && (
-              <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking} onClick={skip}>
-                Andere kaart
+            {betting && (
+              <button type="button" className="secondary" disabled={checking} onClick={() => setGame(reopen(game))}>
+                Toch verplaatsen
+              </button>
+            )}
+            {!betting && (noYear || (!tried.length && !mic)) && (
+              <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking || (classic && !noYear && !player.tokens)} onClick={skip}>
+                {classic && !noYear ? 'Overslaan (1 token)' : 'Andere kaart'}
               </button>
             )}
           </>

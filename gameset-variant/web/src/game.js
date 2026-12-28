@@ -1,16 +1,17 @@
 // Spelregels voor /speel, zonder DOM of React (getest in test/game.test.js).
-//   timeline: leg de kaart op de juiste plek in je eigen tijdlijn; bij een fout
-//             mag de volgende speler, en pas daarna gaat de kaart open
+//   timeline: Classic, de originele regels met tokens: leg de kaart in je tijdlijn;
+//             anderen kunnen HITSTER roepen en hem met een token stelen
 //   mic:      Flying Mic: een team vangt de microfoon en krijgt een opdracht; bij
 //             een fout mag het volgende team, bij goed leg je de kaart op je tijdlijn
-//   generations: elk team speelt met de kaarten van zijn eigen tijdperk
+//   generations: elk team speelt met de kaarten van zijn eigen tijdperk; bij een
+//             fout mag een team met hetzelfde tijdperk het nog proberen
 //   bingo:    iedereen beantwoordt de vraag van de discobal (zie bingo.js)
 //   guess:    raad titel en artiest, één punt per geraden nummer
 import { shuffle } from './deck.js';
 import { LEVELS, cleanBingo, dealCards, scoreRound } from './bingo.js';
 
 export const MODES = {
-  timeline: { name: 'Tijdlijn', text: 'Leg elk nummer op de juiste plek in je eigen tijdlijn.' },
+  timeline: { name: 'Classic', text: 'Het originele spel met tokens: leg elk nummer in je tijdlijn, of steel de kaart van een ander.' },
   mic: { name: 'Flying Mic', text: 'Teams vangen de microfoon, doen de opdracht van de kleur en leggen de kaart.' },
   generations: { name: 'Battle of the Generations', text: 'Elk team kiest een tijdperk en krijgt alleen nummers uit die tijd.' },
   bingo: { name: 'Bingo', text: 'De discobal kiest de vraag, iedereen raadt mee. Wie heeft als eerste een volle lijn?' },
@@ -19,6 +20,11 @@ export const MODES = {
 };
 export const MAX_PLAYERS = 10;
 export const MAX_TEAMS = 6;
+
+/** Tokens bij Classic. */
+export const START_TOKENS = 2;
+export const MAX_TOKENS = 5;
+export const CARD_PRICE = 3;
 
 /** Kleuren van de Flying Mic en hun opdracht. */
 export const MIC_COLORS = {
@@ -48,13 +54,16 @@ export function splitEras(cards) {
   return out;
 }
 
+/** Classic, per kaart: betting = kaart ligt, anderen mogen HITSTER roepen; named = titel en artiest genoemd. */
+const cleanClassic = { betting: false, bets: [], named: false, misplaced: null };
+
 export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', eras, decks, level = 'easy' }) {
   const cards = mode === 'bingo' ? dealCards(names.length, Object.keys(LEVELS[level].cats)) : null;
   return {
     sku,
     mode,
     goal, // aantal kaarten of punten om te winnen, null = geen limiet
-    players: names.map((name, i) => ({ name: name.trim() || `${usesTeams(mode) ? 'Team' : 'Speler'} ${i + 1}`, score: 0, timeline: [], ...(eras ? { era: eras[i] } : {}), ...(cards ? { card: cards[i], crosses: [] } : {}) })),
+    players: names.map((name, i) => ({ name: name.trim() || `${usesTeams(mode) ? 'Team' : 'Speler'} ${i + 1}`, score: 0, timeline: [], ...(eras ? { era: eras[i] } : {}), ...(cards ? { card: cards[i], crosses: [] } : {}), ...(mode === 'timeline' ? { tokens: START_TOKENS } : {}) })),
     turn: 0, // wie bij deze kaart als eerste mag
     deck: decks ? decks[eras[0]] : deck, // stapel van de speler aan de beurt
     ...(decks ? { decks } : {}),
@@ -65,6 +74,7 @@ export function createGame({ sku, mode, goal, names, deck, micType = 'virtual', 
     solver: null, // speler die de kaart goed legde
     override: null, // uitslag handmatig aangepast: spelernummer of 'none'
     ...(mode === 'mic' ? { micType, mic: null, placing: false, misplaced: null } : {}),
+    ...(mode === 'timeline' ? cleanClassic : {}),
     ...(cards ? { level, duel: null, ...cleanBingo } : {}),
     winner: null,
     undo: null,
@@ -109,6 +119,64 @@ export function attempt(game, year) {
   return { ...game, tries, slot: null, revealed: tries.length >= contenders(game).length };
 }
 
+// ---------- Classic: tokens ----------
+const payTokens = (game, player, n) => game.players.map((p, i) => (i === player ? { ...p, tokens: p.tokens - n } : p));
+
+/** Wie nog HITSTER kan roepen bij deze kaart. */
+export const canBet = (game) => game.players.flatMap((p, i) => (i !== game.turn && p.tokens > 0 && !game.bets.some((b) => b.player === i) ? [i] : []));
+
+/** HITSTER! Token op een vrije plek in de tijdlijn van de speler aan de beurt. */
+export function placeBet(game, player, slot) {
+  if (!game.betting || !canBet(game).includes(player) || slot === game.slot || game.bets.some((b) => b.slot === slot)) return game;
+  return { ...game, players: payTokens(game, player, 1), bets: [...game.bets, { player, slot }] };
+}
+export function removeBet(game, player) {
+  if (!game.bets.some((b) => b.player === player)) return game;
+  return { ...game, players: payTokens(game, player, -1), bets: game.bets.filter((b) => b.player !== player) };
+}
+/** Toch nog verschuiven: ingezette tokens gaan terug. */
+export const reopen = (game) => ({ ...game.bets.reduce((g, b) => removeBet(g, b.player), game), betting: false });
+
+/** Kaart omdraaien. Lag hij fout, dan krijgt wie hem met een token goed legde de kaart. */
+export function flip(game, year) {
+  const line = game.players[game.turn].timeline;
+  if (fits(line, game.slot, year)) return { ...game, betting: false, revealed: true, solver: game.turn };
+  const thief = game.bets.find((b) => fits(line, b.slot, year));
+  return { ...game, betting: false, revealed: true, solver: thief ? thief.player : null, misplaced: { player: game.turn, slot: game.slot } };
+}
+
+/** Stapel met zeker nog één kaart na de huidige. */
+export function withNext(game, allNumbers) {
+  const { order, pos } = game.deck;
+  if (pos + 1 < order.length) return game.deck;
+  const used = new Set([order[pos], ...game.players.flatMap((p) => p.timeline.map((c) => c.n))]);
+  const rest = allNumbers.filter((n) => !used.has(n));
+  return { order: [order[pos], ...shuffle(rest.length ? rest : allNumbers.filter((n) => n !== order[pos]))], pos: 0 };
+}
+/** Kaart na de huidige uit de stapel halen. */
+export const dropNext = (deck) => ({ ...deck, order: deck.order.filter((_, i) => i !== deck.pos + 1) });
+
+/** Kaart kopen voor 3 tokens. Het is de volgende van de stapel, die niemand nog heeft gehoord. */
+export function buyCard(game, player, card, deck) {
+  if (game.revealed || game.betting || game.players[player].tokens < CARD_PRICE) return game;
+  const skip = game.players.length > 1;
+  const players = payTokens(game, player, CARD_PRICE).map((p, i) => (i === player ? { ...p, timeline: insertCard(p.timeline, card), ...(skip ? { skips: true } : {}) } : p));
+  const won = game.goal !== null && players[player].timeline.length >= game.goal;
+  return { ...game, players, deck, slot: player === game.turn ? null : game.slot, winner: won ? player : null, undo: snapshot(game) };
+}
+
+/** Volgende speler; wie een kaart kocht, slaat één beurt over. */
+function passTurn(players, turn) {
+  const next = [...players];
+  let i = turn;
+  do {
+    i = (i + 1) % next.length;
+    if (!next[i].skips) return { players: next, turn: i };
+    const { skips, ...rest } = next[i];
+    next[i] = rest;
+  } while (true);
+}
+
 // ---------- Flying Mic ----------
 /** Een team heeft de microfoon gevangen en krijgt de opdracht van deze kleur. */
 export const catchMic = (game, team, color) => ({ ...game, turn: team, mic: { team, color } });
@@ -141,6 +209,8 @@ export function receiver(game) {
 
 /** Bewaard spel van vóór de regel "de volgende mag het ook proberen" bijwerken. */
 export function upgrade(game) {
+  if (game?.mode === 'timeline' && game.players.some((p) => p.tokens === undefined))
+    return { ...game, ...cleanClassic, ...nextQuestion, undo: null, players: game.players.map((p) => ({ tokens: START_TOKENS, ...p })) };
   if (!game || Array.isArray(game.tries)) return game;
   return { ...game, tries: [], solver: null, override: null, slot: null, undo: null, revealed: game.mode === 'guess' && game.revealed };
 }
@@ -177,16 +247,22 @@ export function dealEras(game, cardOf) {
 const nextQuestion = { revealed: false, slot: null, tries: [], solver: null, override: null };
 const clean = (game) => {
   if (game.mode === 'mic') return { ...nextQuestion, mic: null, placing: false, misplaced: null };
+  if (game.mode === 'timeline') return { ...nextQuestion, ...cleanClassic };
   return game.mode === 'bingo' ? { ...nextQuestion, ...cleanBingo } : nextQuestion;
 };
 
 /** Kaart afronden. card = {n, year, artist, name}; to = speler die hem krijgt, of null. */
 export function finishTurn(game, card, to, allNumbers) {
-  const players = game.players.map((p, i) => {
+  const classic = game.mode === 'timeline';
+  // De gekozen plek geldt alleen in de tijdlijn waar de kaart gelegd is, niet voor wie hem steelt.
+  const slot = to === game.solver && (!classic || to === game.turn) ? game.slot : null;
+  let players = game.players.map((p, i) => {
+    if (classic && game.named && i === game.turn) p = { ...p, tokens: Math.min(MAX_TOKENS, p.tokens + 1) };
     if (i !== to) return p;
-    return usesTimeline(game.mode) ? { ...p, timeline: insertCard(p.timeline, card, to === game.solver ? game.slot : null) } : { ...p, score: p.score + 1 };
+    return usesTimeline(game.mode) ? { ...p, timeline: insertCard(p.timeline, card, slot) } : { ...p, score: p.score + 1 };
   });
-  const turn = (game.turn + 1) % players.length;
+  let turn = (game.turn + 1) % players.length;
+  if (classic) ({ players, turn } = passTurn(players, game.turn));
   const won = to !== null && game.goal !== null && scoreOf(game, players[to]) >= game.goal;
   return {
     ...game,
@@ -205,9 +281,9 @@ export function finishBingo(game, allNumbers) {
   return { ...game, ...clean(game), ...scoreRound(game), turn, ...moveOn(game, game.players, turn, allNumbers), undo: snapshot(game) };
 }
 
-/** Andere kaart voor dezelfde speler; bij Bingo blijft de gedraaide kleur staan. */
-export function skipCard(game, allNumbers) {
-  return { ...game, ...clean(game), ...(game.mode === 'bingo' ? { cat: game.cat } : {}), ...moveOn(game, game.players, game.turn, allNumbers), undo: snapshot(game) };
+/** Andere kaart voor dezelfde speler; bij Classic kost dat een token (pay). Bij Bingo blijft de gedraaide kleur staan. */
+export function skipCard(game, allNumbers, pay = false) {
+  return { ...game, ...clean(game), ...(pay ? { players: payTokens(game, game.turn, 1) } : {}), ...(game.mode === 'bingo' ? { cat: game.cat } : {}), ...moveOn(game, game.players, game.turn, allNumbers), undo: snapshot(game) };
 }
 
 /** Startkaarten uitdelen: cards[i] is voor speler i, deck staat na de uitgedeelde kaarten. */
