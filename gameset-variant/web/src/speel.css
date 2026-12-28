@@ -462,6 +462,8 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .seats button { min-height: 64px; font-size: 18px; }
 .seat-host { margin-top: 24px; }
 .play.phone { display: flex; max-width: 520px; }
+/* Op je eigen toestel staat alles onder elkaar, hoe breed het scherm ook is. */
+.phone .place, .phone .bingo-marks { grid-area: auto; }
 .phone .answer { grid-template-columns: 1fr; }
 .phone .answer input, .phone .answer select, .phone .answer button { min-height: 60px; font-size: 22px; text-align: center; }
 .phone .task { text-align: center; }
