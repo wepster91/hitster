@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 
 const META = 'hitster.speel.sync'; // { code, rev, dirty } van het spel op dit toestel
+const LOST_MS = 20_000; // de server laat elke 8 seconden iets horen
 export const CLIENT = Math.random().toString(36).slice(2);
 
 export function readMeta(code) {
@@ -99,22 +100,49 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
     if (!code) return undefined;
     dead.current = false;
     let source;
+    let heard = Date.now(); // laatste levensteken van de server
+    let tried = 0; // laatste poging om te verbinden
+    let ticked = Date.now();
     const connect = () => {
       source?.close();
-      source = new EventSource(`/api/games/${code}/events?client=${CLIENT}`);
-      source.onmessage = (e) => receive(JSON.parse(e.data));
-      source.onerror = () => setStatus('offline');
+      tried = heard = Date.now();
+      const mine = new EventSource(`/api/games/${code}/events?client=${CLIENT}`);
+      source = mine;
+      mine.onmessage = (e) => {
+        if (source !== mine) return;
+        heard = Date.now();
+        receive(JSON.parse(e.data));
+      };
+      mine.addEventListener('beat', (e) => {
+        if (source !== mine) return;
+        heard = Date.now();
+        setStatus('ok');
+        if (Number(e.data) > rev.current && !busy.current) connect(); // iets gemist
+      });
+      mine.onerror = () => source === mine && setStatus('offline');
     };
     connect();
-    // Telefoons verbreken de verbinding als het scherm uitgaat.
-    const wake = () => document.visibilityState === 'visible' && connect();
+    // Een vergrendelde telefoon of iPad verliest de verbinding, soms zonder melding, en Safari
+    // probeert het niet altijd zelf opnieuw. Daarom elke seconde kijken of er nog leven in zit.
+    const guard = setInterval(() => {
+      const now = Date.now();
+      const slept = now - ticked > 4000; // de klok stond stil: het toestel sliep
+      ticked = now;
+      if (document.visibilityState !== 'visible') return;
+      const lost = source.readyState === 2 && now - tried > 2000;
+      if (slept || lost || now - heard > LOST_MS) connect();
+    }, 1000);
+    const wake = () => document.visibilityState === 'visible' && Date.now() - tried > 500 && connect();
     document.addEventListener('visibilitychange', wake);
+    window.addEventListener('pageshow', wake);
     window.addEventListener('online', connect);
     return () => {
       dead.current = true;
       clearTimeout(retry.current);
+      clearInterval(guard);
       source.close();
       document.removeEventListener('visibilitychange', wake);
+      window.removeEventListener('pageshow', wake);
       window.removeEventListener('online', connect);
     };
   }, []);

@@ -248,7 +248,9 @@ app.get('/api/games/:code/events', (req, res) => {
   if (game) send(game);
   else res.write(': wacht\n\n');
   const stop = listen(code, String(req.query.client || ''), send);
-  const beat = setInterval(() => res.write(': ok\n\n'), 25_000);
+  // Hartslag met het revisienummer: zo merkt een toestel dat het iets heeft gemist of niets meer ontvangt.
+  const pulse = () => res.write(`event: beat\ndata: ${(getGame(code) || endedGame(code))?.rev ?? 0}\n\n`);
+  const beat = setInterval(pulse, 8_000);
   req.on('close', () => {
     streams--;
     clearInterval(beat);

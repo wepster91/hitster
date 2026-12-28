@@ -24,16 +24,24 @@ export function useCards(sku) {
       return undefined;
     } // eigen afspeellijst: geen kaarten
     setSongs(null); // een ander toestel kan een spel met een andere editie beginnen
-    api
+    let retry;
+    const fetchSet = () => api
       .gameset(sku)
       .then((g) => {
         if (off) return;
+        setError(null);
         setYears(g.years);
         setSongs(new Map(parseSongsJson(JSON.stringify(g.cards), sku).songs.filter((s) => s.cardNumber).map((s) => [s.cardNumber, { ...s, artistType: g.types?.[s.spotifyId] }])));
       })
-      .catch((e) => !off && setError(e.message));
+      .catch((e) => {
+        if (off) return;
+        setError(e.message);
+        if (e.status !== 404) retry = setTimeout(fetchSet, 3000); // bijvoorbeeld net ontgrendeld, nog geen wifi
+      });
+    fetchSet();
     return () => {
       off = true;
+      clearTimeout(retry);
     };
   }, [sku]);
 

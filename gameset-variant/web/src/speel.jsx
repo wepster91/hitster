@@ -1575,7 +1575,7 @@ function Seat({ initial, onPlayer, onHost, onBack }) {
 function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const [game, , status, sent] = useSync(initial.state, { readOnly: true, rev: initial.rev });
   const [party, endParty] = useCelebration(game.winner);
-  const { songs, years, lookup } = useCards(game.sku);
+  const { songs, years, lookup, error: cardError } = useCards(game.sku);
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -1594,7 +1594,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   }, [round, game.revealed]);
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
-  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} onBack={leave} player={me} />;
+  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
   if (!bingo)
     return (
       <main className="picker">
@@ -1955,7 +1955,12 @@ function Speel() {
   }, [view.name]);
 
   useEffect(() => {
-    if (view.name === 'reopen') join(view.code, view.as || 'board', view.player).catch(toHome);
+    if (view.name !== 'reopen') return undefined;
+    let timer;
+    // Zonder verbinding (net ontgrendeld) blijven proberen; alleen een verdwenen spel gaat naar het menu.
+    const reopen = () => join(view.code, view.as || 'board', view.player).catch((e) => (e.status ? toHome() : (timer = setTimeout(reopen, 2000))));
+    reopen();
+    return () => clearTimeout(timer);
   }, []);
 
   const dialog = leaving && (
@@ -1965,7 +1970,15 @@ function Speel() {
           toHome();
         }} onEnd={() => end(leaving)} />
   );
-  if (view.name === 'reopen') return <p className="muted loading">Laden…</p>;
+  if (view.name === 'reopen')
+    return (
+      <main className="picker">
+        <p className="muted">Verbinden met je spel…</p>
+        <button type="button" className="link" onClick={toHome}>
+          ‹ Naar het menu
+        </button>
+      </main>
+    );
   if (view.name === 'join')
     return (
       <main className="picker">

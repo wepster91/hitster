@@ -487,7 +487,7 @@ export function BeatPlay({ initial, invite, onBack, onNew, onChange }) {
 }
 
 /** Je eigen kaartjes op je eigen telefoon. Met game.lead bedient de jury van hieruit de ronde. */
-export function BeatPhone({ game, player: me, sent, status, party, endParty, songs, years, lookup, invite, onBack, onSwitch }) {
+export function BeatPhone({ game, player: me, sent, status, party, endParty, songs, years, lookup, loadError, invite, onBack, onSwitch }) {
   const [edit, setEdit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
@@ -601,6 +601,7 @@ export function BeatPhone({ game, player: me, sent, status, party, endParty, son
             </small>
           )}
         </h1>
+        {status === 'offline' && <div className="notice">Even geen verbinding. We proberen het vanzelf opnieuw.</div>}
         {error && <div className="notice bad">{error}</div>}
         {playing && game.phase === 'choose' && jury && !leading && (
           <p className="muted beat-hint">
@@ -609,7 +610,7 @@ export function BeatPhone({ game, player: me, sent, status, party, endParty, son
         )}
         {leading && game.phase === 'choose' && (
           <>
-            {!songs ? <p className="muted beat-hint">Laden…</p> : <div className="stage"><Song song={song} open={title} year={song && years[song.spotifyId]} phone /></div>}
+            {!songs ? <p className="notice">{loadError ? `De muziek laden lukt nog niet (${loadError}). We blijven het proberen.` : 'De muziek laden…'}</p> : <div className="stage"><Song song={song} open={title} year={song && years[song.spotifyId]} phone /></div>}
             <p className="beat-hint">
               {!enough ? `Wacht tot er minstens ${MIN_BEAT} spelers meedoen.` : ready ? '✓ Alle kaartjes zijn binnen' : `${count} van ${list.length} gekozen. Nog bezig: ${missing.join(', ')}`}
             </p>
