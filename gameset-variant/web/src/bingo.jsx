@@ -51,14 +51,16 @@ export function DiscoBall({ spinning }) {
 
 /** Zijn de 25 seconden om? Dan kan niemand meer een antwoord geven of wijzigen. */
 export function useTimeUp(startedAt) {
-  const [, tick] = useState(0);
-  const left = startedAt ? startedAt + SECONDS * 1000 - Date.now() : Infinity;
+  const late = () => !!startedAt && Date.now() >= startedAt + SECONDS * 1000;
+  const [up, setUp] = useState(late);
   useEffect(() => {
-    if (!startedAt || left <= 0) return undefined;
-    const t = setTimeout(() => tick((n) => n + 1), left + 20);
-    return () => clearTimeout(t);
-  }, [startedAt, left <= 0]);
-  return left <= 0;
+    setUp(late());
+    if (!startedAt) return undefined;
+    // Steeds kijken in plaats van één wekker: die kan stilvallen als het scherm uitgaat.
+    const t = setInterval(() => setUp(late()), 250);
+    return () => clearInterval(t);
+  }, [startedAt]);
+  return up && late();
 }
 
 /** Aftellen; loopt op elk toestel op de eigen klok. */
@@ -143,7 +145,7 @@ export function AnswerForm({ catKey, cat, initial = '', button = 'OK', label, on
         <input type="text" maxLength={80} placeholder={cat.name} aria-label={label} autoComplete="off" autoCorrect="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} />
       )}
       <button type="submit" className="send" disabled={!ready}>
-        {button}
+        {ready || busy || button === 'OK' ? button : { choice: 'Kies eerst een antwoord', decade: 'Kies eerst een decennium', year: 'Vul eerst 4 cijfers in', text: 'Vul eerst je antwoord in' }[kind]}
       </button>
     </form>
   );

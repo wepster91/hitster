@@ -18,6 +18,8 @@ const ENV_ID = process.env.SPOTIFY_CLIENT_ID || '';
 const ENV_SECRET = process.env.SPOTIFY_CLIENT_SECRET || '';
 const MAX_TRACKS = Number(process.env.MAX_TRACKS) || 1000;
 
+const publicDir = process.env.PUBLIC_DIR || path.resolve(__dirname, '../public');
+
 export const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '1mb' }));
@@ -165,7 +167,22 @@ app.post('/api/years', wrap(async (req, res) => res.json({ changed: storeYears(r
 
 // ---------- gedeelde spellen ----------
 // clock: hoeveel milliseconden de Bingo-klok al loopt, zodat hij op elk toestel gelijk staat.
-const publicGame = ({ code, rev, state, answers, clockAt }) => ({ code, rev, state, answers: answers || {}, clock: clockAt ? Date.now() - clockAt : null });
+/** Welke versie van de speelpagina hier staat; een toestel met een oudere versie ververst zichzelf. */
+let build = { at: 0, name: null };
+function currentBuild() {
+  if (Date.now() - build.at > 5000) {
+    let name = null;
+    try {
+      name = fs.readFileSync(path.join(publicDir, 'speel.html'), 'utf8').match(/<script type="module"[^>]*src="([^"]+)"/)?.[1] ?? null;
+    } catch {
+      /* geen gebouwde pagina */
+    }
+    build = { at: Date.now(), name };
+  }
+  return build.name;
+}
+
+const publicGame = ({ code, rev, state, answers, clockAt }) => ({ code, rev, state, answers: answers || {}, clock: clockAt ? Date.now() - clockAt : null, build: currentBuild() });
 const notFound = (res) => res.status(404).json({ error: 'Geen spel gevonden met deze code' });
 
 app.post(
@@ -277,7 +294,6 @@ app.get(
 );
 
 // Serve the built frontend (copied to server/public in the Docker image).
-const publicDir = process.env.PUBLIC_DIR || path.resolve(__dirname, '../public');
 if (fs.existsSync(publicDir)) {
   app.use(express.static(publicDir, { maxAge: '1h', index: false }));
   // De pagina's verwijzen naar bestanden van één versie: nooit een oude pagina hergebruiken na een

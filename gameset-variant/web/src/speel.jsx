@@ -1581,7 +1581,8 @@ function Seat({ initial, onPlayer, onHost, onBack }) {
 
 function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const [game, , status, sent, startedAt] = useSync(initial.state, { readOnly: true, rev: initial.rev });
-  const timeUp = useTimeUp(startedAt);
+  const [refused, setRefused] = useState(null); // ronde waarvoor de server geen antwoord meer aanneemt
+  const clockDone = useTimeUp(startedAt);
   const [party, endParty] = useCelebration(game.winner);
   const { songs, years, lookup, error: cardError } = useCards(game.sku);
   const [edit, setEdit] = useState(false);
@@ -1591,6 +1592,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const bingo = game.mode === 'bingo' && !!player;
   const cat = bingo && game.winner === null && game.cat ? catsOf(game)[game.cat] : null;
   const round = cat ? roundOf(game) : null;
+  const timeUp = clockDone || (!!round && refused === `${round} ${game.startedAt}`);
   const current = bingo && game.winner === null ? songs?.get(game.deck.order[game.deck.pos]) : null;
   const song = cat && game.revealed ? current : null;
   // Met game.lead bedient wie aan de beurt is de ronde vanaf zijn eigen telefoon.
@@ -1654,7 +1656,12 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   }
   const send = (value) =>
     run(async () => {
-      await api.answer(game.code, { player: me, round, value });
+      try {
+        await api.answer(game.code, { player: me, round, value });
+      } catch (e) {
+        if (e.status !== 410) throw e;
+        setRefused(`${round} ${game.startedAt}`);
+      }
       setEdit(false);
     });
   /** Het spel bedienen vanaf deze telefoon; alleen als het nog op hetzelfde punt is. */

@@ -23,6 +23,19 @@ export function writeMeta(meta) {
   }
 }
 
+/** Is de app op de server bijgewerkt, dan deze pagina verversen; één keer per versie. */
+function refreshIfOld(build) {
+  const own = document.querySelector('script[type="module"][src]')?.getAttribute('src');
+  if (!build || !own || own === build || document.activeElement?.matches('input, select, textarea')) return;
+  try {
+    if (sessionStorage.getItem('hitster.speel.versie') === build) return;
+    sessionStorage.setItem('hitster.speel.versie', build);
+  } catch {
+    return;
+  }
+  window.location.reload();
+}
+
 /**
  * remote: het spel van een ander toestel bijwerken, zonder het eigen spel op dit toestel te raken.
  * @returns {[object, Function, 'local'|'ok'|'offline', object]} spel, setter, verbinding en
@@ -81,6 +94,7 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
   }
 
   function receive(remote) {
+    if (!dirty() && !busy.current) refreshIfOld(remote.build);
     const { startedAt } = remote.state;
     if (startedAt && Number.isFinite(remote.clock)) setClock((c) => (c?.startedAt === startedAt ? c : { startedAt, at: Date.now() - remote.clock }));
     setAnswers(remote.answers || {});
