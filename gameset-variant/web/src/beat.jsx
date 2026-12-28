@@ -7,10 +7,10 @@ import { saveDeck } from './deck.js';
 import { Editor } from './edit.jsx';
 import { editionName } from './editions.jsx';
 import { Celebration, useCelebration } from './fireworks.jsx';
-import { MAX_PLAYERS, MODES } from './game.js';
+import { MAX_PLAYERS, MODES, wasEnded } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { stopClip } from './clip.js';
-import { ClipButton, CodeButton, Cue, Share, Solution, useCards, usesClip } from './shared.jsx';
+import { ClipButton, CodeButton, Cue, Ended, Share, Solution, useCards, usesClip } from './shared.jsx';
 import { useSync } from './sync.js';
 
 const winText = (g) => `Gewonnen rondes: ${g.players[g.winner].score}`;
@@ -355,6 +355,7 @@ export function BeatPlay({ initial, invite, onBack, onNew, onChange }) {
   useEffect(() => {
     if (best !== null) setGame((g) => (g.phase === 'judge' ? chooseBest(g, best) : g));
   }, [best]);
+  if (wasEnded(game)) return <Ended onBack={onBack} />;
   if (!beat) return null; // een ander toestel begon een Hitster-spel met deze code
 
   const picks = picksOf(game, sent);

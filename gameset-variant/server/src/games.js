@@ -16,6 +16,8 @@ const MAX_GAMES = 2000;
 
 const games = new Map(); // code -> { code, rev, updated, state }
 const listeners = new Map(); // code -> Set<{ client, send }>
+const ended = new Map(); // net beëindigde spellen, zodat een toestel dat even weg was ze niet laat herleven
+const WON_AGE = 15 * 60 * 1000; // zo lang blijft een gewonnen spel staan nadat iedereen weg is
 
 export const normalizeCode = (c) => {
   const code = String(c || '').trim().toUpperCase();
@@ -44,7 +46,9 @@ function cleanUp() {
     const code = normalizeCode(n.replace(/\.json$/, ''));
     if (!code || `${code}.json` !== n) continue;
     try {
-      if (Date.now() - fs.statSync(file(code)).mtimeMs > MAX_AGE) {
+      const age = Date.now() - fs.statSync(file(code)).mtimeMs;
+      const won = age > WON_AGE && !listeners.get(code)?.size && (getGame(code)?.state?.winner ?? null) !== null;
+      if (age > MAX_AGE || won) {
         fs.unlinkSync(file(code));
         games.delete(code);
       }
@@ -92,13 +96,14 @@ export function createSharedGame(state) {
   cleanUp();
   let code;
   do code = Array.from({ length: 4 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
-  while (getGame(code));
+  while (getGame(code) || ended.has(code));
   return store(code, 1, state);
 }
 
 /** @returns {{ status: 200|400|409, game?: object }} */
 export function updateSharedGame(code, rev, state, client) {
   if (!validState(state)) return { status: 400 };
+  if (ended.has(code)) return { status: 409, game: ended.get(code) };
   const current = getGame(code);
   if (current && current.rev !== rev) return { status: 409, game: current };
   // Bestaat het niet meer (opgeruimd), dan leeft het hiermee weer op.
@@ -152,6 +157,28 @@ export function listGames() {
   return list.sort((a, b) => a.age - b.age);
 }
 
+/** Beëindigt een spel voor iedereen: alle toestellen krijgen bericht en het wordt verwijderd. */
+export function endGame(code) {
+  const game = getGame(code);
+  if (!game) return ended.has(code);
+  const last = { ...game, rev: game.rev + 1, state: { ...game.state, undo: null, ended: true }, answers: {} };
+  fs.rmSync(file(code), { force: true });
+  games.delete(code);
+  ended.set(code, last);
+  setTimeout(() => ended.delete(code), 24 * 3600 * 1000).unref();
+  for (const l of listeners.get(code) || []) l.send(last);
+  return true;
+}
+export const endedGame = (code) => ended.get(code) || null;
+
+/** Gewonnen en iedereen weg: na een kwartier opruimen, tenzij er weer iemand meekijkt. */
+function expireWon(code) {
+  if ((games.get(code)?.state?.winner ?? null) === null) return;
+  setTimeout(() => {
+    if ((games.get(code)?.state?.winner ?? null) !== null) removeGame(code);
+  }, WON_AGE).unref();
+}
+
 /** Verwijdert een spel, behalve als er nog een toestel mee verbonden is. */
 export function removeGame(code) {
   if (listeners.get(code)?.size || !getGame(code)) return false;
@@ -168,6 +195,9 @@ export function listen(code, client, send) {
   return () => {
     const set = listeners.get(code);
     set?.delete(entry);
-    if (set && !set.size) listeners.delete(code);
+    if (set && !set.size) {
+      listeners.delete(code);
+      expireWon(code);
+    }
   };
 }

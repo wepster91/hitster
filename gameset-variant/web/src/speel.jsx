@@ -7,7 +7,7 @@ import { stopClip } from './clip.js';
 import { parseSongsJson } from './gameset.js';
 import { OWN, createBeat } from './beat.js';
 import { BeatBoard, BeatPhone, BeatPlay, BeatSeat, BeatSetup, act } from './beat.jsx';
-import { CodeButton, Cue, JoinForm, Solution, useCards, yearStyle } from './shared.jsx';
+import { CodeButton, Cue, Ended, JoinForm, LeaveDialog, Solution, useCards, yearStyle } from './shared.jsx';
 import { loadDeck, newDeck, saveDeck } from './deck.js';
 import {
   ERAS,
@@ -19,6 +19,8 @@ import {
   MAX_TOKENS,
   MODES,
   openSlots,
+  running,
+  wasEnded,
   activePlayer,
   attempt,
   buyCard,
@@ -62,6 +64,7 @@ const VIEW = 'hitster.speel.view'; // welk scherm open stond
 const GAME = 'hitster.speel.game'; // lopend spel
 const SETUP = 'hitster.speel.setup'; // laatst gekozen spelers en speltype
 const BEAT = 'hitster.speel.beat'; // idem voor Match my Beat
+const LAST = 'hitster.speel.last'; // spel waar deze telefoon later weer aan kan meedoen
 const OPEN = 'hitster.speel.open'; // deze sessie al geopend? Dan na herladen verder waar je was
 function load(k) {
   try {
@@ -83,7 +86,7 @@ function save(k, v) {
 function OldServer() {
   const [old, setOld] = useState(false);
   useEffect(() => {
-    api.config().then((c) => setOld(!c.preview)).catch(() => {});
+    api.config().then((c) => setOld(!c.end)).catch(() => {});
   }, []);
   if (!old) return null;
   return (
@@ -123,7 +126,7 @@ class Safety extends Component {
 }
 
 /** Startscherm: eerst kiezen welk spel. */
-function Home({ game, last, onResume, onBack, onJoin, onPick }) {
+function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick }) {
   useEffect(stopClip, []);
   return (
     <main className="picker">
@@ -137,10 +140,20 @@ function Home({ game, last, onResume, onBack, onJoin, onPick }) {
           </span>
         </button>
       )}
+      {game && (
+        <button type="button" className="link end-link" onClick={onEnd}>
+          Spel beëindigen
+        </button>
+      )}
       {last && (
         <button type="button" className="resume" onClick={onBack}>
           <strong>{last.name === 'board' ? 'Terug naar het scorebord' : 'Weer meedoen op deze telefoon'}</strong>
           <span>Code {last.code}</span>
+        </button>
+      )}
+      {last && (
+        <button type="button" className="link end-link" onClick={onForget}>
+          {last.lead ? 'Spel beëindigen' : 'Niet meer meedoen'}
         </button>
       )}
       <h1>Wat gaan jullie spelen?</h1>
@@ -832,6 +845,7 @@ function Board({ initial, onBack }) {
   useEffect(() => {
     if (open) lookup(song);
   }, [open, song]);
+  if (wasEnded(game)) return <Ended onBack={onBack} />;
   if (game.mode === 'beat') return <BeatBoard {...{ game, sent, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   const year = song ? years[song.spotifyId] : undefined;
   const withTimeline = usesTimeline(game.mode);
@@ -1194,6 +1208,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
     return () => window.removeEventListener('keydown', listen);
   }, []);
 
+  if (wasEnded(game)) return <Ended onBack={onBack} />;
   if (game.mode === 'beat') return null; // een ander toestel begon Match my Beat met deze code
   const alone = game.players.length === 1;
   const outcome = cat && game.revealed ? scoreRound(game) : null;
@@ -1574,13 +1589,15 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
     setError(null);
     window.scrollTo(0, 0);
   }, [round, game.revealed]);
-  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onBack, onSwitch }} player={me} />;
+  const leave = () => onBack(game);
+  if (wasEnded(game)) return <Ended onBack={leave} />;
+  if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} onBack={leave} player={me} />;
   if (!bingo)
     return (
       <main className="picker">
         <h1>Even wachten</h1>
         <p className="muted">Zodra de spelleider een nieuw spel Bingo of {MODES.beat.name} begint, doe je weer mee.</p>
-        <button type="button" className="link" onClick={onBack}>
+        <button type="button" className="link" onClick={leave}>
           ‹ Naar het menu
         </button>
       </main>
@@ -1602,7 +1619,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
     <main className="play bingo phone">
       {party && game.winner !== null && <Celebration name={game.players[game.winner].name} detail={winnerDetail(game)} onClose={endParty} />}
       <header>
-        <button type="button" className="link" onClick={onBack}>
+        <button type="button" className="link" onClick={leave}>
           ‹ Menu
         </button>
         <div>
@@ -1758,8 +1775,9 @@ function Speel() {
   // Een telefoon of scorebord dat al meedeed, kan vanaf het startscherm terug.
   const [last, setLast] = useState(() => {
     const v = load(VIEW);
-    return v?.code && ['phone', 'board'].includes(v.name) ? v : null;
+    return v?.code && ['phone', 'board'].includes(v.name) ? v : load(LAST);
   });
+  useEffect(() => save(LAST, last), [last]);
   const [seen] = useState(openedBefore);
   const [game, setGame] = useState(() => upgrade(load(GAME)));
   const [view, setView] = useState(() => {
@@ -1785,6 +1803,37 @@ function Speel() {
     setGame(g);
   };
   const toHome = () => go({ name: 'home' });
+  const [leaving, setLeaving] = useState(null); // spel waarvan je wilt stoppen
+  const [ending, setEnding] = useState(false);
+  /** Spel van dit toestel halen: gewonnen, beëindigd of niet meer op de server. */
+  const forget = (code) => {
+    const mine = load(GAME);
+    if (mine && (mine.code ?? null) === (code ?? null)) keep(null);
+    setLast((l) => (l?.code === code ? null : l));
+  };
+  /** Een telefoon kan vanaf het startscherm weer meedoen. */
+  const remember = () => view.name === 'phone' && setLast({ name: 'phone', code: view.code, player: view.player });
+  /** Menu gekozen. all = dit toestel bedient het spel en mag het dus beëindigen. */
+  function leave(g, all) {
+    if (g && !running(g)) forget(g.code);
+    else if (g && all) return setLeaving(g);
+    else remember();
+    return toHome();
+  }
+  async function end(g) {
+    setEnding(true);
+    try {
+      if (g.code) await api.endGame(g.code).catch((e) => {
+        if (e.status !== 404) throw e; // bestaat al niet meer
+      });
+      forget(g.code);
+      setLeaving(null);
+      toHome();
+    } catch (e) {
+      alert(`Beëindigen lukt niet: ${e.message}`);
+    }
+    setEnding(false);
+  }
   const toPicker = (kind = 'hitster') => go({ name: 'picker', kind });
   const play = (host = false, once) => go({ name: 'play', id: Date.now(), host }, once);
 
@@ -1882,16 +1931,37 @@ function Speel() {
     }
     if (as === 'phone') return toHome();
     if (as === 'board') return go({ name: 'board', code: r.code }, { initial: r });
-    if (game && game.winner === null && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
+    if (running(game) && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
     writeMeta({ code: r.code, rev: r.rev, dirty: false });
     keep(upgrade(r.state));
     return play(false);
   }
 
+  // Op het startscherm: spellen die elders gewonnen of beëindigd zijn, niet meer aanbieden.
+  useEffect(() => {
+    if (view.name !== 'home') return;
+    if (game && !running(game)) forget(game.code);
+    for (const code of new Set([running(game) && game.code, last?.code].filter(Boolean)))
+      api
+        .getGame(code)
+        .then((r) => {
+          if (!running(r.state)) forget(code);
+          else setLast((l) => (l?.code === code && l.name === 'phone' && r.state.lead ? { ...l, lead: true } : l));
+        })
+        .catch((e) => e.status === 404 && forget(code));
+  }, [view.name]);
+
   useEffect(() => {
     if (view.name === 'reopen') join(view.code, view.as || 'board', view.player).catch(toHome);
   }, []);
 
+  const dialog = leaving && (
+    <LeaveDialog shared={!!leaving.code} busy={ending} onStay={() => setLeaving(null)} onPause={() => {
+          setLeaving(null);
+          remember();
+          toHome();
+        }} onEnd={() => end(leaving)} />
+  );
   if (view.name === 'reopen') return <p className="muted loading">Laden…</p>;
   if (view.name === 'join')
     return (
@@ -1925,9 +1995,15 @@ function Speel() {
         onBack={toHome}
       />
     );
-  if (view.name === 'phone') return <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} invite={view.invite} onBack={toHome} onSwitch={() => join(view.code, 'phone').catch(toHome)} />;
+  if (view.name === 'phone')
+    return (
+      <>
+        <Phone key={`${view.code}-${view.player}`} initial={view.initial} player={view.player} invite={view.invite} onBack={(g) => leave(g, g.mode === 'beat' && g.lead)} onSwitch={() => join(view.code, 'phone').catch(toHome)} />
+        {dialog}
+      </>
+    );
   if (view.name === 'setup')
-    return <Setup sku={view.sku} hasGame={!!game && game.winner === null} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
+    return <Setup sku={view.sku} hasGame={running(game)} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
   if (view.name === 'free') return <Free sku={view.sku} onBack={() => toPicker()} />;
   if (view.name === 'beat')
     return (
@@ -1936,21 +2012,33 @@ function Speel() {
         names={load(SETUP)?.names}
         saved={load(BEAT)}
         onSave={(v) => save(BEAT, v)}
-        hasGame={!!game && game.winner === null}
+        hasGame={running(game)}
         onBack={() => toPicker('beat')}
         onStart={(o) => startBeat(view.sku, o, view.code)}
       />
     );
   if (view.name === 'play' && game?.mode === 'beat')
-    return <BeatPlay key={`beat-${view.id}`} initial={game} invite={view.invite} onBack={toHome} onChange={keep} onNew={() => go({ name: 'beat', sku: game.sku, code: game.code })} />;
+    return (
+      <>
+        <BeatPlay key={`beat-${view.id}`} initial={game} invite={view.invite} onBack={() => leave(game, true)} onChange={keep} onNew={() => go({ name: 'beat', sku: game.sku, code: game.code })} />
+        {dialog}
+      </>
+    );
   if (view.name === 'play' && game)
-    return <Play key={view.id} initial={game} host={view.host} onBack={toHome} onChange={keep} onNew={() => go({ name: 'setup', sku: game.sku, code: game.code })} />;
+    return (
+      <>
+        <Play key={view.id} initial={game} host={view.host} onBack={() => leave(game, true)} onChange={keep} onNew={() => go({ name: 'setup', sku: game.sku, code: game.code })} />
+        {dialog}
+      </>
+    );
   if (view.name === 'picker') return <Picker kind={view.kind} onBack={toHome} onPick={(sku) => go({ name: view.kind === 'beat' ? 'beat' : 'setup', sku })} />;
   return (
     <Home
-      game={game?.winner === null ? game : null}
+      game={running(game) ? game : null}
       last={last && last.code !== game?.code ? last : null}
       onResume={resume}
+      onEnd={() => confirm('Dit spel beëindigen en verwijderen? Het stopt dan voor iedereen.') && end(game)}
+      onForget={() => (last.lead ? confirm('Dit spel beëindigen en verwijderen? Het stopt dan voor iedereen.') && end(last) : setLast(null))}
       onBack={() =>
         join(last.code, last.name, last.player).catch(() => {
           alert('Dit spel bestaat niet meer.');

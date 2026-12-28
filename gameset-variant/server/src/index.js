@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
 import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
-import { addAnswer, createSharedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
@@ -45,7 +45,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // De netwerkadressen zijn alleen nodig op de pc zelf (QR-code om mee te doen).
 app.get('/api/config', (req, res) =>
-  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, beat: true, preview: true, lan: /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(req.hostname || '') ? lanAddresses().map((a) => a.address) : [] }),
+  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, beat: true, preview: true, end: true, lan: /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(req.hostname || '') ? lanAddresses().map((a) => a.address) : [] }),
 );
 
 // De kaartengenerator (/) en het wijzigen van jaartallen: alleen na aanmelden.
@@ -203,6 +203,16 @@ app.put(
   }),
 );
 
+// Wie de spelcode heeft, speelt mee en mag het spel ook beëindigen.
+app.post(
+  '/api/games/:code/end',
+  wrap(async (req, res) => {
+    const code = normalizeCode(req.params.code);
+    if (code && endGame(code)) return res.json({ ok: true });
+    return allow('code', req, 30, 60_000) ? notFound(res) : tooMany(res);
+  }),
+);
+
 app.use('/api/admin', admin);
 
 // Live meekijken (server-sent events).
@@ -227,7 +237,7 @@ app.get('/api/games/:code/events', (req, res) => {
   streams++;
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
   const send = (game) => res.write(`data: ${JSON.stringify(publicGame(game))}\n\n`);
-  const game = getGame(code);
+  const game = getGame(code) || endedGame(code);
   if (game) send(game);
   else res.write(': wacht\n\n');
   const stop = listen(code, String(req.query.client || ''), send);

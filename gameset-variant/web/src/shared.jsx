@@ -98,6 +98,46 @@ function Clip({ song, onPlay }) {
   );
 }
 
+/** Bij Menu tijdens een lopend spel: later verder, of stoppen en verwijderen. */
+export function LeaveDialog({ shared, busy, onStay, onPause, onEnd }) {
+  useEffect(() => {
+    const esc = (e) => e.key === 'Escape' && onStay();
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+  return (
+    <div className="overlay" role="dialog" aria-modal="true" aria-label="Spel verlaten" onClick={(e) => e.target === e.currentTarget && onStay()}>
+      <div className="share leave">
+        <h2>Wil je stoppen?</h2>
+        <button type="button" className="primary" onClick={onStay} autoFocus>
+          Doorspelen
+        </button>
+        <button type="button" className="secondary" onClick={onPause}>
+          Later verder spelen
+        </button>
+        <button type="button" className="secondary danger" disabled={busy} onClick={onEnd}>
+          {busy ? 'Bezig…' : 'Spel beëindigen'}
+        </button>
+        <p>{shared ? 'Beëindigen stopt het spel voor iedereen en verwijdert het.' : 'Beëindigen verwijdert het spel.'}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Een ander toestel heeft het spel beëindigd. */
+export function Ended({ onBack }) {
+  useEffect(stopClip, []);
+  return (
+    <main className="picker">
+      <h1>Dit spel is beëindigd</h1>
+      <p className="muted">Een van de spelers heeft het spel gestopt.</p>
+      <button type="button" className="primary" onClick={onBack}>
+        Naar het menu
+      </button>
+    </main>
+  );
+}
+
 /** Kleine knop om het fragment te stoppen of te hervatten als de kaart niet in beeld is. */
 export function ClipButton({ song }) {
   const { status, toggle } = useClip(song.spotifyId);

@@ -22,6 +22,7 @@ export const api = {
   newGame: (state) => call('/api/games', { method: 'POST', body: JSON.stringify({ state }) }),
   getGame: (code) => call(`/api/games/${encodeURIComponent(code)}`),
   putGame: (code, body) => call(`/api/games/${code}`, { method: 'PUT', body: JSON.stringify(body) }),
+  endGame: (code) => call(`/api/games/${code}/end`, { method: 'POST' }),
   answer: (code, body) => call(`/api/games/${code}/answer`, { method: 'POST', body: JSON.stringify(body) }),
   adminStatus: () => call('/api/admin/status'),
   adminSetup: (password, code) => call('/api/admin/setup', { method: 'POST', body: JSON.stringify({ password, code }) }),

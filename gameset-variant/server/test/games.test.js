@@ -100,3 +100,31 @@ test('Match my Beat: kiezen vanaf een telefoon kan tot de uitslag', async () => 
   assert.equal(addAnswer(code, { player: 0, round: 'j', value: '1' }), 409);
   assert.equal(listGames().find((g) => g.code === code).players[1].score, 2);
 });
+
+test('beëindigen: iedereen krijgt bericht, het spel is weg en herleeft niet', async () => {
+  const { createSharedGame, endGame, endedGame, getGame, listGames, listen, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'aaaa0001', mode: 'guess', winner: null, players: [{ name: 'A', score: 0 }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const got = [];
+  const stop = listen(code, 'x', (g) => got.push(g));
+  assert.equal(endGame(code), true);
+  assert.deepEqual([got[0].rev, got[0].state.ended], [2, true]);
+  assert.equal(getGame(code), null);
+  assert.equal(fs.existsSync(path.join(process.env.DATA_DIR, 'games', `${code}.json`)), false);
+  const late = updateSharedGame(code, 1, state, 'y');
+  assert.deepEqual([late.status, late.game.state.ended, endedGame(code).rev], [409, true, 2]);
+  assert.ok(!listGames().some((g) => g.code === code));
+  assert.equal(endGame('ZZZZ'), false);
+  stop();
+});
+
+test('gewonnen spel verdwijnt een kwartier nadat iedereen weg is', async (t) => {
+  const { createSharedGame, getGame, listen } = await import('../src/games.js');
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const make = (winner) => createSharedGame({ sku: 'aaaa0001', mode: 'guess', winner, players: [{ name: 'A', score: 3 }], deck: { order: ['1'], pos: 0 } }).code;
+  const [won, open, watched] = [make(0), make(null), make(0)];
+  for (const c of [won, open, watched]) listen(c, 'x', () => {})();
+  listen(watched, 'y', () => {});
+  t.mock.timers.tick(15 * 60 * 1000 + 1);
+  assert.deepEqual([getGame(won), !!getGame(open), !!getGame(watched)], [null, true, true]);
+});

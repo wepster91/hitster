@@ -222,6 +222,10 @@ export function upgrade(game) {
   return { ...game, tries: [], solver: null, override: null, slot: null, undo: null, revealed: game.mode === 'guess' && game.revealed };
 }
 
+/** Loopt dit spel nog? Niet als iemand won of het spel is beëindigd. */
+export const running = (game) => !!game && game.winner === null && !game.ended;
+export const wasEnded = (game) => !!game.ended && game.winner === null;
+
 const snapshot = (game) => ({ ...game, undo: null });
 
 /** Volgende kaart; is de stapel op, dan opnieuw schudden zonder de kaarten die al op tafel liggen. */
