@@ -19,7 +19,7 @@ export function validYear(y) {
   return Number.isFinite(n) && n >= MIN_YEAR && n <= MAX_YEAR ? n : null;
 }
 
-const norm = (s = '') =>
+export const norm = (s = '') =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -27,7 +27,7 @@ const norm = (s = '') =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
-const JUNK = /karaoke|tribute|instrumental|cover|made famous|in the style of|8-bit|lullaby/i;
+export const JUNK = /karaoke|tribute|instrumental|cover|made famous|in the style of|8-bit|lullaby/i;
 
 function titleMatches(candidate, title) {
   const a = norm(sanitizeName(candidate || ''));

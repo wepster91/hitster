@@ -22,7 +22,7 @@ if not defined GEBRUIKER goto :vraag
 
 echo.
 echo [1/3] Inpakken...
-"%TAR%" -czf "%PAKKET%" --exclude=node_modules --exclude=server/public --exclude=server/data --exclude=.env -C "%~dp0." . || goto :fout
+"%TAR%" -czf "%PAKKET%" --exclude=node_modules --exclude=server/public --exclude=web/dist --exclude=server/data --exclude=.env -C "%~dp0." . || goto :fout
 
 echo [2/3] Kopieren naar de server...
 scp "%PAKKET%" "%GEBRUIKER%@%SERVER%:hitster-gameset.tgz" || goto :fout

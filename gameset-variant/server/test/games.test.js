@@ -88,3 +88,15 @@ test('bingo: antwoorden vanaf een telefoon veranderen de revisie niet', async ()
   assert.equal(addAnswer('BBBB', { player: 1, round: 'r', value: '1990' }), 404);
   stop();
 });
+
+test('Match my Beat: kiezen vanaf een telefoon kan tot de uitslag', async () => {
+  const { addAnswer, createSharedGame, listGames, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'own', mode: 'beat', phase: 'choose', revealed: false, winner: null, players: [{ name: 'A', score: 0 }, { name: 'B', score: 2 }], deck: { order: ['own'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  assert.equal(addAnswer(code, { player: 1, round: 'r', value: '12' }), 200);
+  updateSharedGame(code, 1, { ...state, phase: 'judge' }, 'x');
+  assert.equal(addAnswer(code, { player: 0, round: 'j', value: '1' }), 200);
+  updateSharedGame(code, 2, { ...state, phase: 'result', revealed: true }, 'x');
+  assert.equal(addAnswer(code, { player: 0, round: 'j', value: '1' }), 409);
+  assert.equal(listGames().find((g) => g.code === code).players[1].score, 2);
+});

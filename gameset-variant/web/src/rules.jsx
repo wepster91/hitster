@@ -2,8 +2,9 @@
 import { useEffect, useState } from 'react';
 import { MODES } from './game.js';
 
-const TIMELINE = 'Leg het kaartje vóór, tussen of na de kaarten die er al liggen: sleep het, of tik de plek aan. Heeft een kaart op tafel hetzelfde jaar, dan is de plek ervoor en erna allebei goed.';
+const TIMELINE = 'Leg het kaartje vóór, tussen of na de kaarten die er al liggen: sleep het, of tik de plek aan. Heeft een kaart op tafel hetzelfde jaar, dan is de plek ervoor en erna allebei goed. Tussen twee kaarten uit hetzelfde jaar kun je niets leggen.';
 const SHARE = 'Met de spelcode bovenaan spelen andere toestellen mee, of tonen ze het scorebord op een tv of tablet.';
+const SOUND = 'Onder de QR-code kies je hoe je het nummer hoort: QR-code scannen, of een fragment van ongeveer 30 seconden in de browser. Elk toestel onthoudt zijn eigen keuze.';
 const UNDO = 'Verkeerd getikt? Met Ongedaan rechtsboven ga je een stap terug.';
 
 const RULES = {
@@ -14,7 +15,7 @@ const RULES = {
       [
         'Zo gaat een beurt',
         [
-          'Laat de QR-code scannen, zodat het nummer gaat spelen.',
+          'Laat de QR-code scannen of speel het fragment af, zodat je het nummer hoort.',
           TIMELINE,
           'Ligt je kaartje? Dan mogen de anderen HITSTER roepen (zie hieronder).',
           'Draai de kaart om. Goed: hij blijft in je tijdlijn. Fout: de kaart is weg, tenzij iemand hem met een token steelt.',
@@ -38,7 +39,7 @@ const RULES = {
           'Kaart kopen (3 tokens): je krijgt de volgende kaart van de stapel meteen op de juiste plek, zonder te raden. Dat mag altijd, ook buiten je beurt. Daarna sla je je eerstvolgende beurt over.',
         ],
       ],
-      ['Handig om te weten', ['Werkt de QR-code of het nummer niet, tik dan op QR-code werkt niet? Je krijgt gratis een andere kaart. Ook als er geen jaartal bekend is, kost dat geen token.', 'Zijn jullie het niet eens met de uitslag? Kies dan Uitslag aanpassen.', UNDO, SHARE]],
+      ['Handig om te weten', ['Werkt het nummer niet, tik dan op Nummer werkt niet? Je krijgt gratis een andere kaart. Ook als er geen jaartal bekend is, kost dat geen token.', 'Zijn jullie het niet eens met de uitslag? Kies dan Uitslag aanpassen.', SOUND, UNDO, SHARE]],
     ],
   },
   mic: {
@@ -48,7 +49,7 @@ const RULES = {
       [
         'Zo gaat een ronde',
         [
-          'Laat de QR-code scannen en luister mee met alle teams.',
+          'Laat de QR-code scannen (of speel het fragment af) en luister mee met alle teams.',
           'Herkent iemand het nummer? Gooi dan de microfoon. Bij de virtuele kiest de app een team en een kleur; bij de echte geven jullie zelf aan wie hem ving en welke kleur hij kreeg.',
           'Dat team doet de opdracht van de kleur. De spelleider houdt Antwoord bekijken ingedrukt om te controleren.',
           'Opdracht fout? Dan mag het volgende team dezelfde opdracht proberen.',
@@ -57,7 +58,7 @@ const RULES = {
         ],
       ],
       ['De kleuren', ['Roze: noem de titel.', 'Blauw: noem de artiest of groep. Bij een samenwerking is de hoofdartiest genoeg.', 'Groen: is het een soloartiest of een groep?', 'Geel: zing een stukje tekst of neurie de melodie.']],
-      ['Handig om te weten', ['Herkent niemand het nummer? Dan pakt de app een andere kaart.', UNDO, SHARE]],
+      ['Handig om te weten', ['Herkent niemand het nummer? Dan pakt de app een andere kaart.', SOUND, UNDO, SHARE]],
     ],
   },
   generations: {
@@ -73,9 +74,9 @@ const RULES = {
       ],
       [
         'Zo gaat een beurt',
-        ['Laat de QR-code scannen. Het nummer komt altijd uit het tijdperk van het team aan de beurt.', TIMELINE, 'Goed: de kaart is van jullie.', 'Fout: de kaart blijft dicht. Een ander team mag het alleen proberen als het hetzelfde tijdperk heeft.', 'Daarna is het volgende team aan de beurt.'],
+        ['Laat de QR-code scannen of speel het fragment af. Het nummer komt altijd uit het tijdperk van het team aan de beurt.', TIMELINE, 'Goed: de kaart is van jullie.', 'Fout: de kaart blijft dicht. Een ander team mag het alleen proberen als het hetzelfde tijdperk heeft.', 'Daarna is het volgende team aan de beurt.'],
       ],
-      ['Handig om te weten', ['Omdat alle kaarten uit een korte periode komen, liggen de jaren dicht bij elkaar.', UNDO, SHARE]],
+      ['Handig om te weten', ['Omdat alle kaarten uit een korte periode komen, liggen de jaren dicht bij elkaar.', SOUND, UNDO, SHARE]],
     ],
   },
   bingo: {
@@ -86,7 +87,7 @@ const RULES = {
         'Zo gaat een ronde',
         [
           'De speler aan de beurt draait aan de discobal. De kleur bepaalt de vraag.',
-          'Laat de QR-code scannen en start de klok van 25 seconden.',
+          'Speel het fragment af: de klok van 25 seconden start dan vanzelf. Scan je de QR-code, start de klok dan zelf met de knop.',
           'Iedereen antwoordt tegelijk: op zijn eigen telefoon, op het toestel van de spelleider of op papier.',
           'Tik op Toon antwoord. De app kijkt de ingevulde antwoorden na; de spelleider kan dat aanpassen.',
           'Had je het goed, dan krijg je een kruisje in een vakje van die kleur. De spelleider kan een ander vakje kiezen.',
@@ -95,20 +96,38 @@ const RULES = {
       ['Vragen voor Beginner', ['Is het een soloartiest of een groep?', 'Is het nummer van vóór 2000?', 'Uit welk decennium komt het?', 'Uit welk jaar komt het? Je mag er 4 jaar naast zitten.', 'Uit welk jaar komt het? Je mag er 2 jaar naast zitten.', 'Raad je bij een van de laatste twee precies het goede jaar, dan mag je ook een kruisje van een ander wissen.']],
       ['Vragen voor Expert', ['Wat is de titel?', 'Wie is de artiest of groep?', 'Uit welk decennium komt het?', 'Uit welk jaar komt het? Je mag er 3 jaar naast zitten.', 'Uit welk jaar komt het precies?']],
       ['Gelijke stand', ['Hebben er meer spelers tegelijk een volle lijn, dan spelen alleen zij verder. Wie als enige een vraag goed heeft, wint.']],
-      ['Handig om te weten', ['Weet de app niet zeker of het een soloartiest of groep is, dan beslissen jullie samen.', UNDO, SHARE]],
+      ['Handig om te weten', ['Weet de app niet zeker of het een soloartiest of groep is, dan beslissen jullie samen.', SOUND, UNDO, SHARE]],
     ],
   },
   guess: {
     goal: 'Haal als eerste 10 punten door nummers te herkennen. Een ander aantal kiezen kan ook.',
     parts: [
-      ['Zo gaat een beurt', ['Laat de QR-code scannen, zodat het nummer gaat spelen.', 'De speler aan de beurt noemt de titel en de artiest.', 'Tik op Toon kaartje om het antwoord te zien.', 'Tik op Geraden voor 1 punt, of op Niet geraden. Daarna is de volgende speler aan de beurt.']],
-      ['Handig om te weten', ['Spreek vooraf af of alleen de titel of alleen de artiest ook telt. De app geeft geen halve punten.', 'Bij deze spelsoort speelt het jaartal geen rol.', UNDO, SHARE]],
+      ['Zo gaat een beurt', ['Laat de QR-code scannen of speel het fragment af, zodat je het nummer hoort.', 'De speler aan de beurt noemt de titel en de artiest.', 'Tik op Toon kaartje om het antwoord te zien.', 'Tik op Geraden voor 1 punt, of op Niet geraden. Daarna is de volgende speler aan de beurt.']],
+      ['Handig om te weten', ['Spreek vooraf af of alleen de titel of alleen de artiest ook telt. De app geeft geen halve punten.', 'Bij deze spelsoort speelt het jaartal geen rol.', SOUND, UNDO, SHARE]],
+    ],
+  },
+  beat: {
+    goal: 'Win als eerste 5 rondes door steeds het kaartje te spelen dat volgens de jury het best bij het nummer past. Een ander aantal kiezen kan ook.',
+    parts: [
+      ['Voorbereiding', ['Je speelt met 3 tot 10 spelers. Iedereen krijgt van de app 7 kaartjes met een uitspraak over muziek.', 'Na Start zie je de QR-code om mee te doen. Scan die met je telefoon, kies Meespelen en tik op je naam. Sta je er niet bij, dan voeg je jezelf toe; dat kan ook als het spel al bezig is.', 'De QR-code bij de vraag is die van het nummer. De code om mee te doen vind je terug onder Telefoon of speler toevoegen.', 'Geen telefoon? Tik op Kies hier en geef het toestel even door.']],
+      [
+        'Zo gaat een ronde',
+        [
+          'Eén speler is de jury. Die kiest zelf geen kaartje.',
+          'Laat de QR-code scannen, speel het fragment af, of start een nummer uit je eigen afspeellijst.',
+          'De anderen spelen elk het kaartje dat het best, of het grappigst, bij het nummer past.',
+          'Tik op Toon de kaartjes en lees ze voor. Je ziet nog niet van wie ze zijn.',
+          'De jury tikt het beste kaartje aan. De speler van dat kaartje krijgt 1 punt.',
+          'Iedereen krijgt een nieuw kaartje en de volgende speler is de jury.',
+        ],
+      ],
+      ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SOUND, UNDO, SHARE]],
     ],
   },
   free: {
     goal: 'Er is geen winnaar: je krijgt willekeurige kaarten en speelt met je eigen regels, bijvoorbeeld naast het echte spel.',
     parts: [
-      ['Zo werkt het', ['Laat de QR-code scannen, zodat het nummer gaat spelen.', 'Tik op Toon kaartje voor de artiest, het jaar en de titel.', 'Ga verder met Volgende kaart, of kies Overslaan.', 'Elke kaart komt één keer langs. Met Schudden begin je opnieuw met de hele stapel.']],
+      ['Zo werkt het', ['Laat de QR-code scannen of speel het fragment af, zodat je het nummer hoort.', 'Tik op Toon kaartje voor de artiest, het jaar en de titel.', 'Ga verder met Volgende kaart, of kies Overslaan.', 'Elke kaart komt één keer langs. Met Schudden begin je opnieuw met de hele stapel.']],
       ['Handig om te weten', ['De app houdt geen spelers of punten bij, en je kunt dit spel niet delen met een spelcode.']],
     ],
   },

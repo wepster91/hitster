@@ -3,7 +3,7 @@ import { lineOf } from './bingo.js';
 import { MAX_TOKENS, insertCard, reopen, scoreOf, usesTimeline } from './game.js';
 
 /** Midden in een kaart kunnen kaarten, kruisjes en de beurt niet veranderen; tokens en punten wel. */
-export const inRound = (g) => g.winner === null && (g.revealed || !!g.betting || !!g.placing || !!g.mic || !!g.cat || g.tries.length > 0);
+export const inRound = (g) => g.winner === null && (g.revealed || !!g.betting || !!g.placing || !!g.mic || !!g.cat || g.tries.length > 0 || (g.mode === 'beat' && (g.phase !== 'choose' || Object.keys(g.picks).length > 0)));
 
 /** Na een wijziging: heeft iemand nu gewonnen, of juist niet meer? De vorige stand blijft bewaard voor Ongedaan. */
 function settle(before, next) {
@@ -22,7 +22,7 @@ export function setTokens(g, i, n) {
   if (n < 0 || n > MAX_TOKENS || n === g.players[i].tokens) return g;
   return { ...withPlayer(g, i, { tokens: n }), undo: { ...g, undo: null } };
 }
-export const setScore = (g, i, n) => (n < 0 || g.mode !== 'guess' ? g : settle(g, withPlayer(g, i, { score: n })));
+export const setScore = (g, i, n) => (n < 0 || !['guess', 'beat'].includes(g.mode) ? g : settle(g, withPlayer(g, i, { score: n })));
 
 export function toggleCross(g, i, cell) {
   if (inRound(g) || g.mode !== 'bingo') return g;

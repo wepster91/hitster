@@ -61,7 +61,8 @@ else
   PATH="$(dirname "$NODE"):$PATH"
 
   say "App klaarzetten"
-  [ -f web/dist/index.html ] || (cd web && npm ci --no-audit --no-fund && npm run build)
+  # Altijd opnieuw bouwen: een oude web/dist zou anders ongemerkt blijven staan.
+  (cd web && npm ci --no-audit --no-fund && npm run build)
   mkdir -p server/public
   cp -R web/dist/. server/public/
   (cd server && npm ci --omit=dev --no-audit --no-fund)

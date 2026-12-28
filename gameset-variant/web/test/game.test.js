@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buyCard, canBet, dropNext, flip, placeBet, removeBet, reopen, withNext, ERAS, MIC_COLORS, contenders, dealEras, splitEras, activePlayer, catchMic, judgeTask, placeMicCard, throwMic, attempt, createGame, dealStart, finishTurn, fits, insertCard, receiver, scoreOf, skipCard, upgrade } from '../src/game.js';
+import { buyCard, canBet, dropNext, flip, placeBet, removeBet, reopen, withNext, ERAS, MIC_COLORS, contenders, dealEras, splitEras, activePlayer, catchMic, judgeTask, placeMicCard, throwMic, attempt, createGame, dealStart, finishTurn, fits, insertCard, openSlots, receiver, scoreOf, skipCard, upgrade } from '../src/game.js';
 
 const nrs = ['1', '2', '3', '4', '5', '6'];
 const deck = { order: nrs, pos: 0 };
@@ -210,4 +210,11 @@ test('Classic: oud Tijdlijn-spel krijgt tokens', () => {
   delete old.bets;
   const now = upgrade(old);
   assert.deepEqual([tokens(now), now.bets, now.tries, now.players[0].timeline.length], [[2, 2, 2], [], [], 1]);
+});
+
+test('geen keuzeplek tussen kaarten uit hetzelfde jaar, en dat kost niemand een goed antwoord', () => {
+  const t = [c('a', 1970), c('b', 1985), c('c', 1985), c('d', 1985), c('e', 2000)];
+  assert.deepEqual(openSlots(t), [0, 1, 4, 5]);
+  assert.deepEqual(openSlots([c('a', 1970)]), [0, 1]);
+  for (let y = 1960; y < 2010; y++) assert.ok(openSlots(t).some((i) => fits(t, i, y)));
 });

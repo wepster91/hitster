@@ -124,6 +124,7 @@ const ICONS = {
 
 // [icoon, kleur linksboven, kleur rechtsonder]; op alle kleuren past donkere tekst.
 const STYLE = {
+  own: ['noteStar', '#7fe0d4', '#b79bff'],
   aaaa0001: ['note', '#ff8cc0', '#ffc04d'],
   aaaa0002: ['note', '#8ee3ff', '#b8a5ff'],
   aaaa0006: ['heart', '#ff9ec7', '#ff8a7a'],
@@ -145,7 +146,7 @@ const STYLE = {
   aaaa0103: ['bingo', '#ffc04d', '#7fe08a'],
 };
 
-export const editionName = (sku) => GAMESET_NAMES[sku] || `Editie ${sku}`;
+export const editionName = (sku) => (sku === 'own' ? 'Eigen afspeellijst' : GAMESET_NAMES[sku]) || `Editie ${sku}`;
 
 export function EditionIcon({ sku }) {
   return (

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS, LINES, answerText, answersOf, bestCell, checkAnswer, reveal, roundOf, validAnswer, chooseErase, dealCards, lineOf, scoreRound, toggleExact, toggleRight } from '../src/bingo.js';
+import { LEVELS, LINES, answerText, answersOf, bestCell, checkAnswer, reveal, roundOf, validAnswer, chooseErase, dealCards, lineOf, scoreRound, startClock, toggleExact, toggleRight } from '../src/bingo.js';
 import { createGame, finishBingo, scoreOf, skipCard } from '../src/game.js';
 
 const nrs = ['1', '2', '3', '4'];
@@ -91,4 +91,12 @@ test('ingevulde antwoorden: nakijken, bonus, oude ronde telt niet', () => {
   g = reveal(g, answers, song, 1988);
   assert.deepEqual([g.revealed, Object.keys(g.right), g.exact], [true, ['0'], [0]]);
   assert.deepEqual(finishBingo(g, nrs).typed, {});
+});
+
+test('klok: start één keer, en alleen bij een open vraag', () => {
+  const g = { mode: 'bingo', winner: null, cat: 'x', revealed: false, startedAt: null };
+  const on = startClock(g);
+  assert.ok(on.startedAt > 0);
+  assert.equal(startClock(on), on);
+  for (const no of [{ cat: null }, { revealed: true }, { winner: 0 }]) assert.equal(startClock({ ...g, ...no }).startedAt, null);
 });

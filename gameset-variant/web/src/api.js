@@ -17,6 +17,7 @@ export const api = {
   gamesets: () => call('/api/gamesets'),
   gameset: (sku) => call(`/api/gamesets/${sku}`),
   cardYear: (id, title, artist) => call(`/api/card-year/${id}`, { method: 'POST', body: JSON.stringify({ title, artist }) }),
+  preview: (id) => call(`/api/preview/${id}`),
   storeYears: (list) => call('/api/years', { method: 'POST', body: JSON.stringify(list) }),
   newGame: (state) => call('/api/games', { method: 'POST', body: JSON.stringify({ state }) }),
   getGame: (code) => call(`/api/games/${encodeURIComponent(code)}`),

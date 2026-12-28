@@ -9,10 +9,6 @@ Variant van de Hitster Kaartengenerator die ook gameset-JSON van [Webster](https
 
 De editie (SKU) komt uit de bestandsnaam. Staat die er niet in, of plak je JSON, dan vraagt de app erom. De parser staat in `web/src/gameset.js`, met tests via `cd web && npm test`.
 
-## Kaartlijsten
-
-De kaartlijsten (`<SKU>.json`) staan in `server/gamesets/`. De meeste komen uit [Webster](https://codeberg.org/derkades/webster); nieuwe edities voeg je toe zoals hieronder.
-
 ## Editie toevoegen
 
 Start `voeg-editie-toe.bat` en vul de SKU in, bijvoorbeeld `aaaa0029`. Kaartnummers en Spotify-id's komen uit de database van Hitster, titels en artiesten van de openbare Spotify-pagina's. Lukt een kaart niet, dan kies je: opnieuw proberen, de editie zonder die kaart toevoegen, titel en artiest zelf invullen, of niet toevoegen. Zoek daarna de jaartallen op met `zoek-jaartallen.bat`.
@@ -23,7 +19,13 @@ Open op je telefoon `http://<ip-van-je-pc>:3001/speel` (het adres staat in het v
 
 Zet de pagina op het beginscherm (iPhone/iPad: Safari, *Deel*, *Zet op beginscherm*) voor een eigen icoon en een schermvullend spel. Icoon en naam staan in `web/public/manifest.json` en `web/public/icons/`.
 
-Speltypes (in de app staat bij elke spelsoort een i-knop met uitgebreide uitleg, uit `web/src/rules.jsx`):
+De speelpagina vraagt eerst welk spel je wilt: **Hitster** of **Match my Beat**. Een lopend spel hervat je bovenaan dat startscherm; na herladen ga je gewoon verder waar je was.
+
+**Match my Beat** (3 tot 10 spelers): iedereen heeft 7 kaartjes met een uitspraak over muziek, op zijn eigen telefoon of via *Kies hier* op het gedeelde toestel. Eén speler is de jury en kiest welk gespeeld kaartje het best bij het nummer past. De muziek komt uit een editie of uit je eigen afspeellijst. De 200 kaartjes staan in `web/src/beat-cards.js` (nieuwe achteraan toevoegen), de regels in `web/src/beat.js` en de schermen in `web/src/beat.jsx`.
+
+Onder elke QR-code kies je per toestel **QR-code** of **Fragment**: een stukje van ongeveer 30 seconden in de browser, via de openbare Deezer-API (`server/src/previews.js`). De server bewaart geen links of geluid. Deezer staat dit alleen toe voor niet-commercieel gebruik.
+
+Speltypes van Hitster (in de app staat bij elke spelsoort een i-knop met uitgebreide uitleg, uit `web/src/rules.jsx`):
 
 - **Classic** — het originele spel met tokens. Iedereen begint met één kaart en 2 tokens (hooguit 5) en legt per beurt het nieuwe kaartje op de juiste plek in zijn tijdlijn. Voordat de kaart omgaat, mogen anderen *HITSTER* roepen: met 1 token wijzen ze een andere plek aan, en hebben zij gelijk, dan stelen ze de kaart. Overslaan kost 1 token, een kaart kopen 3 tokens (daarna sla je een beurt over). Titel én artiest noemen levert 1 token op. Eerste met 10 kaarten wint.
 - **Bingo** — een speler draait aan de discobal, die kiest een van de vijf vragen (solo of groep, vóór 2000, decennium, jaar met speling; op Expert ook titel, artiest en het exacte jaar). Iedereen vult zijn antwoord in op zijn eigen telefoon (spelcode, *Meespelen*, je naam kiezen) of op het toestel van de spelleider, met een klok van 25 seconden; de app kijkt het na en de spelleider kan het aanpassen. Wie het goed heeft, krijgt een kruisje op zijn bingokaart in die kleur. De eerste volle rij, kolom of diagonaal wint. Op Beginner mag je bij precies het goede jaar een kruisje van een ander wissen. Hebben er meer tegelijk een volle lijn, dan volgt een beslissingsronde.

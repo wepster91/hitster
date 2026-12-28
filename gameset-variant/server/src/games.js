@@ -106,15 +106,16 @@ export function updateSharedGame(code, rev, state, client) {
 }
 
 /**
- * Bingo: antwoord van een speler vanaf zijn eigen telefoon. Staat naast de spelstand en
+ * Bingo en Match my Beat: antwoord van een speler vanaf zijn eigen telefoon. Staat naast de spelstand en
  * verandert het revisienummer niet, zodat antwoorden en de spelleider elkaar niet storen.
  */
 export function addAnswer(code, { player, round, value } = {}) {
   const game = getGame(code);
   if (!game) return 404;
-  const { mode, cat, revealed, players } = game.state;
+  const { mode, cat, revealed, players, winner } = game.state;
   if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
-  if (mode !== 'bingo' || !cat || revealed) return 409;
+  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'beat' && !revealed && (winner ?? null) === null;
+  if (!open) return 409;
   keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });
   return 200;
 }
@@ -142,7 +143,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (mode === 'guess' ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (mode === 'guess' || mode === 'beat' ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

@@ -16,6 +16,7 @@ export const MODES = {
   generations: { name: 'Battle of the Generations', text: 'Elk team kiest een tijdperk en krijgt alleen nummers uit die tijd.' },
   bingo: { name: 'Bingo', text: 'De discobal kiest de vraag, iedereen raadt mee. Wie heeft als eerste een volle lijn?' },
   guess: { name: 'Titel en artiest raden', text: 'Eén punt voor elk nummer dat je raadt.' },
+  beat: { name: 'Match my Beat', text: 'Speel het kaartje dat het best bij het nummer past. De jury kiest de winnaar.' }, // eigen spel, zie beat.js
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },
 };
 export const MAX_PLAYERS = 10;
@@ -89,6 +90,12 @@ export function fits(timeline, slot, year) {
   const after = timeline[slot];
   return (!before || before.year <= year) && (!after || after.year >= year);
 }
+
+/**
+ * Plekken die je kunt kiezen. Tussen twee kaarten uit hetzelfde jaar niet: daar past alleen
+ * datzelfde jaar, en dan zijn de plek ervoor en erna ook goed.
+ */
+export const openSlots = (timeline) => Array.from({ length: timeline.length + 1 }, (_, i) => i).filter((i) => i === 0 || i === timeline.length || timeline[i - 1].year !== timeline[i].year);
 
 /** Nieuwe kaart op volgorde; bij gelijke jaren op de gekozen plek als dat kan. */
 export function insertCard(timeline, card, slot = null) {

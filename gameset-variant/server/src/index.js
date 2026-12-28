@@ -8,6 +8,7 @@ import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from 
 import { addAnswer, createSharedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
+import { previewFor } from './previews.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,7 +45,7 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // De netwerkadressen zijn alleen nodig op de pc zelf (QR-code om mee te doen).
 app.get('/api/config', (req, res) =>
-  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, lan: /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(req.hostname || '') ? lanAddresses().map((a) => a.address) : [] }),
+  res.json({ spotifyApiConfigured: Boolean(ENV_ID && ENV_SECRET), maxTracks: MAX_TRACKS, beat: true, preview: true, lan: /^(localhost|127\.0\.0\.1|\[?::1\]?)$/.test(req.hostname || '') ? lanAddresses().map((a) => a.address) : [] }),
 );
 
 // De kaartengenerator (/) en het wijzigen van jaartallen: alleen na aanmelden.
@@ -143,6 +144,19 @@ app.post(
     const card = cardFor(req.params.id);
     if (!card) return res.status(404).json({ error: 'Deze kaart zit in geen enkele editie' });
     res.json(await yearFor(card.spotify, card.title, card.artists?.[0] || ''));
+  }),
+);
+
+// Fragment om in de browser af te spelen. Titel en artiest gaan niet mee, dan valt er niets te spieken.
+app.get(
+  '/api/preview/:id',
+  wrap(async (req, res) => {
+    if (!SPOTIFY_ID.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
+    if (!allow('preview', req, 120, 60_000)) return tooMany(res);
+    const card = cardFor(req.params.id);
+    const url = card && (await previewFor(card));
+    if (!url) return res.status(404).json({ error: 'Van dit nummer is geen fragment' });
+    res.set('Cache-Control', 'no-store').json({ url });
   }),
 );
 

@@ -47,6 +47,7 @@ export function Editor({ game, setGame }) {
   }
   return (
     <div className="edit">
+      {busy && game.mode === 'beat' && <p className="notice">Deze ronde is nog bezig. Punten kun je nu al aanpassen; wie de jury is, kies je bij de volgende ronde.</p>}
       {busy && (lines || game.mode === 'bingo') && (
         <p className="notice">
           Deze ronde is nog bezig. {game.players[0].tokens !== undefined && 'Tokens kun je nu al aanpassen. '}
@@ -60,12 +61,12 @@ export function Editor({ game, setGame }) {
             <h3>{p.name}</h3>
             {game.winner === null && (
               <button type="button" className="edit-turn" aria-pressed={game.turn === i} disabled={busy && game.turn !== i} onClick={() => setGame((g) => setTurn(g, i))}>
-                {game.turn === i ? 'Is aan de beurt' : 'Beurt geven'}
+                {game.mode === 'beat' ? (game.turn === i ? 'Is de jury' : 'Maak jury') : game.turn === i ? 'Is aan de beurt' : 'Beurt geven'}
               </button>
             )}
           </div>
           {p.tokens !== undefined && <Stepper label="Tokens" value={p.tokens} max={MAX_TOKENS} onChange={(d) => setGame((g) => setTokens(g, i, g.players[i].tokens + d))} />}
-          {game.mode === 'guess' && <Stepper label="Punten" value={p.score} onChange={(d) => setGame((g) => setScore(g, i, g.players[i].score + d))} />}
+          {['guess', 'beat'].includes(game.mode) && <Stepper label="Punten" value={p.score} onChange={(d) => setGame((g) => setScore(g, i, g.players[i].score + d))} />}
           {lines && (
             <>
               <div className="edit-step">

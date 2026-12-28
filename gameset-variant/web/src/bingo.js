@@ -100,6 +100,9 @@ export function spin(game, rnd = Math.random) {
 
 // ---------- ingevulde antwoorden ----------
 /** Kenmerk van deze ronde, zodat een laat antwoord niet bij de volgende vraag terechtkomt. */
+/** De 25 seconden laten lopen; doet niets als ze al lopen of er geen vraag open staat. */
+export const startClock = (g) => (g.mode === 'bingo' && g.winner === null && g.cat && !g.revealed && !g.startedAt ? { ...g, startedAt: Date.now() } : g);
+
 export const roundOf = (game) => `${game.deck.order[game.deck.pos]}-${game.cat}-${game.turn}`;
 
 /** Antwoorden per speler: op het toestel van de spelleider ingevuld, of van een eigen telefoon. */
