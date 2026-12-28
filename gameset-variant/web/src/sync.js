@@ -23,16 +23,17 @@ export function writeMeta(meta) {
 }
 
 /**
+ * remote: het spel van een ander toestel bijwerken, zonder het eigen spel op dit toestel te raken.
  * @returns {[object, Function, 'local'|'ok'|'offline', object]} spel, setter, verbinding en
  *   antwoorden die spelers op hun eigen telefoon gaven (Bingo)
  */
-export function useSync(initial, { readOnly = false, rev: startRev } = {}) {
+export function useSync(initial, { readOnly = false, remote = false, rev: startRev } = {}) {
   const [game, setGame] = useState(initial);
   const [status, setStatus] = useState(initial.code ? 'ok' : 'local');
   const [answers, setAnswers] = useState({});
   const code = initial.code;
   const meta = useRef(null);
-  if (!meta.current) meta.current = readOnly ? { rev: startRev, dirty: false } : readMeta(code);
+  if (!meta.current) meta.current = readOnly || remote ? { rev: startRev, dirty: false } : readMeta(code);
   const rev = useRef(meta.current.rev);
   const synced = useRef(meta.current.dirty ? null : initial); // laatste versie die de server ook heeft
   const latest = useRef(game);
@@ -42,7 +43,7 @@ export function useSync(initial, { readOnly = false, rev: startRev } = {}) {
   const dead = useRef(false);
 
   const dirty = () => !readOnly && latest.current !== synced.current;
-  const note = () => !readOnly && writeMeta({ code, rev: rev.current, dirty: dirty() });
+  const note = () => !readOnly && !remote && writeMeta({ code, rev: rev.current, dirty: dirty() });
 
   function accept(remote) {
     rev.current = remote.rev;

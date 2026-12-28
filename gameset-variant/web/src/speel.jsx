@@ -46,6 +46,7 @@ import {
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, spin } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall } from './bingo.jsx';
+import { Editor } from './edit.jsx';
 import { InfoButton } from './rules.jsx';
 import { EditionTile, editionName } from './editions.jsx';
 import { readMeta, useSync, writeMeta } from './sync.js';
@@ -1029,6 +1030,50 @@ function Board({ initial, onBack }) {
   );
 }
 
+/** Stand aanpassen over het spel heen; alleen op een toestel dat op /admin is aangemeld. */
+function EditOverlay({ game, setGame, onClose }) {
+  useEffect(() => {
+    const esc = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', esc);
+      document.body.style.overflow = '';
+    };
+  }, []);
+  return (
+    <div className="overlay rules-overlay" role="dialog" aria-modal="true" aria-label="Stand aanpassen" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="rules">
+        <div className="rules-text">
+          <h2>Stand aanpassen</h2>
+          <Editor game={game} setGame={setGame} />
+        </div>
+        <button type="button" className="primary" onClick={onClose} autoFocus>
+          Klaar
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Stand aanpassen vanaf /admin, terwijl het spel op andere toestellen loopt. */
+function RemoteEdit({ initial, onBack }) {
+  const [game, setGame, status] = useSync(initial.state, { remote: true, rev: initial.rev });
+  return (
+    <main className="picker remote-edit">
+      <button type="button" className="link" onClick={onBack}>
+        ‹ Beheer
+      </button>
+      <h1>Stand aanpassen</h1>
+      <p className="muted">
+        {nameOf(game.sku)} · {MODES[game.mode].name} · code {game.code}
+        {status === 'offline' ? ' · geen verbinding' : ' · wijzigingen zijn meteen te zien op de andere toestellen'}
+      </p>
+      <Editor game={game} setGame={setGame} />
+    </main>
+  );
+}
+
 function Play({ initial, host, onBack, onNew, onChange }) {
   const [game, setGame, status, sent] = useSync(initial);
   const [party, endParty] = useCelebration(game.winner);
@@ -1036,6 +1081,11 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   const [dealError, setDealError] = useState(false);
   const [checking, setChecking] = useState(false); // wacht op het jaartal
   const [adjust, setAdjust] = useState(false); // uitslag aanpassen
+  const [admin, setAdmin] = useState(false); // dit toestel is aangemeld op /admin
+  const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    api.adminStatus().then((s) => setAdmin(!!s.loggedIn)).catch(() => {});
+  }, []);
   const { songs, years, error, lookup, forget } = useCards(game.sku);
   const numbers = useMemo(() => (songs ? [...songs.keys()] : []), [songs]);
   const timelineMode = usesTimeline(game.mode);
@@ -1173,9 +1223,9 @@ function Play({ initial, host, onBack, onNew, onChange }) {
     setGame((g) => (g === game ? (mic ? placeMicCard(g, y) : classic ? flip(g, y) : attempt(g, y)) : g));
     window.scrollTo(0, 0);
   }
-  function skip() {
+  function skip(free = false) {
     land();
-    setGame(skipCard(game, numbers, classic && !noYear));
+    setGame(skipCard(game, numbers, classic && !noYear && !free));
     forget(song);
   }
   /** Classic: kaart neerleggen. Kan niemand HITSTER roepen, dan gaat hij meteen om. */
@@ -1273,6 +1323,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
         </button>
       </header>
 
+      {editing && <EditOverlay game={game} setGame={setGame} onClose={() => setEditing(false)} />}
       <aside className="side">
       <h2 className="board-title">Scorebord</h2>
       <div className={`scores ${game.players.length > 5 ? 'many' : ''}`}>
@@ -1307,6 +1358,16 @@ function Play({ initial, host, onBack, onNew, onChange }) {
           </button>
         ))}
       </div>
+
+      {admin && (
+        <button type="button" className="edit-open" onClick={() => {
+          land();
+          setPeek(null);
+          setEditing(true);
+        }}>
+          Stand aanpassen
+        </button>
+      )}
 
       {peeked && (
         <section className="peek">
@@ -1398,6 +1459,11 @@ function Play({ initial, host, onBack, onNew, onChange }) {
             )}
           </div>
 
+          {classic && !game.revealed && !betting && !noYear && (
+            <button type="button" className="link broken" disabled={checking} onClick={() => confirm('Werkt de QR-code of het nummer niet? Je krijgt een andere kaart en dat kost geen token.') && skip(true)}>
+              QR-code werkt niet?
+            </button>
+          )}
           {noYear && <div className="notice">Van dit nummer is geen jaartal gevonden. Neem een andere kaart.</div>}
         </>
       )}
@@ -1463,7 +1529,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                 {pick.team === null || !pick.color ? 'Kies team en kleur' : 'Toon opdracht'}
               </button>
             )}
-            <button type="button" className="secondary" disabled={!!flying} onClick={skip}>
+            <button type="button" className="secondary" disabled={!!flying} onClick={() => skip()}>
               Niemand herkent het
             </button>
           </>
@@ -1495,7 +1561,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
                 {checking ? 'Jaartal wordt opgezocht…' : 'Toon antwoord'}
               </button>
             )}
-            <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking} onClick={skip}>
+            <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking} onClick={() => skip()}>
               Andere kaart
             </button>
           </>
@@ -1523,7 +1589,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
               </button>
             )}
             {!betting && (noYear || (!tried.length && !mic)) && (
-              <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking || (classic && !noYear && !player.tokens)} onClick={skip}>
+              <button type="button" className={noYear ? 'primary' : 'secondary'} disabled={checking || (classic && !noYear && !player.tokens)} onClick={() => skip()}>
                 {classic && !noYear ? 'Overslaan (1 token)' : 'Andere kaart'}
               </button>
             )}
@@ -1778,11 +1844,14 @@ function codeFromLink() {
 function Speel() {
   const [game, setGame] = useState(() => upgrade(load(GAME)));
   const [view, setView] = useState(() => {
-    const toBoard = new URLSearchParams(window.location.search).has('bord'); // link vanaf /admin
+    const query = new URLSearchParams(window.location.search);
+    const toBoard = query.has('bord'); // links vanaf /admin
+    const toEdit = query.has('beheer');
     const code = codeFromLink();
-    if (code) return { name: toBoard ? 'reopen' : 'join', code };
+    if (code) return { name: toBoard || toEdit ? 'reopen' : 'join', code, ...(toEdit ? { as: 'edit' } : {}) };
     const v = load(VIEW);
     // Een scorebord moet eerst de actuele stand ophalen.
+    if (v?.name === 'edit') return { name: 'reopen', code: v.code, as: 'edit' };
     if (v?.name === 'phone' || v?.name === 'seat') return { name: 'reopen', code: v.code, as: 'phone', player: v.player };
     return v?.name === 'board' ? { name: 'reopen', code: v.code } : v || { name: 'picker' };
   });
@@ -1852,6 +1921,11 @@ function Speel() {
       if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r });
       return go({ name: 'seat', code: r.code }, { initial: r });
     }
+    if (as === 'edit') {
+      const { loggedIn } = await api.adminStatus();
+      if (!loggedIn) return window.location.replace('/admin');
+      return go({ name: 'edit', code: r.code }, { initial: { ...r, state: upgrade(r.state) } });
+    }
     if (as === 'phone') return toPicker();
     if (as === 'board') return go({ name: 'board', code: r.code }, { initial: r });
     if (game && game.winner === null && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
@@ -1876,6 +1950,17 @@ function Speel() {
       </main>
     );
   if (view.name === 'board') return <Board key={view.code} initial={view.initial} onBack={toPicker} />;
+  if (view.name === 'edit')
+    return (
+      <RemoteEdit
+        key={view.code}
+        initial={view.initial}
+        onBack={() => {
+          save(VIEW, null);
+          window.location.href = '/admin';
+        }}
+      />
+    );
   if (view.name === 'seat')
     return (
       <Seat

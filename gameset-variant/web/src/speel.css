@@ -514,3 +514,26 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .rules p { margin: 0; }
 .rules ol, .rules ul { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .rules li, .rules p { font-size: 16px; line-height: 1.5; }
+
+/* ---------- stand aanpassen (beheerder) ---------- */
+.edit-open { min-height: 44px; padding: 6px 14px; border: 1px dashed #6a6a82; border-radius: 10px; background: none; font-size: 14px; }
+.broken { justify-self: center; text-decoration: underline; padding: 8px; }
+.edit { display: grid; gap: 14px; }
+.edit-player { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.edit-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+.edit-player h3, .rules .edit-player h3 { margin: 0; font-size: 18px; color: var(--text); overflow-wrap: anywhere; }
+.edit button:not(.secondary):not(.cell) { min-height: 44px; min-width: 48px; padding: 6px 14px; border: 1px solid #6a6a82; border-radius: 10px; background: var(--panel); }
+.edit button.edit-turn[aria-pressed='true'] { background: var(--yellow); border-color: var(--yellow); color: #000; }
+.edit-step { display: flex; align-items: center; gap: 10px; }
+.edit-step > span { flex: 1; }
+.edit-step output { min-width: 32px; text-align: center; font-size: 20px; font-variant-numeric: tabular-nums; }
+.edit summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
+.edit summary::before { content: '▸'; margin-right: 8px; }
+.edit details[open] summary::before { content: '▾'; }
+.edit ul, .rules .edit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.edit li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; }
+.edit li span { min-width: 0; overflow-wrap: anywhere; }
+.edit .bingo-card { justify-self: center; }
+.edit .muted { font-size: 14px; }
+.remote-edit { max-width: 640px !important; }
+.remote-edit > .muted { margin: 0 0 16px; }

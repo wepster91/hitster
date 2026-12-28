@@ -38,7 +38,7 @@ const RULES = {
           'Kaart kopen (3 tokens): je krijgt de volgende kaart van de stapel meteen op de juiste plek, zonder te raden. Dat mag altijd, ook buiten je beurt. Daarna sla je je eerstvolgende beurt over.',
         ],
       ],
-      ['Handig om te weten', ['Is van een nummer geen jaartal bekend, dan kost een andere kaart geen token.', 'Zijn jullie het niet eens met de uitslag? Kies dan Uitslag aanpassen.', UNDO, SHARE]],
+      ['Handig om te weten', ['Werkt de QR-code of het nummer niet, tik dan op QR-code werkt niet? Je krijgt gratis een andere kaart. Ook als er geen jaartal bekend is, kost dat geen token.', 'Zijn jullie het niet eens met de uitslag? Kies dan Uitslag aanpassen.', UNDO, SHARE]],
     ],
   },
   mic: {

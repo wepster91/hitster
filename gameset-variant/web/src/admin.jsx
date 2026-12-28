@@ -58,6 +58,9 @@ function Session({ game, onRemove }) {
         <a href={`/speel?spel=${game.code}`} target="_blank" rel="noreferrer">
           Meespelen
         </a>
+        <a href={`/speel?spel=${game.code}&beheer=1`} target="_blank" rel="noreferrer">
+          Stand aanpassen
+        </a>
         {game.devices === 0 && (
           <button type="button" onClick={() => onRemove([game])}>
             Verwijderen
