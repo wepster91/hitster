@@ -52,6 +52,8 @@ import {
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, skipSpinner, spin, startClock } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall, useTimeUp } from './bingo.jsx';
+import { micAnswer, micVotes } from './mic.js';
+import { MicInbox, MicPhone, MicSeat } from './mic.jsx';
 import { Editor } from './edit.jsx';
 import { InfoButton } from './rules.jsx';
 import { EditionIcon, EditionTile, editionName } from './editions.jsx';
@@ -314,7 +316,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                   </button>
                 </div>
                 <p className="muted small">
-                  {micType === 'virtual' ? 'De app kiest willekeurig een team en een kleur.' : 'Jullie geven elke keer aan wie hem ving en welke kleur hij kreeg.'}
+                  {micType === 'virtual' ? 'De app kiest willekeurig een team en een kleur.' : 'Jullie geven elke keer aan wie hem ving en welke kleur hij kreeg.'} Teams kunnen op hun eigen telefoon antwoorden: tik na de start bovenaan op de spelcode en laat ze scannen.
                 </p>
               </fieldset>
             )}
@@ -770,7 +772,7 @@ function MicCatch({ game, flying, pick, onPick }) {
 }
 
 /** Flying Mic, stap 2: de opdracht. Het antwoord is alleen zichtbaar zolang je de knop vasthoudt. */
-function MicTask({ game, song }) {
+function MicTask({ game, song, sent }) {
   const [show, setShow] = useState(false);
   const color = MIC_COLORS[game.mic.color];
   const hide = () => setShow(false);
@@ -782,6 +784,7 @@ function MicTask({ game, song }) {
         <strong>{color.task}</strong>
         {color.hint && <small>{color.hint}</small>}
       </div>
+      <MicInbox game={game} song={song} answer={micAnswer(game, sent)} votes={micVotes(game, sent)} />
       <button
         type="button"
         className={`peek-answer ${show ? 'open' : ''}`}
@@ -1413,7 +1416,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
             </div>
           )}
           {catching && <MicCatch game={game} flying={flying} pick={pick} onPick={setPick} />}
-          {judging && <MicTask key={active} game={game} song={song} />}
+          {judging && <MicTask key={active} game={game} song={song} sent={sent} />}
           {canPlace && (
             <PlaceCard key={`${song.cardNumber}-${active}`} cards={player.timeline} slot={game.slot} onPlace={(slot) => patch({ slot })}>
               {classic && game.players.some((p) => p.tokens >= CARD_PRICE) && (
@@ -1625,11 +1628,23 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
+  if (game.mode === 'mic' && player)
+    return (
+      <MicPhone {...{ game, sent, status, party, endParty, songs, years, lookup, onSwitch }} onBack={leave} player={me}>
+        <section className="mic-own">
+          <h2>
+            Jullie tijdlijn: {scoreOf(game, player)}
+            {game.goal ? ` van ${game.goal}` : ''}
+          </h2>
+          <Timeline cards={player.timeline} />
+        </section>
+      </MicPhone>
+    );
   if (!bingo)
     return (
       <main className="picker">
         <h1>Even wachten</h1>
-        <p className="muted">Zodra de spelleider een nieuw spel Bingo of {MODES.beat.name} begint, doe je weer mee.</p>
+        <p className="muted">Zodra de spelleider een nieuw spel Bingo, Flying Mic of {MODES.beat.name} begint, doe je weer mee.</p>
         <button type="button" className="link" onClick={leave}>
           ‹ Naar het menu
         </button>
@@ -2069,7 +2084,7 @@ function Speel() {
 
   async function join(code, as, player, invite) {
     const r = await api.getGame(code);
-    if ((as === 'play' || as === 'phone') && ['bingo', 'beat'].includes(r.state.mode) && !(as === 'play' && game?.code === r.code)) {
+    if ((as === 'play' || as === 'phone') && ['bingo', 'beat', 'mic'].includes(r.state.mode) && !(as === 'play' && game?.code === r.code)) {
       if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r, invite });
       return go({ name: 'seat', code: r.code }, { initial: r });
     }
@@ -2147,7 +2162,7 @@ function Speel() {
         }}
       />
     );
-  const SeatView = view.initial?.state.mode === 'beat' || view.initial?.state.lead ? BeatSeat : Seat;
+  const SeatView = view.initial?.state.mode === 'mic' ? MicSeat : view.initial?.state.mode === 'beat' || view.initial?.state.lead ? BeatSeat : Seat;
   if (view.name === 'seat')
     return (
       <SeatView

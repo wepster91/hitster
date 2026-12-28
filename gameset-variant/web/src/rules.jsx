@@ -52,14 +52,14 @@ const RULES = {
         [
           'Laat de QR-code scannen (of speel het fragment af) en luister mee met alle teams.',
           'Herkent iemand het nummer? Gooi dan de microfoon. Bij de virtuele kiest de app een team en een kleur; bij de echte geven jullie zelf aan wie hem ving en welke kleur hij kreeg.',
-          'Dat team doet de opdracht van de kleur. De spelleider houdt Antwoord bekijken ingedrukt om te controleren.',
+          'Dat team doet de opdracht van de kleur, hardop of op de eigen telefoon. De spelleider ziet het antwoord en beslist. Twijfel je? Houd Antwoord bekijken ingedrukt.',
           'Opdracht fout? Dan mag het volgende team dezelfde opdracht proberen.',
           'Opdracht goed? Dan zien jullie de titel en artiest, en mag het team de kaart leggen. ' + TIMELINE,
           'Ligt de kaart verkeerd, dan is hij weg. Er is geen tweede kans.',
         ],
       ],
-      ['De kleuren', ['Roze: noem de titel.', 'Blauw: noem de artiest of groep. Bij een samenwerking is de hoofdartiest genoeg.', 'Groen: is het een soloartiest of een groep?', 'Geel: zing een stukje tekst of neurie de melodie.']],
-      ['Handig om te weten', ['Herkent niemand het nummer? Dan pakt de app een andere kaart.', SOUND, UNDO, SHARE, STOP]],
+      ['De kleuren', ['Roze: noem de titel.', 'Blauw: noem de artiest of groep. Bij een samenwerking is de hoofdartiest genoeg.', 'Groen: is het een soloartiest of een groep?', 'Geel: zing een stukje tekst of neurie de melodie. De andere teams stemmen op hun telefoon of het goed was; de spelleider beslist.']],
+      ['Handig om te weten', ['Meedoen met je telefoon: de spelleider tikt bovenaan op de spelcode, jij scant hem, tikt op Meespelen en kiest je team. Eén telefoon per team is genoeg.', 'Herkent niemand het nummer? Dan pakt de app een andere kaart.', SOUND, UNDO, SHARE, STOP]],
     ],
   },
   generations: {

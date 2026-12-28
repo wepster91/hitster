@@ -122,9 +122,10 @@ export function updateSharedGame(code, rev, state, client) {
 export function addAnswer(code, { player, round, value } = {}) {
   const game = getGame(code);
   if (!game) return 404;
-  const { mode, cat, revealed, players, winner } = game.state;
+  const { mode, cat, mic, placing, revealed, players, winner } = game.state;
   if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
-  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'beat' && !revealed && (winner ?? null) === null;
+  const running = !revealed && (winner ?? null) === null;
+  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'beat' && running;
   if (!open) return 409;
   if (mode === 'bingo' && game.clockAt && Date.now() - game.clockAt > ANSWER_MS + GRACE_MS) return 410;
   keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });

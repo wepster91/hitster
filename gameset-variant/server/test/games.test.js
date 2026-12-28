@@ -162,3 +162,15 @@ test('bingo: na 25 seconden neemt de server geen antwoord meer aan, op zijn eige
   updateSharedGame(code, 3, { ...state, startedAt: 9 }, 'x'); // nieuwe kaart, nieuwe klok
   assert.equal(say('1983'), 200);
 });
+
+test('flying mic: antwoorden kan alleen zolang de opdracht open staat', async () => {
+  const { addAnswer, createSharedGame, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'aaaa0001', mode: 'mic', mic: null, placing: false, revealed: false, winner: null, players: [{ name: 'A' }, { name: 'B' }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const say = () => addAnswer(code, { player: 0, round: 'r', value: 'Vogue' });
+  assert.equal(say(), 409);
+  updateSharedGame(code, 1, { ...state, mic: { team: 0, color: 'pink' } }, 'x');
+  assert.equal(say(), 200);
+  updateSharedGame(code, 2, { ...state, mic: { team: 0, color: 'pink' }, placing: true }, 'x');
+  assert.equal(say(), 409);
+});
