@@ -134,6 +134,9 @@ class Safety extends Component {
   }
 }
 
+/** Karaoke draait als eigen app op een andere server. */
+const KARAOKE_URL = 'https://deskequip.nl:8101';
+
 /** Startscherm: eerst kiezen welk spel. */
 function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick }) {
   useEffect(stopClip, []);
@@ -184,6 +187,15 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">{MODES.beat.text}</span>
             </span>
           </button>
+        </li>
+        <li>
+          <a className="game-tile" style={{ background: 'linear-gradient(135deg, #ffe14d, #ff8f8f)' }} href={KARAOKE_URL} target="_blank" rel="noopener">
+            <EditionIcon sku="aaaa0082" />
+            <span>
+              <strong>Karaoke</strong>
+              <span className="text">Zing mee en scoor punten. Telefoons zijn de microfoons.</span>
+            </span>
+          </a>
         </li>
       </ul>
       <JoinForm onJoin={onJoin} />

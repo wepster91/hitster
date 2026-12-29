@@ -29,7 +29,7 @@ Open op je telefoon `http://<ip-van-je-pc>:3001/speel` (het adres staat in het v
 
 Zet de pagina op het beginscherm (iPhone/iPad: Safari, *Deel*, *Zet op beginscherm*) voor een eigen icoon en een schermvullend spel. Icoon en naam staan in `web/public/manifest.json` en `web/public/icons/`.
 
-De speelpagina vraagt eerst welk spel je wilt: **Hitster** of **Match my Beat**. Een lopend spel hervat je bovenaan dat startscherm; na herladen ga je gewoon verder waar je was.
+De speelpagina vraagt eerst welk spel je wilt: **Hitster** of **Match my Beat**. De tegel **Karaoke** opent de karaoke-app op een andere server (`KARAOKE_URL` in `web/src/speel.jsx`). Een lopend spel hervat je bovenaan dat startscherm; na herladen ga je gewoon verder waar je was.
 
 **Match my Beat** (3 tot 10 spelers): iedereen heeft 7 kaartjes met een uitspraak over muziek, op zijn eigen telefoon of via *Kies hier* op het gedeelde toestel. Eén speler is de jury en kiest welk gespeeld kaartje het best bij het nummer past. Speelt iedereen op zijn eigen telefoon, dan speelt de jury ook de muziek af en bedient de ronde; een gedeeld toestel is dan niet nodig. De muziek komt uit een editie of uit je eigen afspeellijst. De 200 kaartjes staan in `web/src/beat-cards.js` (nieuwe achteraan toevoegen), de regels in `web/src/beat.js` en de schermen in `web/src/beat.jsx`.
 

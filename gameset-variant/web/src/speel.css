@@ -544,11 +544,11 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 
 /* ---------- startscherm: welk spel? ---------- */
 .picker ul.games { gap: 14px; margin-bottom: 20px; }
-.picker li button.game-tile { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; min-height: 132px; padding: 18px; border: 0; border-radius: 20px; color: #17121f; }
-.picker li button.game-tile svg { width: 72px; height: 72px; }
-.picker li button.game-tile strong { color: #17121f; font-size: 24px; line-height: 1.15; }
-.picker li button.game-tile .text { color: #17121f; font-size: 15px; line-height: 1.35; margin-top: 6px; }
-@media (min-width: 1000px) and (min-height: 420px) { .picker ul.games { grid-template-columns: 1fr 1fr; } }
+.picker li .game-tile.game-tile { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; min-height: 132px; padding: 18px; border: 0; border-radius: 20px; color: #17121f; text-decoration: none; }
+.picker li .game-tile.game-tile svg { width: 72px; height: 72px; }
+.picker li .game-tile.game-tile strong { color: #17121f; font-size: 24px; line-height: 1.15; }
+.picker li .game-tile.game-tile .text { color: #17121f; font-size: 15px; line-height: 1.35; margin-top: 6px; }
+@media (min-width: 1000px) and (min-height: 420px) { .picker ul.games { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Match my Beat ---------- */
 .beat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
