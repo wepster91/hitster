@@ -125,6 +125,42 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  near: {
+    goal: 'Haal als eerste 10 punten door het jaartal van elk nummer zo goed mogelijk te raden. Een ander aantal kiezen kan ook.',
+    parts: [
+      ['Voorbereiding', ['Je speelt met 2 tot 10 spelers, ieder op zijn eigen telefoon. Een extra toestel is niet nodig.', 'Na Start zie je de QR-code om mee te doen. Scan die, kies Meespelen en tik op je naam of voeg jezelf toe.']],
+      [
+        'Zo gaat een ronde',
+        [
+          'Eén speler speelt het nummer af op zijn telefoon en raadt zelf ook mee.',
+          'Vanaf dat moment heeft iedereen 25 seconden om een jaartal in te vullen. Je ziet elkaars antwoord nog niet.',
+          'Toon het jaar laat alle antwoorden zien.',
+          'Het dichtst bij: 1 punt. Precies goed: 2 punten.',
+          'Daarna speelt de volgende speler de muziek.',
+        ],
+      ],
+      ['Gelijk?', ['Zitten meer spelers er even ver naast, dan krijgen ze allemaal het punt. Te vroeg of te laat maakt niet uit.', 'Komen meer spelers tegelijk aan het doel, dan wint de hoogste score. Is die ook gelijk, dan spelen alleen zij een beslissingsronde.']],
+      ['Handig om te weten', ['Reageert de speler met de muziek niet? Tik onderaan op reageert niet, dan neemt de volgende het over.', 'Is er geen jaartal bekend? Kies dan Ander nummer.', SHARE, STOP]],
+    ],
+  },
+  buzz: {
+    goal: 'Haal als eerste 10 punten door nummers sneller te herkennen dan de rest. Een ander aantal kiezen kan ook.',
+    parts: [
+      ['Voorbereiding', ['Je speelt met 3 tot 10 spelers, ieder op zijn eigen telefoon. Een extra toestel is niet nodig.', 'Na Start zie je de QR-code om mee te doen. Scan die, kies Meespelen en tik op je naam of voeg jezelf toe.']],
+      [
+        'Zo gaat een ronde',
+        [
+          'Eén speler is de quizmaster. Die speelt het nummer af en raadt zelf niet mee.',
+          'Weet je het? Druk dan op de grote knop. De eerste die drukt mag antwoorden en de muziek stopt.',
+          'Zeg hardop de titel en de artiest. De quizmaster ziet het goede antwoord.',
+          'Eén van de twee goed: 1 punt. Allebei goed: 2 punten.',
+          'Fout: 1 punt eraf (nooit onder nul) en je doet deze ronde niet meer mee. De anderen mogen weer drukken.',
+          'Daarna is de volgende speler quizmaster.',
+        ],
+      ],
+      ['Handig om te weten', ['Gelijk drukken kan niet: de server kijkt wie het eerst binnen was. Traag wifi kan een fractie van een seconde schelen.', 'Weet niemand het? De quizmaster tikt op Niemand weet het.', 'Speel je de muziek via de QR-code, zet dan zelf de knoppen aan en de muziek stil.', 'Verkeerd getikt? De quizmaster kan het met Ongedaan terugdraaien.', SHARE, STOP]],
+    ],
+  },
   free: {
     goal: 'Er is geen winnaar: je krijgt willekeurige kaarten en speelt met je eigen regels, bijvoorbeeld naast het echte spel.',
     parts: [

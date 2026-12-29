@@ -52,6 +52,8 @@ import {
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, skipSpinner, spin, startClock } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall, useTimeUp } from './bingo.jsx';
+import { MIN_QUIZ, createQuiz, isQuiz } from './quiz.js';
+import { QuizBoard, QuizPhone } from './quiz.jsx';
 import { micAnswer, micVotes } from './mic.js';
 import { MicInbox, MicPhone, MicSeat } from './mic.jsx';
 import { Editor } from './edit.jsx';
@@ -243,17 +245,19 @@ function Setup({ sku, hasGame, onBack, onStart }) {
   const [mode, setMode] = useState(MODES[last.mode] && last.mode !== 'beat' ? last.mode : 'timeline');
   const [people, setPeople] = useState(Array.isArray(last.names) && last.names.length ? last.names : ['', '']);
   const [teams, setTeams] = useState(Array.isArray(last.teams) && last.teams.length > 1 ? last.teams : ['', '']);
-  const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, mic: 8, generations: 10, ...last.goals, bingo: 1 });
+  const [goals, setGoals] = useState({ timeline: last.goal === undefined ? 10 : last.goal, guess: 10, near: 10, buzz: 10, mic: 8, generations: 10, ...last.goals, bingo: 1 });
   const [micType, setMicType] = useState(last.micType || 'virtual');
   const [level, setLevel] = useState(LEVELS[last.level] ? last.level : 'easy');
   const [lead, setLead] = useState(last.lead !== false);
   const isBingo = mode === 'bingo';
-  const phones = isBingo && lead;
+  const quiz = isQuiz(mode);
+  const phones = quiz || (isBingo && lead);
   const isMic = mode === 'mic';
   const isEras = mode === 'generations';
   const isTeams = usesTeams(mode);
-  const [names, setNames] = isTeams ? [teams, setTeams] : [people, setPeople];
-  const [min, max, who] = isTeams ? [2, MAX_TEAMS, 'Team'] : [1, MAX_PLAYERS, 'Speler'];
+  const [min, max, who] = isTeams ? [2, MAX_TEAMS, 'Team'] : [MIN_QUIZ[mode] ?? 1, MAX_PLAYERS, 'Speler'];
+  const [saved, setNames] = isTeams ? [teams, setTeams] : [people, setPeople];
+  const names = saved.length < min ? Array.from({ length: min }, (_, i) => saved[i] ?? '') : saved;
   // Aantal kaarten per tijdperk in deze editie (alleen kaarten met een bekend jaartal).
   const [stock, setStock] = useState(null);
   const [chosen, setChosen] = useState(Array.isArray(last.eras) ? last.eras : []);
@@ -320,6 +324,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
                 </p>
               </fieldset>
             )}
+            {quiz && <p className="muted small quiz-note">Iedereen speelt op zijn eigen telefoon, ook wie de muziek afspeelt. {mode === 'buzz' ? 'Elke ronde is iemand anders de quizmaster.' : 'Elke ronde speelt iemand anders de muziek.'}</p>}
             {isBingo && <HowToPlay lead={lead} onChange={setLead} leader="Wie aan de discobal draait" />}
             {isBingo && (
               <fieldset>
@@ -858,6 +863,7 @@ function Board({ initial, onBack }) {
     if (open) lookup(song);
   }, [open, song]);
   if (wasEnded(game)) return <Ended onBack={onBack} />;
+  if (isQuiz(game.mode)) return <QuizBoard {...{ game, sent, startedAt, years, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   if (game.mode === 'beat') return <BeatBoard {...{ game, sent, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   const year = song ? years[song.spotifyId] : undefined;
   const withTimeline = usesTimeline(game.mode);
@@ -1222,7 +1228,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   }, []);
 
   if (wasEnded(game)) return <Ended onBack={onBack} />;
-  if (game.mode === 'beat') return null; // een ander toestel begon Match my Beat met deze code
+  if (game.mode === 'beat' || isQuiz(game.mode)) return null; // een ander toestel begon Match my Beat met deze code
   const alone = game.players.length === 1;
   const outcome = cat && game.revealed ? scoreRound(game) : null;
   const wins = to !== null && game.goal !== null && scoreOf(game, game.players[to]) + 1 >= game.goal;
@@ -1629,6 +1635,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
+  if (isQuiz(game.mode) && player) return <QuizPhone {...{ game, sent, status, startedAt, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
   if (game.mode === 'mic' && player)
     return (
       <MicPhone {...{ game, sent, status, party, endParty, songs, years, lookup, onSwitch, PlaceCard }} onBack={leave} player={me}>
@@ -1645,7 +1652,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
     return (
       <main className="picker">
         <h1>Even wachten</h1>
-        <p className="muted">Zodra de spelleider een nieuw spel Bingo, Flying Mic of {MODES.beat.name} begint, doe je weer mee.</p>
+        <p className="muted">Zodra de spelleider een nieuw spel begint waarbij je op je telefoon meespeelt, doe je weer mee.</p>
         <button type="button" className="link" onClick={leave}>
           ‹ Naar het menu
         </button>
@@ -2009,7 +2016,7 @@ function Speel() {
       const numbers = songs.map((s) => s.cardNumber);
       let deck = loadDeck(sku, numbers);
       if (deck.pos >= deck.order.length) deck = newDeck(numbers);
-      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : createGame({ sku, mode, goal, names, deck, micType, level, lead });
+      const fresh = mode === 'generations' ? startEras({ sku, mode, goal, names, eras }, songs, years) : isQuiz(mode) ? createQuiz({ sku, mode, goal, names, deck }) : createGame({ sku, mode, goal, names, deck, micType, level, lead });
       if (lead) return await beginPhones(fresh, code);
       await begin(fresh, code);
     } catch (e) {
@@ -2085,7 +2092,7 @@ function Speel() {
 
   async function join(code, as, player, invite) {
     const r = await api.getGame(code);
-    if ((as === 'play' || as === 'phone') && ['bingo', 'beat', 'mic'].includes(r.state.mode) && !(as === 'play' && game?.code === r.code)) {
+    if ((as === 'play' || as === 'phone') && (['bingo', 'beat', 'mic'].includes(r.state.mode) || isQuiz(r.state.mode)) && !(as === 'play' && game?.code === r.code)) {
       if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r, invite });
       return go({ name: 'seat', code: r.code }, { initial: r });
     }
@@ -2095,12 +2102,21 @@ function Speel() {
       return go({ name: 'edit', code: r.code }, { initial: { ...r, state: upgrade(r.state) } });
     }
     if (as === 'phone') return toHome();
-    if (as === 'board') return go({ name: 'board', code: r.code }, { initial: r });
+    if (as === 'board' || (as === 'host' && isQuiz(r.state.mode))) return go({ name: 'board', code: r.code }, { initial: r });
     if (running(game) && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
     writeMeta({ code: r.code, rev: r.rev, dirty: false });
     keep(upgrade(r.state));
     return play(false);
   }
+
+  // Een ander toestel begon met deze code een spel dat je op je eigen telefoon speelt.
+  useEffect(() => {
+    if (view.name === 'play' && game?.code && isQuiz(game.mode)) {
+      const { code } = game;
+      keep(null);
+      join(code, 'phone').catch(toHome);
+    }
+  }, [view.name, game?.mode]);
 
   // Op het startscherm: spellen die elders gewonnen of beëindigd zijn, niet meer aanbieden.
   useEffect(() => {

@@ -16,6 +16,8 @@ export const MODES = {
   mic: { name: 'Flying Mic', text: 'Teams vangen de microfoon, doen de opdracht van de kleur en leggen de kaart.' },
   generations: { name: 'Battle of the Generations', text: 'Elk team kiest een tijdperk en krijgt alleen nummers uit die tijd.' },
   bingo: { name: 'Bingo', text: 'De discobal kiest de vraag, iedereen raadt mee. Wie heeft als eerste een volle lijn?' },
+  near: { name: 'Dichtste bij het jaar', text: 'Iedereen vult een jaartal in. Wie er het dichtst bij zit, krijgt het punt.' }, // eigen spellen, zie quiz.js
+  buzz: { name: 'Snelste vinger', text: 'Herken je het nummer? Druk als eerste en noem titel en artiest.' },
   guess: { name: 'Titel en artiest raden', text: 'Eén punt voor elk nummer dat je raadt.' },
   beat: { name: 'Match my Beat', text: 'Speel het kaartje dat het best bij het nummer past. De jury kiest de winnaar.' }, // eigen spel, zie beat.js
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },

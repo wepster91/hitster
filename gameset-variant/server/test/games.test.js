@@ -174,3 +174,26 @@ test('flying mic: antwoorden kan alleen zolang de opdracht open staat', async ()
   updateSharedGame(code, 2, { ...state, mic: { team: 0, color: 'pink' }, placing: true }, 'x');
   assert.equal(say(), 409);
 });
+
+test('snelste vinger: alleen de eerste druk per poging telt', async () => {
+  const { addAnswer, createSharedGame, getGame, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'aaaa0001', mode: 'buzz', turn: 0, open: false, out: [], revealed: false, winner: null, players: [{ name: 'A' }, { name: 'B' }, { name: 'C' }, { name: 'D' }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const press = (player, round = 'r0') => addAnswer(code, { player, round, value: 'x' });
+  assert.equal(press(1), 409); // de muziek speelt nog niet
+  updateSharedGame(code, 1, { ...state, open: true }, 'x');
+  assert.deepEqual([press(0), press(2), press(1), press(2)], [409, 200, 409, 200]);
+  assert.deepEqual(Object.keys(getGame(code).answers), ['2']);
+  updateSharedGame(code, 2, { ...state, open: true, out: [2] }, 'x');
+  assert.deepEqual([press(3), press(2, 'r1'), press(3, 'r1'), press(1, 'r1')], [409, 409, 200, 409]);
+});
+
+test('dichtste bij het jaar: na de tijd geen antwoord meer', async (t) => {
+  const { addAnswer, createSharedGame } = await import('../src/games.js');
+  t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+  const { code } = createSharedGame({ sku: 'aaaa0001', mode: 'near', startedAt: 5, revealed: false, winner: null, players: [{ name: 'A' }], deck: { order: ['1'], pos: 0 } });
+  const say = () => addAnswer(code, { player: 0, round: 'r', value: '1980' });
+  assert.equal(say(), 200);
+  t.mock.timers.tick(27_000);
+  assert.equal(say(), 410);
+});

@@ -645,3 +645,17 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .mic-vote .pair button { min-height: 64px; font-size: 22px; }
 .mic-vote .pair button[aria-pressed='true'] { outline: 3px solid #fff; outline-offset: 2px; }
 .mic-own { display: grid; gap: 8px; width: 100%; min-width: 0; text-align: center; }
+
+/* Dichtste bij het jaar en Snelste vinger */
+.buzzer { justify-self: center; width: min(74vw, 300px); aspect-ratio: 1; margin: 8px auto; border: 0; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #ff8fbd, #ff2e74 55%, #b80f4b); color: #000; font-size: 28px; font-weight: 800; box-shadow: 0 12px 0 #7a0a33; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.buzzer:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 4px 0 #7a0a33; }
+.buzzer:disabled { background: #2a2a38; color: #b9b9ca; box-shadow: 0 12px 0 #181822; opacity: 1; font-size: 22px; }
+.buzzer.mine:disabled { background: #22e08a; color: #000; box-shadow: 0 12px 0 #0d7a49; font-size: 30px; }
+.guesses { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.guesses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); text-align: left; }
+.guesses li strong { font-size: 20px; }
+.guesses li span { overflow-wrap: anywhere; }
+.guesses li span:last-child { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.guesses li.got { background: #22e08a; border-color: #22e08a; color: #000; }
+.guesses li.got span:last-child { color: #000; }
+.quiz-note { margin: 0 0 18px; }

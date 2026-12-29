@@ -122,12 +122,14 @@ export function updateSharedGame(code, rev, state, client) {
 export function addAnswer(code, { player, round, value } = {}) {
   const game = getGame(code);
   if (!game) return 404;
-  const { mode, cat, mic, placing, revealed, players, winner } = game.state;
+  const { mode, cat, mic, placing, revealed, players, winner, turn, out } = game.state;
   if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
   const running = !revealed && (winner ?? null) === null;
-  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'beat' && running;
+  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'buzz' ? running && !!game.state.open : (mode === 'beat' || mode === 'near') && running;
   if (!open) return 409;
-  if (mode === 'bingo' && game.clockAt && Date.now() - game.clockAt > ANSWER_MS + GRACE_MS) return 410;
+  // Snelste vinger: per poging telt alleen de eerste druk die hier binnenkomt.
+  if (mode === 'buzz' && (player === turn || out?.includes(player) || Object.entries(game.answers || {}).some(([i, a]) => a.round === round && Number(i) !== player))) return 409;
+  if ((mode === 'bingo' || mode === 'near') && game.clockAt && Date.now() - game.clockAt > ANSWER_MS + GRACE_MS) return 410;
   keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });
   return 200;
 }
@@ -155,7 +157,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (mode === 'guess' || mode === 'beat' ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (['guess', 'beat', 'near', 'buzz'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

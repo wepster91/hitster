@@ -76,3 +76,14 @@ export function useClip(id, onPlay) {
   }, [id]);
   return { ...(now.id === id ? now : { status: 'loading', at: 0 }), toggle: () => toggle(id, onPlay) };
 }
+
+/** Even stil, bijvoorbeeld als iemand bij Snelste vinger drukt. Geeft terug of er iets speelde. */
+export function pauseClip() {
+  if (state.status !== 'playing') return false;
+  player().pause();
+  return true;
+}
+/** Verder waar het fragment gebleven was. */
+export function resumeClip() {
+  if (audio?.getAttribute('src')) audio.play().catch(() => {}); // lukt het niet, dan staat de afspeelknop er nog
+}
