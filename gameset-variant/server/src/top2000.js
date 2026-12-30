@@ -22,8 +22,9 @@ export const artistKeys = (s) => {
   return [...new Set([...parts, plain(s).replace(/ and /g, ' ')].map(squash).filter(Boolean))];
 };
 // Artiesten in de lijst van 2026 waarvan geen enkele editie het type kent; de rest daarvan is een groep.
-const SOLO = new Set("2Pac|Alan Walker|Amanda Marshall|Andrea Bocelli|B.B. King|Barbara Pravi|Barry Ryan|Ben Howard|Bente|Beth Hart|Black|Bonnie Raitt|Carole King|Cat Stevens|Chappell Roan|Chris Stapleton|Chris de Burgh|DJ Paul Elstak|Damien Rice|Daniël Lohues|Danny Vera|Dean Lewis|Djo|Duncan Browne|Eddie Vedder|Ede Staal|Eefje de Visser|Ella Langley|Elvis Costello|Etta James|Eva Cassidy|Fish|Floor Jansen|Frank Ocean|Froukje|Gigi D'agostino|Gilbert Bécaud|Gracie Abrams|Gé Reinders|Harrie Jekkers|Iggy Pop|Jackson Browne|James Taylor|Jamie Miller|Janis Ian|Jason Paige|Jean Michel Jarre|Jeff Buckley|Jim Croce|Joe Jackson|John Farnham|John Hiatt|Jonathan Jeremiah|Joni Mitchell|Julio Iglesias|Karin Bloemen|Kenny Rogers|Kim Wilde|LP|Lee Towers|Leonard Cohen|Lex Uiting|Lisa Lois|Ludovico Einaudi|Luke Combs|Maarten van Roozendaal|Marc Cohn|Marco Borsato|Mark Knopfler|Melanie|Melissa Etheridge|Michael Kiwanuka|Natasha Bedingfield|Nina Hagen|Norah Jones|Olivia Dean|Otis Redding|Paolo Conte|Paolo Nutini|Paul Kalkbrenner|Paul Weller|Rag'n'Bone Man|Ralph McTell|Robert Long|Robert Miles|Rufus Wainwright|Rutger van Barneveld|Sam Fender|Sienna Spiro|Snowy White|Sophie Straat|Spinvis|Stevie Ray Vaughan|Sting|Tanita Tikaram|Tom Petty|Tom Waits|Tori Amos|Typhoon|Vance Joy|Willie Nelson|Xavier Rudd|YUNGBLUD|Yann Tiersen|Zach Bryan|Zucchero".split('|').map((a) => artistKeys(a).at(-1)));
-const UNSURE = new Set(['Hiigo', 'Kyteman', 'Novastar', 'Is Ook Schitterend'].map((a) => artistKeys(a).at(-1)));
+const SOLO = new Set("2Pac|Alan Walker|Amanda Marshall|Andrea Bocelli|B.B. King|Barbara Pravi|Barry Ryan|Ben Howard|Bente|Beth Hart|Black|Bonnie Raitt|Carole King|Cat Stevens|Chappell Roan|Chris Stapleton|Chris de Burgh|DJ Paul Elstak|Damien Rice|Daniël Lohues|Danny Vera|Dean Lewis|Djo|Duncan Browne|Eddie Vedder|Ede Staal|Eefje de Visser|Ella Langley|Elvis Costello|Etta James|Eva Cassidy|Fish|Floor Jansen|Frank Ocean|Froukje|Gigi D'agostino|Gilbert Bécaud|Gracie Abrams|Gé Reinders|Harrie Jekkers|Iggy Pop|Jackson Browne|James Taylor|Jamie Miller|Janis Ian|Jason Paige|Jean Michel Jarre|Jeff Buckley|Jim Croce|Joe Jackson|John Farnham|John Hiatt|Jonathan Jeremiah|Joni Mitchell|Julio Iglesias|Karin Bloemen|Kenny Rogers|Kim Wilde|LP|Lee Towers|Leonard Cohen|Lex Uiting|Lisa Lois|Ludovico Einaudi|Luke Combs|Maarten van Roozendaal|Marc Cohn|Marco Borsato|Mark Knopfler|Melanie|Melissa Etheridge|Michael Kiwanuka|Natasha Bedingfield|Nina Hagen|Norah Jones|Olivia Dean|Otis Redding|Paolo Conte|Paolo Nutini|Paul Kalkbrenner|Paul Weller|Rag'n'Bone Man|Ralph McTell|Robert Long|Robert Miles|Rufus Wainwright|Rutger van Barneveld|Sam Fender|Sienna Spiro|Snowy White|Sophie Straat|Spinvis|Stevie Ray Vaughan|Sting|Tanita Tikaram|Tom Petty|Tom Waits|Tori Amos|Typhoon|Vance Joy|Willie Nelson|Xavier Rudd|YUNGBLUD|Yann Tiersen|Zach Bryan|Zucchero|Youp van 't Hek|Frans Halsema|Claudia de Breij|Michel Fugain|Paul de Leeuw|Al Stewart|Coolio|Jaap Reesema|Pommelien Thijs|Hannah Mae|Valensia|Ennio Morricone|Meau|Enya|Henk Westbroek|Art Garfunkel|Herman Brood|Joost|Dermot Kennedy|Chi Coltrane|Sef|Maaike Ouboter|Drs. P|Maan|Dotan|Robert Plant|Roberta Flack|Alain Clark|René Karst|Ronan Keating|Grace Jones|John Miles|Owl City".split('|').map((a) => artistKeys(a).at(-1)));
+// Hier spreken de kaarten elkaar tegen of klopt de kaart niet.
+const FIXED = new Map(Object.entries({ 'The Beatles': 'group', 'Bon Jovi': 'group', 'The Offspring': 'group', 'Elvis Presley': 'solo', 'Jimi Hendrix': 'solo', 'Alice Cooper': 'solo', '2Pac': 'solo', 'Guus Meeuwis': 'solo', Kyteman: 'solo', Roxette: 'group', Triggerfinger: 'group', Jamiroquai: 'group' }).map(([a, t]) => [artistKeys(a).at(-1), t]));
 const cleanTitle = (s) => s.replace(/\s*\((albumversie|album version|single version|singleversie)\)/i, '');
 
 /** Lijst en kaarten koppelen: zelfde titel, de hoofdartiest doet mee en geen live- of remixversie door elkaar. */
@@ -83,12 +84,13 @@ export function combine(list, cards, extra) {
 
 /** Solo of groep bij artiesten zonder kaart; null = niet zeker, dan beoordelen de spelers het zelf. */
 function typeOf(song, known, year) {
-  if (song.card.artist_type) return song.card.artist_type;
   if (song.keys.length > 2) return 'group'; // samenwerking
   const key = song.keys.at(-1);
+  if (FIXED.has(key)) return FIXED.get(key);
+  if (song.card.artist_type) return song.card.artist_type;
   if (known.has(key)) return known.get(key);
   if (SOLO.has(key)) return 'solo';
-  return year === 2026 && !UNSURE.has(key) ? 'group' : null; // voor deze lijst zijn alle namen nagelopen
+  return year === 2026 ? 'group' : null; // voor deze lijst zijn alle namen nagelopen
 }
 
 let cache = null;

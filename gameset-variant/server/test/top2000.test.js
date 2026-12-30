@@ -53,3 +53,11 @@ test('links koppelen op naam, en op plek als titel of artiest klopt', async () =
   const names = { [a]: { title: 'Tweede - Remaster', artist: 'Bob' }, [b]: { title: 'Eerste', artist: 'Ada' }, [c]: { title: 'Lied', artist: 'Cor' }, [d]: { title: 'Heel iets anders', artist: 'Iemand' } };
   assert.deepEqual(assign(list, [a, b, c, d], names), { 1: b, 2: a, 3: c });
 });
+
+test('elk nummer heeft een jaartal en solo of groep, per artiest steeds hetzelfde', () => {
+  const g = topGameset();
+  const types = {};
+  for (const c of g.cards) (types[c.artists[0]] ??= new Set()).add(g.types[c.spotify]);
+  assert.deepEqual(Object.entries(types).filter(([, t]) => t.size !== 1 || t.has(undefined)).map(([a]) => a), []);
+  assert.deepEqual([[...types['The Beatles']], [...types['Elvis Presley']]], [['group'], ['solo']]);
+});
