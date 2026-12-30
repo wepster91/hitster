@@ -69,9 +69,10 @@ export function PartySetup({ saved, onBack, onStart }) {
 // ---------- speelbord ----------
 const pentagon = (x, y, r) => Array.from({ length: 5 }, (_, i) => [x + r * Math.sin((i * 72 * Math.PI) / 180), y - r * Math.cos((i * 72 * Math.PI) / 180)].map((n) => n.toFixed(1)).join(',')).join(' ');
 
-function BoardMap({ game, onNode }) {
+function BoardMap({ game, onNode, motion }) {
+  const { walking, rolling } = motion;
   const teams = teamsOf(game);
-  const options = game.phase === 'move' && game.winner === null ? game.options : [];
+  const options = game.phase === 'move' && game.winner === null && !rolling ? game.options : [];
   return (
     <svg className="pboard" viewBox="0 0 1000 1000" role="img" aria-label={`Speelbord. ${teams.map((i) => `${game.players[i].name}: ${game.players[i].pos ? nodeName(game.players[i].pos) : 'midden'}`).join('. ')}`}>
       <g stroke="#4b4664" strokeWidth="10" strokeLinecap="round">
@@ -103,14 +104,18 @@ function BoardMap({ game, onNode }) {
         );
       })}
       {teams.map((i) => {
-        const n = BOARD[game.players[i].pos];
-        const spot = game.players[i].pos ? [0, 0] : [[-38, -38], [38, -38], [-38, 38], [38, 38]][i];
+        const goes = walking?.team === i;
+        const pos = goes ? walking.node : game.players[i].pos;
+        const n = BOARD[pos];
+        const spot = pos ? [0, 0] : [[-38, -38], [38, -38], [-38, 38], [38, 38]][i];
         return (
-          <g key={i} className={`pawn ${game.winner === null && game.turn === i ? 'on' : ''}`} style={{ transform: `translate(${n.x + spot[0]}px, ${n.y + spot[1]}px)` }}>
-            <circle r="31" fill={TEAM[i]} stroke="#fff" strokeWidth="7" />
-            <text dy=".36em" textAnchor="middle" fontSize="32" fontWeight="800" fill="#14101f">
-              {game.players[i].name[0].toUpperCase()}
-            </text>
+          <g key={i} className={`pawn ${goes ? 'goes' : ''} ${game.winner === null && game.turn === i ? 'on' : ''}`} style={{ transform: `translate(${n.x + spot[0]}px, ${n.y + spot[1]}px)` }}>
+            <g key={goes ? walking.i : 'rust'} className={goes && walking.i && walking.i < game.walk.path.length ? 'hop' : ''}>
+              <circle r="31" fill={TEAM[i]} stroke="#fff" strokeWidth="7" />
+              <text dy=".36em" textAnchor="middle" fontSize="32" fontWeight="800" fill="#14101f">
+                {game.players[i].name[0].toUpperCase()}
+              </text>
+            </g>
           </g>
         );
       })}
@@ -118,14 +123,60 @@ function BoardMap({ game, onNode }) {
   );
 }
 
-function Die({ n, spin }) {
+// Per getal de stand van de kubus waarbij dat vlak voor ligt.
+const TURNED = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+function Die({ n, rolling }) {
+  const [x, y] = TURNED[n || 5];
   return (
-    <span className="pdie" key={spin} role="img" aria-label={n ? `${n} gegooid` : 'Dobbelsteen'}>
-      {Array.from({ length: 9 }, (_, i) => (
-        <i key={i} className={(DOTS[n] || DOTS[5]).includes(i) ? 'dot' : ''} />
-      ))}
+    <span className={`pdie ${rolling ? 'rolling' : ''}`} role="img" aria-label={rolling ? 'De dobbelsteen rolt' : n ? `${n} gegooid` : 'Dobbelsteen'}>
+      <span className="cube" style={{ '--x': `${x}deg`, '--y': `${y}deg` }}>
+        {[1, 2, 3, 4, 5, 6].map((f) => (
+          <span key={f} className={`pface f${f}`}>
+            {Array.from({ length: 9 }, (_, i) => (
+              <i key={i} className={DOTS[f].includes(i) ? 'dot' : ''} />
+            ))}
+          </span>
+        ))}
+      </span>
     </span>
   );
+}
+
+// ---------- animaties ----------
+const ROLL_MS = 1500;
+const STEP_MS = 380;
+const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Telt bij een nieuwe key van 0 tot count; daarna, en bij het openen van het scherm, null. */
+function useSteps(key, count, ms) {
+  const [done, setDone] = useState(key);
+  const [at, setAt] = useState({ key, i: 0 });
+  const active = key !== null && key !== done && !still();
+  useEffect(() => {
+    if (!active) return undefined;
+    let i = 0;
+    const id = setInterval(() => {
+      i++;
+      if (i >= count) {
+        clearInterval(id);
+        setDone(key);
+      } else setAt({ key, i });
+    }, ms);
+    return () => clearInterval(id);
+  }, [key, active]);
+  return active ? (at.key === key ? at.i : 0) : null;
+}
+
+/** Wat er nu beweegt. Elk scherm speelt dit zelf af; de spelstand is dan al verder. */
+function useMotion(game) {
+  const { walk, last } = game;
+  const die = last?.stuck ? last.die : game.phase === 'move' ? game.die : null;
+  const rolling = useSteps(die ? `${game.id}:${game.step}` : null, 1, ROLL_MS) !== null;
+  // Eén tel extra op het eindvakje, voordat de opdracht verschijnt.
+  const i = useSteps(walk ? `${game.id}:${walk.key}` : null, walk ? walk.path.length + 1 : 0, STEP_MS);
+  const walking = i === null ? null : { team: walk.team, node: walk.path[Math.min(i, walk.path.length - 1)], i };
+  const team = game.players[rolling && last?.stuck ? last.team : walking ? walking.team : game.turn].name;
+  return { rolling, die, walking, moving: rolling || !!walking, text: rolling ? `${team} gooit…` : walking ? `${team} loopt…` : null };
 }
 
 const Teams = ({ game }) => (
@@ -307,7 +358,10 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
   const player = game.players[me];
   const live = game.winner === null;
   const mine = live && game.turn === me;
-  const { phase, task } = game;
+  const motion = useMotion(game);
+  const { moving } = motion;
+  const phase = moving ? 'motion' : game.phase; // eerst de beweging, dan pas de volgende stap
+  const task = moving ? null : game.task;
   const who = game.players[game.turn].name;
   const running = live && phase === 'run';
   const timeUp = useTimeUp(running ? startedAt : null, PARTY_SECONDS);
@@ -323,7 +377,8 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
   }, [mine, phase, timeUp]);
 
   let title;
-  if (!live) title = `${game.players[game.winner].name} wint!`;
+  if (moving) title = motion.text;
+  else if (!live) title = `${game.players[game.winner].name} wint!`;
   else if (phase === 'lobby') title = enough ? 'Is iedereen er?' : 'Wachten op teams';
   else if (phase === 'roll') title = mine ? 'Jullie zijn aan de beurt' : `${who} is aan de beurt`;
   else if (phase === 'move') title = mine ? `${game.die} gegooid. Waar gaan jullie heen?` : `${who} gooide ${game.die}`;
@@ -359,9 +414,14 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
         {error && <div className="notice bad">{error}</div>}
         {live && phase === 'lobby' && <p className="beat-hint">Open het speelbord op een tv, laptop of tablet: ga daar naar deze site, vul code {game.code} in en kies Scorebord.</p>}
 
+        {motion.rolling && (
+          <div className="pthrow">
+            <Die n={motion.die} rolling />
+          </div>
+        )}
         {live && phase === 'roll' && (mine ? (
           <button type="button" className="proll" disabled={busy} onClick={() => change((g) => roll(g))}>
-            <Die spin={game.step} />
+            <Die />
             Gooi de dobbelsteen
           </button>
         ) : <p className="beat-hint">Kijk mee op het speelbord.</p>)}
@@ -377,7 +437,7 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
             ))}
           </div>
         )}
-        {live && ['roll', 'move'].includes(phase) && <BoardMap game={game} onNode={mine && !busy ? (n) => change((g) => moveTo(g, n)) : null} />}
+        {live && ['roll', 'move', 'motion'].includes(phase) && <BoardMap game={game} motion={motion} onNode={mine && !busy && !moving ? (n) => change((g) => moveTo(g, n)) : null} />}
 
         {running && <Countdown startedAt={startedAt} seconds={PARTY_SECONDS} />}
         {live && task && <TaskHead task={task} />}
@@ -447,17 +507,25 @@ export function PartyBoard({ game, status, startedAt, party, endParty, onBack })
   const { busy, error, change } = useMoves(game);
   const { host, link } = useJoinLink(game.code);
   const live = game.winner === null;
-  const { phase, task } = game;
+  const motion = useMotion(game);
+  const { moving } = motion;
+  const phase = moving ? 'motion' : game.phase;
+  const task = moving ? null : game.task;
   const team = game.players[game.turn];
   const running = live && phase === 'run';
   const timeUp = useTimeUp(running ? startedAt : null, PARTY_SECONDS);
   const free = game.players.length < MAX_TEAMS || game.players.some(isFree);
-  const title = !live ? `${game.players[game.winner].name} wint!` : phase === 'lobby' ? MODES.party.name : phase === 'final' ? `Eindopdracht voor ${team.name}` : `${team.name} is aan de beurt`;
+  const title = moving ? motion.text : !live ? `${game.players[game.winner].name} wint!` : phase === 'lobby' ? MODES.party.name : phase === 'final' ? `Eindopdracht voor ${team.name}` : `${team.name} is aan de beurt`;
   return (
     <main className="board party">
       {party && !live && <Celebration name={game.players[game.winner].name} detail="Alle kleuren en de eindopdracht!" onClose={endParty} />}
       <div className="pstage">
-        <BoardMap game={game} onNode={busy ? null : (n) => change((g) => moveTo(g, n))} />
+        {motion.rolling && (
+          <div className="pthrow">
+            <Die n={motion.die} rolling />
+          </div>
+        )}
+        <BoardMap game={game} motion={motion} onNode={busy || moving ? null : (n) => change((g) => moveTo(g, n))} />
       </div>
       <aside>
         <header>
@@ -468,7 +536,7 @@ export function PartyBoard({ game, status, startedAt, party, endParty, onBack })
           <InfoButton mode="party" />
         </header>
         <h1 className="turn" aria-live="polite">
-          {live && phase !== 'lobby' && <i style={{ background: TEAM[game.turn] }} />}
+          {live && phase !== 'lobby' && !(motion.rolling && game.last?.stuck) && <i style={{ background: TEAM[game.turn] }} />}
           {title}
         </h1>
         {error && <div className="notice bad">{error}</div>}
@@ -487,13 +555,13 @@ export function PartyBoard({ game, status, startedAt, party, endParty, onBack })
         {(!live || ['roll', 'move', 'final'].includes(phase)) && game.last && <p className="plast">{lastText(game)}</p>}
         {live && phase === 'roll' && (
           <button type="button" className="proll" disabled={busy} onClick={() => change((g) => roll(g))}>
-            <Die spin={game.step} />
+            <Die />
             Gooien
           </button>
         )}
         {live && phase === 'move' && (
           <div className="pthrown">
-            <Die n={game.die} spin={game.step} />
+            <Die n={game.die} />
             <p>Kies een vakje: {game.options.map((_, k) => LETTERS[k]).join(', ')}</p>
           </div>
         )}

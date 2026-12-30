@@ -56,6 +56,19 @@ export function reachable(from, steps) {
   return [...ends].sort((a, b) => a - b);
 }
 
+/** De vakjes waar de pion overheen loopt, met begin en eind erbij. */
+export function pathTo(from, to, steps) {
+  const walk = (at, prev, left) => {
+    if (!left) return at === to ? [at] : null;
+    for (const n of BOARD[at].next) {
+      const rest = n !== prev && n !== 0 && walk(n, at, left - 1);
+      if (rest) return [at, ...rest];
+    }
+    return null;
+  };
+  return walk(from, null, steps) || [from, to];
+}
+
 // ---------- spel ----------
 const clean = { die: null, options: [], task: null, startedAt: null };
 const team = { pos: 0, discs: [], score: 0 };
@@ -77,6 +90,7 @@ export function createParty({ names = ['', ''], quick = false, cards = newCards(
     cards,
     ...clean,
     last: null,
+    walk: null, // laatste loopje, alleen voor de animatie
     step: 0, // telt elke zet, zodat dubbel tikken niet dubbel telt
     deck: { order: [], pos: 0 },
     winner: null,
@@ -130,7 +144,7 @@ function draw(g, cat, final = false) {
 
 export function moveTo(g, node) {
   if (!live(g, 'move') || !g.options.includes(node)) return g;
-  const next = { ...step(g), players: g.players.map((p, i) => (i === g.turn ? { ...p, pos: node } : p)) };
+  const next = { ...step(g), walk: { team: g.turn, key: g.step, path: pathTo(g.players[g.turn].pos, node, g.die) }, players: g.players.map((p, i) => (i === g.turn ? { ...p, pos: node } : p)) };
   if (BOARD[node].kind === 'dice') return { ...next, ...clean, phase: 'roll', last: { team: g.turn, again: true } };
   return draw(next, BOARD[node].cat);
 }

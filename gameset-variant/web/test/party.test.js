@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOARD, CAT_KEYS, againParty, cardOf, chooseFinal, createParty, enoughTeams, joinParty, judge, moveTo, otherCard, reachable, roll, skipParty, startParty, startTask } from '../src/party.js';
+import { BOARD, CAT_KEYS, againParty, cardOf, chooseFinal, createParty, enoughTeams, joinParty, judge, moveTo, otherCard, reachable, roll, skipParty, startParty, startTask, pathTo } from '../src/party.js';
 import { CARDS } from '../src/partycards.js';
 
 const make = (over = {}) => ({ ...startParty(createParty({ names: ['Rood', 'Blauw', 'Groen'] }), () => 0), ...over });
@@ -106,4 +106,15 @@ test('willekeurige spellen komen altijd tot een winnaar', () => {
     }
     console.log(quick ? 'kort' : 'normaal', 'gemiddeld opdrachten per spel', Math.round(total / 60));
   }
+});
+
+test('loopje: elke zet heeft een route van precies zoveel stappen langs verbonden vakjes', () => {
+  for (let from = 0; from < BOARD.length; from++)
+    for (let die = 1; die <= 6; die++)
+      for (const to of reachable(from, die)) {
+        const path = pathTo(from, to, die);
+        assert.equal(path.length, die + 1);
+        assert.deepEqual([path[0], path.at(-1)], [from, to]);
+        for (let i = 1; i < path.length; i++) assert.ok(BOARD[path[i - 1]].next.includes(path[i]) && path[i] !== 0 && path[i] !== path[i - 2]);
+      }
 });
