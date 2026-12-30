@@ -19,7 +19,8 @@ export const titleKey = (s) => squash(plain(s).replace(/\s*[([].*?[)\]]/g, '').s
 /** Losse artiesten uit een naam; de eerste is de hoofdartiest. */
 export const artistKeys = (s) => {
   const parts = plain(s).split(/\s*(?:,|\/(?!dc)|\band\b|\bft\b\.?|\bfeat\b\.?|\bfeaturing\b|\bvs\b\.?|\bmet\b|\ben\b|\bwith\b|\bx\b)\s*/);
-  return [...new Set([...parts, plain(s).replace(/ and /g, ' ')].map(squash).filter(Boolean))];
+  const keys = [...new Set([...parts, plain(s).replace(/ and /g, ' ')].map(squash).filter(Boolean))];
+  return keys.length ? keys : [plain(s).replace(/[^a-z0-9]/g, '')]; // The The
 };
 // Artiesten in de lijst van 2026 waarvan geen enkele editie het type kent; de rest daarvan is een groep.
 const SOLO = new Set("2Pac|Alan Walker|Amanda Marshall|Andrea Bocelli|B.B. King|Barbara Pravi|Barry Ryan|Ben Howard|Bente|Beth Hart|Black|Bonnie Raitt|Carole King|Cat Stevens|Chappell Roan|Chris Stapleton|Chris de Burgh|DJ Paul Elstak|Damien Rice|Daniël Lohues|Danny Vera|Dean Lewis|Djo|Duncan Browne|Eddie Vedder|Ede Staal|Eefje de Visser|Ella Langley|Elvis Costello|Etta James|Eva Cassidy|Fish|Floor Jansen|Frank Ocean|Froukje|Gigi D'agostino|Gilbert Bécaud|Gracie Abrams|Gé Reinders|Harrie Jekkers|Iggy Pop|Jackson Browne|James Taylor|Jamie Miller|Janis Ian|Jason Paige|Jean Michel Jarre|Jeff Buckley|Jim Croce|Joe Jackson|John Farnham|John Hiatt|Jonathan Jeremiah|Joni Mitchell|Julio Iglesias|Karin Bloemen|Kenny Rogers|Kim Wilde|LP|Lee Towers|Leonard Cohen|Lex Uiting|Lisa Lois|Ludovico Einaudi|Luke Combs|Maarten van Roozendaal|Marc Cohn|Marco Borsato|Mark Knopfler|Melanie|Melissa Etheridge|Michael Kiwanuka|Natasha Bedingfield|Nina Hagen|Norah Jones|Olivia Dean|Otis Redding|Paolo Conte|Paolo Nutini|Paul Kalkbrenner|Paul Weller|Rag'n'Bone Man|Ralph McTell|Robert Long|Robert Miles|Rufus Wainwright|Rutger van Barneveld|Sam Fender|Sienna Spiro|Snowy White|Sophie Straat|Spinvis|Stevie Ray Vaughan|Sting|Tanita Tikaram|Tom Petty|Tom Waits|Tori Amos|Typhoon|Vance Joy|Willie Nelson|Xavier Rudd|YUNGBLUD|Yann Tiersen|Zach Bryan|Zucchero|Youp van 't Hek|Frans Halsema|Claudia de Breij|Michel Fugain|Paul de Leeuw|Al Stewart|Coolio|Jaap Reesema|Pommelien Thijs|Hannah Mae|Valensia|Ennio Morricone|Meau|Enya|Henk Westbroek|Art Garfunkel|Herman Brood|Joost|Dermot Kennedy|Chi Coltrane|Sef|Maaike Ouboter|Drs. P|Maan|Dotan|Robert Plant|Roberta Flack|Alain Clark|René Karst|Ronan Keating|Grace Jones|John Miles|Owl City".split('|').map((a) => artistKeys(a).at(-1)));
@@ -140,30 +141,39 @@ export function topCard(id) {
 
 const pick = (list, rnd) => list[Math.floor(rnd() * list.length)];
 
+/** Twee schrijfwijzen in de lijst voor dezelfde artiest. */
+const ALIAS = { goldenearrings: 'goldenearring', djpaulelstak: 'paulelstak' };
+/** Losse artiesten, zonder de samengevoegde naam die artistKeys er ook bij zet. */
+const partsOf = (s) => (s.keys.length > 1 ? s.keys.slice(0, -1) : s.keys).map((k) => ALIAS[k] || k);
+
 /** Alle stellingen die bij dit nummer gemaakt kunnen worden, met of ze waar zijn. */
 export function factsFor(song, list, songs, year, rnd = Math.random) {
   const facts = [];
   const add = (text, truth) => facts.push({ text, truth });
   const own = WEETJES.filter(([artist]) => song.keys.includes(artistKeys(artist).at(-1))).map(([, text, truth]) => ({ text, truth, own: true }));
-  const exact = list.filter((s) => s.artist === song.artist);
-  const wide = list.filter((s) => s.keys.some((k) => song.keys.includes(k)));
-  // Samenwerkingen maken tellen dubbelzinnig: alleen aantallen die hoe dan ook kloppen.
-  // Steeds het dichtstbijzijnde aantal, anders is het te makkelijk.
-  const steps = [3, 5, 8, 10, 15, 20, 25];
-  const enough = (n) => `${song.artist} heeft dit jaar minstens ${n} nummers in de Top 2000.`;
-  const yes = steps.filter((n) => exact.length >= n).at(-1);
-  const no = steps.find((n) => wide.length < n);
-  if (yes) add(enough(yes), true);
-  if (no) add(enough(no), false);
-  if (exact.length > 1) {
-    if (wide.every((s) => s.pos >= song.pos)) add(`Dit is het hoogst genoteerde nummer van ${song.artist}.`, true);
-    else if (exact.some((s) => s.pos < song.pos)) add(`Dit is het hoogst genoteerde nummer van ${song.artist}.`, false);
-  }
-  if (song.pos > 100) add('Dit nummer staat in de bovenste helft van de lijst.', song.pos <= 1000);
+  const near = (n, min, max) => n >= min && n <= max;
+
+  // Hoe vaak staat de artiest erin? Een fout aantal zit er hooguit 1 of 2 naast.
+  const parts = partsOf(song);
+  const mine = list.filter((s) => parts.every((k) => partsOf(s).includes(k)));
+  const solo = mine.filter((s) => partsOf(s).length === parts.length).length; // zonder samenwerkingen
+  const times = (n) => `${song.artist} staat dit jaar met ${n} ${n === 1 ? 'nummer' : 'nummers'} in de Top 2000${solo === mine.length ? '' : ', samenwerkingen meegeteld'}.`;
+  add(times(mine.length), true);
+  add(times(pick([-2, -1, 1, 2].map((d) => mine.length + d).filter((n) => n > 0 && n !== solo), rnd)), false);
+
+  // Hoogste notering: alleen als het bij de drie hoogste van de artiest hoort.
+  const rank = mine.filter((s) => s.pos < song.pos).length;
+  if (mine.length > 1 && rank < 3) add(`Dit is het hoogst genoteerde nummer van ${song.artist}.`, rank === 0);
+
+  if (near(song.pos, 600, 1400)) add('Dit nummer staat in de bovenste helft van de lijst.', song.pos <= 1000);
+
+  // Vergelijken met een nummer dat er dicht bij staat. Beide wel of beide niet in de Top 100, want dat is al bekend.
+  const top = song.pos <= 100;
   for (const truth of [true, false]) {
-    const other = pick(songs.filter((s) => (truth ? s.pos - song.pos : song.pos - s.pos) >= 50), rnd);
+    const other = pick(songs.filter((s) => s.pos <= 100 === top && near(truth ? s.pos - song.pos : song.pos - s.pos, top ? 5 : 30, top ? 30 : 200)), rnd);
     if (other) add(`Dit nummer staat hoger dan ${other.title} van ${other.artist}.`, truth);
-    const age = pick(songs.filter((s) => (truth ? s.year - song.year : song.year - s.year) >= 3 && s.pos <= 1000), rnd);
+    // Minstens 2 jaar verschil: bronnen verschillen soms een jaar.
+    const age = pick(songs.filter((s) => near(truth ? s.year - song.year : song.year - s.year, 2, 3) && s.pos <= 1000), rnd);
     if (age) add(`Dit nummer is ouder dan ${age.title} van ${age.artist}.`, truth);
   }
   return [...own, ...facts];

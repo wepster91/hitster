@@ -20,14 +20,17 @@ test('de lijst levert genoeg nummers op, elk met jaar en kaart', () => {
   assert.ok(g.cards.every((c) => g.years[c.spotify] > 1900));
 });
 
-test('stellingen over aantallen en plekken kloppen, ook met samenwerkingen', () => {
-  const list = [row(1, 'A', 'Queen'), row(5, 'B', 'Queen & David Bowie'), row(300, 'C', 'Queen'), row(700, 'D', 'Queen')];
-  const says = (s) => Object.fromEntries(factsFor(s, list, list, 2026).map((f) => [f.text, f.truth]));
-  const c = says(list[2]);
-  assert.equal(c['Queen heeft dit jaar minstens 3 nummers in de Top 2000.'], true);
-  assert.equal(c['Queen heeft dit jaar minstens 5 nummers in de Top 2000.'], false);
-  assert.equal(c['Dit is het hoogst genoteerde nummer van Queen.'], false);
-  assert.equal(says(list[0])['Dit is het hoogst genoteerde nummer van Queen.'], true);
+test('stellingen over aantallen zitten er hooguit 2 naast en kloppen, ook met samenwerkingen', () => {
+  const list = [row(1, 'A', 'Queen'), row(5, 'B', 'Queen & David Bowie'), row(300, 'C', 'Queen'), row(700, 'D', 'Queen'), row(900, 'E', 'Suzan & Freek'), row(901, 'F', 'Suzan & Freek & Snelle'), row(902, 'G', 'Solist')];
+  const counts = (s) => factsFor(s, list, list, 2026).filter((f) => / met \d+ nummer/.test(f.text)).map((f) => ({ n: Number(f.text.match(/met (\d+)/)[1]), ...f }));
+  for (let i = 0; i < 40; i++)
+    for (const [k, total, solo] of [[0, 4, 3], [1, 1, 1], [4, 2, 1], [6, 1, 1]])
+      for (const f of counts(list[k])) {
+        assert.equal(f.truth, f.n === total, f.text);
+        assert.ok(f.n > 0 && Math.abs(f.n - total) <= 2 && (f.truth || f.n !== solo), f.text);
+      }
+  const best = (s) => factsFor(s, list, list, 2026).find((f) => /hoogst genoteerde/.test(f.text))?.truth;
+  assert.deepEqual([best(list[0]), best(list[2]), best(list[3]), best(list[6])], [true, false, undefined, undefined]);
 });
 
 test('elk nummer heeft een stelling, ongeveer half waar en half niet waar', () => {
@@ -70,4 +73,24 @@ test('het jaartal van een Hitster-kaart gaat voor dat van NPO', async () => {
   assert.deepEqual(cards.filter((c) => g.years[c.spotify] !== knownYear(c.spotify)), []);
   const song = g.cards.find((c) => c.title === 'Stand By Me' && /Ben E/.test(c.artists[0]));
   assert.equal(g.years[song.spotify], 1961);
+});
+
+test('vergelijken: dichtbij in de lijst, zelfde kant van de Top 100 en 2 of 3 jaar verschil', () => {
+  const g = topGameset();
+  const all = g.cards.map((c) => ({ ...row(Number(c.card_number), c.title, c.artists[0], g.years[c.spotify]) }));
+  const find = (rest) => all.find((s) => rest === `${s.title} van ${s.artist}.`);
+  for (const song of all)
+    for (const f of factsFor(song, all, all, 2026).filter((x) => !x.own)) {
+      const higher = f.text.match(/hoger dan (.*)$/);
+      const older = f.text.match(/ouder dan (.*)$/);
+      const o = (higher || older) && find((higher || older)[1]);
+      if (!o) continue;
+      if (higher) {
+        assert.equal(f.truth, song.pos < o.pos, f.text);
+        assert.ok(Math.abs(song.pos - o.pos) <= 200 && song.pos <= 100 === o.pos <= 100, f.text);
+      } else {
+        assert.equal(f.truth, song.year < o.year, f.text);
+        assert.ok(Math.abs(song.year - o.year) <= 3, f.text);
+      }
+    }
 });
