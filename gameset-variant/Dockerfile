@@ -14,7 +14,7 @@ COPY server/package*.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY server/src ./src
 COPY server/gamesets ./gamesets
-COPY server/verified-years.json ./
+COPY server/verified-years.json server/top2000.json ./
 RUN mkdir data && chown node:node data
 COPY --from=web /web/dist ./public
 USER node

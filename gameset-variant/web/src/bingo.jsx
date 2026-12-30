@@ -50,8 +50,8 @@ export function DiscoBall({ spinning }) {
 }
 
 /** Zijn de 25 seconden om? Dan kan niemand meer een antwoord geven of wijzigen. */
-export function useTimeUp(startedAt) {
-  const late = () => !!startedAt && Date.now() >= startedAt + SECONDS * 1000;
+export function useTimeUp(startedAt, seconds = SECONDS) {
+  const late = () => !!startedAt && Date.now() >= startedAt + seconds * 1000;
   const [up, setUp] = useState(late);
   useEffect(() => {
     setUp(late());
@@ -64,19 +64,19 @@ export function useTimeUp(startedAt) {
 }
 
 /** Aftellen; loopt op elk toestel op de eigen klok. */
-export function Countdown({ startedAt }) {
+export function Countdown({ startedAt, seconds = SECONDS }) {
   const [, tick] = useState(0);
   useEffect(() => {
     const t = setInterval(() => tick((n) => n + 1), 200);
     return () => clearInterval(t);
   }, []);
-  const left = Math.max(0, Math.min(SECONDS, SECONDS - (Date.now() - startedAt) / 1000));
+  const left = Math.max(0, Math.min(seconds, seconds - (Date.now() - startedAt) / 1000));
   const css = left > 10 ? '#22e08a' : left > 5 ? '#ffd23f' : '#ff8080';
   return (
     <div className="countdown" role="timer">
       <strong style={{ color: css }}>{left > 0 ? Math.ceil(left) : 'Tijd is om!'}</strong>
       <i>
-        <b style={{ width: `${(left / SECONDS) * 100}%`, background: css }} />
+        <b style={{ width: `${(left / seconds) * 100}%`, background: css }} />
       </i>
     </div>
   );

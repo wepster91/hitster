@@ -125,6 +125,25 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  top: {
+    goal: 'Haal als eerste 40 punten met je kennis van de Top 2000 van NPO Radio 2. Een ander aantal kiezen kan ook.',
+    parts: [
+      ['Voorbereiding', ['Je speelt met 2 tot 10 spelers of teams, elk op één eigen telefoon. Een extra toestel is niet nodig.', 'Na Start zie je de QR-code om mee te doen. Scan die, kies Meespelen en tik op je naam of voeg jezelf toe.']],
+      [
+        'Zo gaat een ronde',
+        [
+          'Eén speler speelt het nummer af op zijn telefoon en raadt zelf ook mee.',
+          'Iedereen heeft 60 seconden voor vier antwoorden: artiest, titel, decennium en of het nummer in de Top 100 staat.',
+          'Niet alles weten mag: verstuur wat je hebt. Is de tijd om, dan gaat vanzelf mee wat er staat.',
+          'De app kijkt na. Elk goed antwoord is 1 punt en een tikfoutje mag. Wie de muziek speelde, kan artiest en titel nog aanpassen.',
+          'Dan volgt een stelling: waar of niet waar? Goed is 1 punt.',
+          'Daarna speelt de volgende de muziek.',
+        ],
+      ],
+      ['Eindspurt', ['Heeft iemand driekwart van de punten, bijvoorbeeld 30 van de 40, dan telt voor iedereen alles dubbel.', 'Staan er aan het eind meer gelijk bovenaan, dan speel je nog een ronde.']],
+      ['Handig om te weten', ['Het gaat om de lijst van 2026, met de jaartallen van NPO Radio 2. Van de 2000 nummers doen de nummers mee waarvan in de edities een kaart zit.', 'Reageert de speler met de muziek niet? Tik onderaan op reageert niet, dan neemt de volgende het over.', SHARE, STOP]],
+    ],
+  },
   near: {
     goal: 'Haal als eerste 10 punten door het jaartal van elk nummer zo goed mogelijk te raden. Een ander aantal kiezen kan ook.',
     parts: [

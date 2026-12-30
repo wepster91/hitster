@@ -18,6 +18,7 @@ const games = new Map(); // code -> { code, rev, updated, state }
 const listeners = new Map(); // code -> Set<{ client, send }>
 const ended = new Map(); // net beëindigde spellen, zodat een toestel dat even weg was ze niet laat herleven
 const ANSWER_MS = 25_000; // Bingo: gelijk aan SECONDS in web/src/bingo.js
+const TOP_MS = 60_000; // Top 2000: gelijk aan TOP_SECONDS in web/src/top.js
 const GRACE_MS = 1000; // een antwoord dat op tijd is verstuurd, mag nog onderweg zijn
 const WON_AGE = 15 * 60 * 1000; // zo lang blijft een gewonnen spel staan nadat iedereen weg is
 
@@ -122,14 +123,15 @@ export function updateSharedGame(code, rev, state, client) {
 export function addAnswer(code, { player, round, value } = {}) {
   const game = getGame(code);
   if (!game) return 404;
-  const { mode, cat, mic, placing, revealed, players, winner, turn, out } = game.state;
-  if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > 80) return 400;
+  const { mode, cat, mic, placing, revealed, players, winner, turn, out, phase } = game.state;
+  if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > (mode === 'top' ? 300 : 80)) return 400;
   const running = !revealed && (winner ?? null) === null;
-  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'buzz' ? running && !!game.state.open : (mode === 'beat' || mode === 'near') && running;
+  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'buzz' ? running && !!game.state.open : mode === 'top' ? running && (phase === 'ask' || phase === 'fact') : (mode === 'beat' || mode === 'near') && running;
   if (!open) return 409;
   // Snelste vinger: per poging telt alleen de eerste druk die hier binnenkomt.
   if (mode === 'buzz' && (player === turn || out?.includes(player) || Object.entries(game.answers || {}).some(([i, a]) => a.round === round && Number(i) !== player))) return 409;
   if ((mode === 'bingo' || mode === 'near') && game.clockAt && Date.now() - game.clockAt > ANSWER_MS + GRACE_MS) return 410;
+  if (mode === 'top' && phase === 'ask' && game.clockAt && Date.now() - game.clockAt > TOP_MS + 4 * GRACE_MS) return 410; // halve antwoorden worden na de tijd nog vanzelf verstuurd
   keep(code, { ...game, updated: Date.now(), answers: { ...game.answers, [player]: { round, value: value.trim() } } });
   return 200;
 }
@@ -157,7 +159,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (['guess', 'beat', 'near', 'buzz'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (['guess', 'beat', 'near', 'buzz', 'top'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

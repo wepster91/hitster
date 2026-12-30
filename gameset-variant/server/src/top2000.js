@@ -1,0 +1,112 @@
+// Top 2000: de lijst van NPO Radio 2 (top2000.json), gekoppeld aan de kaarten van de eigen
+// edities. Alleen nummers waarvan er een kaart is, komen in het spel; de rest telt mee in de stellingen.
+// Nieuwe lijst? Vervang top2000.json; het koppelen gaat vanzelf.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { listGamesets, readGameset } from './gamesets.js';
+import { WEETJES } from './weetjes.js';
+
+export const TOP_SKU = 'top2000';
+const FILE = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'top2000.json');
+const VERSION = /\b(live|unplugged|acoustic|akoestisch\w*|orchestral|remix|mix|karaoke|instrumental)\b/i;
+
+const plain = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/&/g, ' and ');
+const squash = (s) => s.replace(/\bthe\b/g, '').replace(/[^a-z0-9]/g, '');
+export const titleKey = (s) => squash(plain(s).replace(/\s*[([].*?[)\]]/g, '').split(/\s+[-/]\s+/)[0]) || squash(plain(s));
+/** Losse artiesten uit een naam; de eerste is de hoofdartiest. */
+export const artistKeys = (s) => {
+  const parts = plain(s).split(/\s*(?:,|\/(?!dc)|\band\b|\bft\b\.?|\bfeat\b\.?|\bfeaturing\b|\bvs\b\.?|\bmet\b|\ben\b|\bwith\b|\bx\b)\s*/);
+  return [...new Set([...parts, plain(s).replace(/ and /g, ' ')].map(squash).filter(Boolean))];
+};
+const cleanTitle = (s) => s.replace(/\s*\((albumversie|album version|single version|singleversie)\)/i, '');
+
+/** Lijst en kaarten koppelen: zelfde titel, de hoofdartiest doet mee en geen live- of remixversie door elkaar. */
+export function matchCards(list, cards) {
+  const byTitle = new Map();
+  for (const c of cards) byTitle.set(titleKey(c.title), [...(byTitle.get(titleKey(c.title)) || []), c]);
+  const taken = new Set();
+  const out = [];
+  for (const s of list) {
+    const want = artistKeys(s.artist);
+    const best = (byTitle.get(titleKey(s.title)) || [])
+      .filter((c) => !taken.has(c.spotify) && VERSION.test(c.title) === VERSION.test(s.title))
+      .map((c) => {
+        const have = new Set(c.artists.flatMap(artistKeys));
+        const same = want.filter((a) => have.has(a)).length;
+        return { c, first: want.some((a, i) => i === 0 && have.has(a)) || have.has(want.at(-1)), score: same / (want.length + have.size - same) };
+      })
+      .filter((m) => m.first)
+      .sort((a, b) => b.score - a.score)[0];
+    if (!best) continue;
+    taken.add(best.c.spotify);
+    out.push({ ...s, card: best.c });
+  }
+  return out;
+}
+
+let cache = null;
+function data() {
+  const sets = listGamesets();
+  const key = sets.map((g) => `${g.sku}:${g.count}`).join();
+  if (cache?.key === key) return cache;
+  const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  const list = raw.list.map(([pos, title, artist, year]) => ({ pos, title: cleanTitle(title), artist, year, keys: artistKeys(artist) }));
+  const cards = [...new Map(sets.flatMap((g) => readGameset(g.sku)).map((c) => [c.spotify, c])).values()];
+  cache = { key, year: raw.year, list, songs: matchCards(list, cards) };
+  return cache;
+}
+
+/** Zelfde vorm als een editie: het kaartnummer is de plek in de lijst. */
+export function topGameset() {
+  const { year, songs } = data();
+  return {
+    sku: TOP_SKU,
+    list: year,
+    cards: songs.map((s) => ({ card_number: String(s.pos).padStart(5, '0'), spotify: s.card.spotify, title: s.title, artists: [s.artist] })),
+    years: Object.fromEntries(songs.map((s) => [s.card.spotify, s.year])),
+  };
+}
+
+const pick = (list, rnd) => list[Math.floor(rnd() * list.length)];
+
+/** Alle stellingen die bij dit nummer gemaakt kunnen worden, met of ze waar zijn. */
+export function factsFor(song, list, songs, year, rnd = Math.random) {
+  const facts = [];
+  const add = (text, truth) => facts.push({ text, truth });
+  const own = WEETJES.filter(([artist]) => song.keys.includes(artistKeys(artist).at(-1))).map(([, text, truth]) => ({ text, truth, own: true }));
+  const exact = list.filter((s) => s.artist === song.artist);
+  const wide = list.filter((s) => s.keys.some((k) => song.keys.includes(k)));
+  // Samenwerkingen maken tellen dubbelzinnig: alleen aantallen die hoe dan ook kloppen.
+  // Steeds het dichtstbijzijnde aantal, anders is het te makkelijk.
+  const steps = [3, 5, 8, 10, 15, 20, 25];
+  const enough = (n) => `${song.artist} heeft dit jaar minstens ${n} nummers in de Top 2000.`;
+  const yes = steps.filter((n) => exact.length >= n).at(-1);
+  const no = steps.find((n) => wide.length < n);
+  if (yes) add(enough(yes), true);
+  if (no) add(enough(no), false);
+  if (exact.length > 1) {
+    if (wide.every((s) => s.pos >= song.pos)) add(`Dit is het hoogst genoteerde nummer van ${song.artist}.`, true);
+    else if (exact.some((s) => s.pos < song.pos)) add(`Dit is het hoogst genoteerde nummer van ${song.artist}.`, false);
+  }
+  if (song.pos > 100) add('Dit nummer staat in de bovenste helft van de lijst.', song.pos <= 1000);
+  for (const truth of [true, false]) {
+    const other = pick(songs.filter((s) => (truth ? s.pos - song.pos : song.pos - s.pos) >= 50), rnd);
+    if (other) add(`Dit nummer staat hoger dan ${other.title} van ${other.artist}.`, truth);
+    const age = pick(songs.filter((s) => (truth ? s.year - song.year : song.year - s.year) >= 3 && s.pos <= 1000), rnd);
+    if (age) add(`Dit nummer is ouder dan ${age.title} van ${age.artist}.`, truth);
+  }
+  return [...own, ...facts];
+}
+
+/** Eén stelling; waar en niet waar komen even vaak voor. */
+export function topFact(pos, rnd = Math.random) {
+  const { list, songs, year } = data();
+  const song = songs.find((s) => s.pos === pos);
+  if (!song) return null;
+  const truth = rnd() < 0.5;
+  const all = factsFor(song, list, songs, year, rnd).filter((f) => f.truth === truth);
+  const own = all.filter((f) => f.own);
+  const { text } = pick(own.length && rnd() < 0.7 ? own : all.filter((f) => !f.own), rnd);
+  return { text: text.replace(/\.\.$/, '.'), truth };
+}

@@ -22,7 +22,7 @@ export function setTokens(g, i, n) {
   if (n < 0 || n > MAX_TOKENS || n === g.players[i].tokens) return g;
   return { ...withPlayer(g, i, { tokens: n }), undo: { ...g, undo: null } };
 }
-export const setScore = (g, i, n) => (n < 0 || !['guess', 'beat', 'near', 'buzz'].includes(g.mode) ? g : settle(g, withPlayer(g, i, { score: n })));
+export const setScore = (g, i, n) => (n < 0 || !['guess', 'beat', 'near', 'buzz', 'top'].includes(g.mode) ? g : settle(g, withPlayer(g, i, { score: n })));
 
 export function toggleCross(g, i, cell) {
   if (inRound(g) || g.mode !== 'bingo') return g;

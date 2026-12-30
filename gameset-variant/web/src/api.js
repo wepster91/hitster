@@ -33,6 +33,7 @@ export const api = {
   gameset: (sku) => call(`/api/gamesets/${sku}`, { timeout: 20_000 }),
   cardYear: (id, title, artist) => call(`/api/card-year/${id}`, { method: 'POST', body: JSON.stringify({ title, artist }) }),
   preview: (id) => call(`/api/preview/${id}`, { timeout: 15_000 }),
+  topFact: (pos) => call(`/api/top2000/fact/${pos}`, { timeout: 8000 }),
   storeYears: (list) => call('/api/years', { method: 'POST', body: JSON.stringify(list) }),
   newGame: (state) => call('/api/games', { method: 'POST', body: JSON.stringify({ state }) }),
   getGame: (code) => call(`/api/games/${encodeURIComponent(code)}`, { timeout: 10_000 }),

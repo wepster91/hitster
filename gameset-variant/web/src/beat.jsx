@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { joinBingo } from './bingo.js';
-import { isQuiz, joinQuiz } from './quiz.js';
+import { isQuiz, joinQuiz, ownPhones } from './quiz.js';
+import { joinTop } from './top.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
 import { MIN_BEAT, OWN, again, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards, skipJury } from './beat.js';
 import { saveDeck } from './deck.js';
@@ -232,7 +233,7 @@ export async function act(code, change) {
 async function claim(code, name, seat) {
   let player;
   await act(code, (state) => {
-    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : joinBeat)(state, name, seat);
+    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : joinBeat)(state, name, seat);
     player = i;
     return next;
   });
@@ -279,7 +280,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
   return (
     <main className="picker">
       <h1>Wie ben jij?</h1>
-      <p className="muted">{isQuiz(initial.state.mode) ? 'Je speelt mee op deze telefoon.' : `Je ziet dan je eigen ${initial.state.mode === 'bingo' ? 'bingokaart' : 'kaartjes'} op deze telefoon.`}</p>
+      <p className="muted">{ownPhones(initial.state.mode) ? 'Je speelt mee op deze telefoon.' : `Je ziet dan je eigen ${initial.state.mode === 'bingo' ? 'bingokaart' : 'kaartjes'} op deze telefoon.`}</p>
       <div className="bingo-names seats">
         {players.map((p, i) => !isFree(p) && (
           <button key={i} type="button" onClick={() => onPlayer(i)}>
@@ -299,7 +300,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
         </button>
       )}
       <button type="button" className="secondary seat-host" onClick={onHost}>
-        {isQuiz(initial.state.mode) ? 'Toon hier alleen het scorebord' : initial.state.lead ? 'Dit is een gedeeld toestel, zonder speler' : 'Ik ben de spelleider (spel bedienen)'}
+        {ownPhones(initial.state.mode) ? 'Toon hier alleen het scorebord' : initial.state.lead ? 'Dit is een gedeeld toestel, zonder speler' : 'Ik ben de spelleider (spel bedienen)'}
       </button>
       <button type="button" className="link" onClick={onBack}>
         ‹ Naar het menu

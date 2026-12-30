@@ -197,3 +197,21 @@ test('dichtste bij het jaar: na de tijd geen antwoord meer', async (t) => {
   t.mock.timers.tick(27_000);
   assert.equal(say(), 410);
 });
+
+test('top 2000: antwoorden bij de vragen (60 seconden) en bij de stelling', async (t) => {
+  const { addAnswer, createSharedGame, updateSharedGame } = await import('../src/games.js');
+  t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+  const state = { sku: 'top2000', mode: 'top', phase: 'ask', startedAt: 5, revealed: false, winner: null, players: [{ name: 'A' }], deck: { order: ['1'], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const say = (value) => addAnswer(code, { player: 0, round: 'r', value });
+  assert.equal(say('x'.repeat(250)), 200);
+  assert.equal(say('x'.repeat(400)), 400);
+  t.mock.timers.tick(30_000);
+  assert.equal(say('x'), 200);
+  t.mock.timers.tick(40_000);
+  assert.equal(say('x'), 410);
+  updateSharedGame(code, 1, { ...state, phase: 'check', revealed: true }, 'c');
+  assert.equal(say('x'), 409);
+  updateSharedGame(code, 2, { ...state, phase: 'fact', startedAt: null }, 'c');
+  assert.equal(say('ja'), 200);
+});

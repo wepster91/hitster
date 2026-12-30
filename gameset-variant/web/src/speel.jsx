@@ -52,7 +52,9 @@ import {
 } from './game.js';
 import { LEVELS, SECONDS, answerText, answering, answersOf, artistTypeText, catsOf, reveal, roundOf, scoreRound, showAnswer, skipSpinner, spin, startClock } from './bingo.js';
 import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, Countdown, DiscoBall, useTimeUp } from './bingo.jsx';
-import { MIN_QUIZ, createQuiz, isQuiz } from './quiz.js';
+import { MIN_QUIZ, createQuiz, isQuiz, ownPhones } from './quiz.js';
+import { TOP_SKU, createTop, topDeck } from './top.js';
+import { TopBoard, TopPhone, TopSetup } from './top.jsx';
 import { QuizBoard, QuizPhone } from './quiz.jsx';
 import { micAnswer, micVotes } from './mic.js';
 import { MicInbox, MicPhone, MicSeat } from './mic.jsx';
@@ -70,6 +72,7 @@ const VIEW = 'hitster.speel.view'; // welk scherm open stond
 const GAME = 'hitster.speel.game'; // lopend spel
 const SETUP = 'hitster.speel.setup'; // laatst gekozen spelers en speltype
 const BEAT = 'hitster.speel.beat'; // idem voor Match my Beat
+const TOP = 'hitster.speel.top2000';
 const LAST = 'hitster.speel.last'; // spel waar deze telefoon later weer aan kan meedoen
 const OPEN = 'hitster.speel.open'; // deze sessie al geopend? Dan na herladen verder waar je was
 function load(k) {
@@ -185,6 +188,20 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
             <span>
               <strong>{MODES.beat.name}</strong>
               <span className="text">{MODES.beat.text}</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #ff9d8a, #ffd36b)' }} onClick={() => onPick('top')}>
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle cx="36" cy="36" r="34" fill="#17121f" />
+              <circle cx="36" cy="36" r="25" fill="none" stroke="#5a4f66" strokeWidth="1.5" />
+              <circle cx="36" cy="36" r="17" fill="#ffd36b" />
+              <text x="36" y="40.5" textAnchor="middle" fontSize="12" fontWeight="800" fill="#17121f">2000</text>
+            </svg>
+            <span>
+              <strong>{MODES.top.name}</strong>
+              <span className="text">{MODES.top.text}</span>
             </span>
           </button>
         </li>
@@ -305,7 +322,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
         <h1>{nameOf(sku)}</h1>
         <fieldset>
           <legend>Wat wil je spelen?</legend>
-          {Object.entries(MODES).filter(([k]) => k !== 'beat').map(([k, m]) => (
+          {Object.entries(MODES).filter(([k]) => k !== 'beat' && k !== 'top').map(([k, m]) => (
             <div key={k} className="option-row">
             <label className={`option ${mode === k ? 'on' : ''}`}>
               <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} />
@@ -875,6 +892,7 @@ function Board({ initial, onBack }) {
     if (open) lookup(song);
   }, [open, song]);
   if (wasEnded(game)) return <Ended onBack={onBack} />;
+  if (game.mode === 'top') return <TopBoard {...{ game, sent, startedAt, years, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   if (isQuiz(game.mode)) return <QuizBoard {...{ game, sent, startedAt, years, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   if (game.mode === 'beat') return <BeatBoard {...{ game, sent, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
   const year = song ? years[song.spotifyId] : undefined;
@@ -1240,7 +1258,7 @@ function Play({ initial, host, onBack, onNew, onChange }) {
   }, []);
 
   if (wasEnded(game)) return <Ended onBack={onBack} />;
-  if (game.mode === 'beat' || isQuiz(game.mode)) return null; // een ander toestel begon Match my Beat met deze code
+  if (game.mode === 'beat' || ownPhones(game.mode)) return null; // een ander toestel begon Match my Beat met deze code
   const alone = game.players.length === 1;
   const outcome = cat && game.revealed ? scoreRound(game) : null;
   const wins = to !== null && game.goal !== null && scoreOf(game, game.players[to]) + 1 >= game.goal;
@@ -1647,6 +1665,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
+  if (game.mode === 'top' && player) return <TopPhone {...{ game, sent, status, startedAt, party, endParty, songs, years, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
   if (isQuiz(game.mode) && player) return <QuizPhone {...{ game, sent, status, startedAt, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
   if (game.mode === 'mic' && player)
     return (
@@ -1970,7 +1989,7 @@ function Speel() {
     const code = codeFromLink();
     if (code) return { name: toBoard || toEdit ? 'reopen' : 'join', code, ...(toEdit ? { as: 'edit' } : {}) };
     const v = load(VIEW);
-    if (!seen || !v || ['home', 'picker', 'setup', 'beat'].includes(v.name)) return { name: 'home' };
+    if (!seen || !v || ['home', 'picker', 'setup', 'beat', 'top'].includes(v.name)) return { name: 'home' };
     // Een scorebord moet eerst de actuele stand ophalen.
     if (v?.name === 'edit') return { name: 'reopen', code: v.code, as: 'edit' };
     if (v?.name === 'phone' || v?.name === 'seat') return { name: 'reopen', code: v.code, as: 'phone', player: v.player };
@@ -2074,6 +2093,18 @@ function Speel() {
     }
   }
 
+  async function startTop2000(options) {
+    save(TOP, options);
+    try {
+      const { cards } = await api.gameset(TOP_SKU);
+      const fresh = createTop({ ...options, deck: topDeck(cards.map((c) => c.card_number)) });
+      const made = await api.newGame(fresh);
+      go({ name: 'seat', code: made.code }, { initial: made, invite: true });
+    } catch (e) {
+      alert(`Spel starten mislukt: ${e.message}`);
+    }
+  }
+
   /** Per tijdperk een eigen stapel; alle jaartallen zijn hier al bekend. */
   function startEras(options, songs, years) {
     const byNumber = new Map(songs.map((s) => [s.cardNumber, { n: s.cardNumber, year: years[s.spotifyId], artist: s.artist, name: s.name }]));
@@ -2104,7 +2135,7 @@ function Speel() {
 
   async function join(code, as, player, invite) {
     const r = await api.getGame(code);
-    if ((as === 'play' || as === 'phone') && (['bingo', 'beat', 'mic'].includes(r.state.mode) || isQuiz(r.state.mode)) && !(as === 'play' && game?.code === r.code)) {
+    if ((as === 'play' || as === 'phone') && (['bingo', 'beat', 'mic'].includes(r.state.mode) || ownPhones(r.state.mode)) && !(as === 'play' && game?.code === r.code)) {
       if (r.state.players[player]) return go({ name: 'phone', code: r.code, player }, { initial: r, invite });
       return go({ name: 'seat', code: r.code }, { initial: r });
     }
@@ -2114,7 +2145,7 @@ function Speel() {
       return go({ name: 'edit', code: r.code }, { initial: { ...r, state: upgrade(r.state) } });
     }
     if (as === 'phone') return toHome();
-    if (as === 'board' || (as === 'host' && isQuiz(r.state.mode))) return go({ name: 'board', code: r.code }, { initial: r });
+    if (as === 'board' || (as === 'host' && ownPhones(r.state.mode))) return go({ name: 'board', code: r.code }, { initial: r });
     if (running(game) && game.code !== r.code && !confirm('Op dit toestel loopt nog een ander spel. Toch meedoen met dit spel?')) return undefined;
     writeMeta({ code: r.code, rev: r.rev, dirty: false });
     keep(upgrade(r.state));
@@ -2123,7 +2154,7 @@ function Speel() {
 
   // Een ander toestel begon met deze code een spel dat je op je eigen telefoon speelt.
   useEffect(() => {
-    if (view.name === 'play' && game?.code && isQuiz(game.mode)) {
+    if (view.name === 'play' && game?.code && ownPhones(game.mode)) {
       const { code } = game;
       keep(null);
       join(code, 'phone').catch(toHome);
@@ -2210,6 +2241,7 @@ function Speel() {
     );
   if (view.name === 'setup')
     return <Setup sku={view.sku} hasGame={running(game)} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
+  if (view.name === 'top') return <TopSetup saved={load(TOP)} names={load(SETUP)?.names} onBack={toHome} onStart={startTop2000} />;
   if (view.name === 'free') return <Free sku={view.sku} onBack={() => toPicker()} />;
   if (view.name === 'beat')
     return (
@@ -2252,7 +2284,7 @@ function Speel() {
         })
       }
       onJoin={join}
-      onPick={toPicker}
+      onPick={(kind) => (kind === 'top' ? go({ name: 'top' }) : toPicker(kind))}
     />
   );
 }

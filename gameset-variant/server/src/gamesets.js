@@ -44,7 +44,7 @@ function saveYears() {
   }
 }
 
-const readGameset = (sku) => JSON.parse(fs.readFileSync(path.join(GAMESETS_DIR, `${sku}.json`), 'utf8').replace(/^\uFEFF/, ''));
+export const readGameset = (sku) => JSON.parse(fs.readFileSync(path.join(GAMESETS_DIR, `${sku}.json`), 'utf8').replace(/^\uFEFF/, ''));
 
 export function listGamesets() {
   const out = [];

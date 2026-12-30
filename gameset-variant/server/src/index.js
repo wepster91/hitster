@@ -10,6 +10,7 @@ import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
 import { reportProblem } from './problems.js';
+import { TOP_SKU, topFact, topGameset } from './top2000.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -132,11 +133,17 @@ app.get('/api/gamesets', wrap(async (_req, res) => res.json(listGamesets())));
 app.get(
   '/api/gamesets/:sku',
   wrap(async (req, res) => {
-    const g = getGameset(req.params.sku);
+    const g = req.params.sku === TOP_SKU ? topGameset() : getGameset(req.params.sku);
     if (!g) return res.status(404).json({ error: 'Editie niet gevonden' });
     res.json(g);
   }),
 );
+
+// Waar of niet waar bij een nummer uit de Top 2000.
+app.get('/api/top2000/fact/:pos', (req, res) => {
+  const fact = topFact(Number(req.params.pos));
+  return fact ? res.json(fact) : res.status(404).json({ error: 'Dit nummer zit niet in het spel' });
+});
 
 app.post(
   '/api/card-year/:id',
