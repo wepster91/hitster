@@ -215,3 +215,24 @@ test('top 2000: antwoorden bij de vragen (60 seconden) en bij de stelling', asyn
   updateSharedGame(code, 2, { ...state, phase: 'fact', startedAt: null }, 'c');
   assert.equal(say('ja'), 200);
 });
+
+test('tekening: alleen het team dat tekent, komt live door en verdwijnt bij de volgende opdracht', async () => {
+  const { addDrawing, createSharedGame, drawingOf, listen, updateSharedGame } = await import('../src/games.js');
+  const state = { sku: 'party', mode: 'party', phase: 'run', turn: 1, task: { cat: 'draw', card: 3, key: 'k1' }, winner: null, players: [{ name: 'A' }, { name: 'B' }], deck: { order: [], pos: 0 } };
+  const { code } = createSharedGame(state);
+  const got = [];
+  const stop = listen(code, 'tv', () => {}, (e, d) => got.push([e, d]));
+  const line = { player: 1, round: 'k1', stroke: 0, points: [1, 2, 3, 4] };
+  assert.equal(addDrawing(code, { ...line, player: 0 }), 409);
+  assert.equal(addDrawing(code, { ...line, points: [1, 2000] }), 400);
+  assert.equal(addDrawing(code, { ...line, stroke: 4 }), 400);
+  assert.deepEqual([addDrawing(code, line), addDrawing(code, { ...line, points: [5, 6] })], [200, 200]);
+  assert.deepEqual(drawingOf(code), { round: 'k1', strokes: [[1, 2, 3, 4, 5, 6]] });
+  assert.deepEqual(got[1], ['draw', { round: 'k1', stroke: 0, points: [5, 6] }]);
+  addDrawing(code, { player: 1, round: 'k1', clear: true });
+  assert.deepEqual(drawingOf(code).strokes, []);
+  updateSharedGame(code, 1, { ...state, task: { ...state.task, key: 'k2' } }, 'x');
+  assert.equal(drawingOf(code), null);
+  assert.equal(addDrawing(code, line), 409);
+  stop();
+});

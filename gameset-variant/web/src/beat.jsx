@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { joinBingo } from './bingo.js';
 import { isQuiz, joinQuiz, ownPhones } from './quiz.js';
+import { MAX_TEAMS, joinParty } from './party.js';
 import { MAX_RISK, joinRisk } from './risk.js';
 import { TOP_SKU, joinTop } from './top.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
@@ -235,7 +236,7 @@ export async function act(code, change) {
 async function claim(code, name, seat) {
   let player;
   await act(code, (state) => {
-    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : state.mode === 'risk' ? joinRisk : joinBeat)(state, name, seat);
+    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : state.mode === 'risk' ? joinRisk : state.mode === 'party' ? joinParty : joinBeat)(state, name, seat);
     player = i;
     return next;
   });
@@ -249,7 +250,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
   const [name, setName] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
-  const full = players.length >= (initial.state.mode === 'risk' ? MAX_RISK : MAX_PLAYERS);
+  const full = players.length >= ({ risk: MAX_RISK, party: MAX_TEAMS }[initial.state.mode] ?? MAX_PLAYERS);
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
@@ -264,10 +265,10 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
   if (seat !== undefined)
     return (
       <main className="picker setup">
-        <h1>Hoe heet je?</h1>
+        <h1>{initial.state.mode === 'party' ? 'Hoe heet jullie team?' : 'Hoe heet je?'}</h1>
         <form onSubmit={submit}>
           <fieldset>
-            <input type="text" value={name} maxLength={20} placeholder="Je naam" aria-label="Je naam" autoComplete="off" autoFocus onChange={(e) => setName(e.target.value)} />
+            <input type="text" value={name} maxLength={20} placeholder={initial.state.mode === 'party' ? 'Teamnaam' : 'Je naam'} aria-label="Je naam" autoComplete="off" autoFocus onChange={(e) => setName(e.target.value)} />
             {error && <p className="bad beat-hint">{error}</p>}
             <button type="submit" className="primary" disabled={!name.trim() || busy}>
               {busy ? 'Bezig…' : 'Meedoen'}
@@ -281,7 +282,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
     );
   return (
     <main className="picker">
-      <h1>Wie ben jij?</h1>
+      <h1>{initial.state.mode === 'party' ? 'Welk team zijn jullie?' : 'Wie ben jij?'}</h1>
       <p className="muted">{ownPhones(initial.state.mode) ? 'Je speelt mee op deze telefoon.' : `Je ziet dan je eigen ${initial.state.mode === 'bingo' ? 'bingokaart' : 'kaartjes'} op deze telefoon.`}</p>
       <div className="bingo-names seats">
         {players.map((p, i) => !isFree(p) && (
@@ -302,7 +303,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
         </button>
       )}
       <button type="button" className="secondary seat-host" onClick={onHost}>
-        {ownPhones(initial.state.mode) ? 'Toon hier alleen het scorebord' : initial.state.lead ? 'Dit is een gedeeld toestel, zonder speler' : 'Ik ben de spelleider (spel bedienen)'}
+        {ownPhones(initial.state.mode) ? (initial.state.mode === 'party' ? 'Toon hier het speelbord' : 'Toon hier alleen het scorebord') : initial.state.lead ? 'Dit is een gedeeld toestel, zonder speler' : 'Ik ben de spelleider (spel bedienen)'}
       </button>
       <button type="button" className="link" onClick={onBack}>
         ‹ Naar het menu

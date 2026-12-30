@@ -39,6 +39,7 @@ export const api = {
   getGame: (code) => call(`/api/games/${encodeURIComponent(code)}`, { timeout: 10_000 }),
   putGame: (code, body) => call(`/api/games/${code}`, { method: 'PUT', body: JSON.stringify(body), timeout: 10_000 }),
   endGame: (code) => call(`/api/games/${code}/end`, { method: 'POST', timeout: 10_000 }),
+  draw: (code, body) => call(`/api/games/${code}/draw`, { method: 'POST', body: JSON.stringify(body), timeout: 5000 }),
   answer: (code, body) => call(`/api/games/${code}/answer`, { method: 'POST', body: JSON.stringify(body), timeout: 10_000 }),
   adminStatus: () => call('/api/admin/status'),
   adminSetup: (password, code) => call('/api/admin/setup', { method: 'POST', body: JSON.stringify({ password, code }) }),

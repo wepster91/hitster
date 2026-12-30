@@ -6,7 +6,7 @@ import { isFree, nextSeat, takeSeat } from './seats.js';
 
 export const isQuiz = (mode) => mode === 'near' || mode === 'buzz';
 /** Spellen die alleen op eigen telefoons gespeeld worden, met een los scorebord. */
-export const ownPhones = (mode) => isQuiz(mode) || mode === 'top' || mode === 'risk';
+export const ownPhones = (mode) => isQuiz(mode) || mode === 'top' || mode === 'risk' || mode === 'party';
 /** Minimaal aantal spelers: bij Snelste vinger doet de quizmaster zelf niet mee. */
 export const MIN_QUIZ = { near: 2, buzz: 3 };
 

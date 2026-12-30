@@ -754,3 +754,73 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
   .board.risk .rcard.none { font-size: 18px; }
   .board.risk .rtable small { font-size: 17px; }
 }
+
+/* Alles uit de kast */
+.pboard { display: block; width: 100%; height: auto; }
+.pboard .dim { opacity: .45; }
+.pboard .pick { cursor: pointer; }
+.pboard .ring { animation: pring 1s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes pring { from { transform: scale(.94); } to { transform: scale(1.08); } }
+.pboard .pawn { transition: transform .7s ease-in-out; pointer-events: none; }
+.pboard .pawn.on circle { stroke: #ffd23f; }
+.pteams { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.pteams li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.pteams li.on { border-color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow); }
+.pteams li.got { border-color: #22e08a; box-shadow: inset 0 0 0 2px #22e08a; }
+.pteams .who { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.pteams .who i { flex: none; width: 16px; height: 16px; border-radius: 50%; }
+.discs { display: flex; gap: 5px; flex: none; }
+.discs i { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid #5a5570; border-radius: 50%; color: transparent; font-style: normal; font-size: 13px; font-weight: 800; }
+.discs i.has { background: var(--c); border-color: #fff; color: #14101f; }
+.pdie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 84px; aspect-ratio: 1; padding: 13px; border-radius: 18px; background: #fff; animation: pdie .5s ease-out; }
+.pdie i { border-radius: 50%; }
+.pdie .dot { background: #14101f; }
+@keyframes pdie { from { transform: rotate(-200deg) scale(.6); } to { transform: none; } }
+.proll { display: grid; justify-items: center; gap: 12px; width: 100%; padding: 20px; border: 0; border-radius: 18px; background: linear-gradient(90deg, #ff2d7a, #ffd23f); color: #000; font-size: 20px; }
+.pthrown { display: flex; align-items: center; gap: 16px; }
+.pmoves { display: grid; gap: 8px; width: 100%; }
+.pmoves button { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 14px; border: 0; border-radius: 12px; background: var(--c); color: #14101f; text-align: left; font-size: 17px; }
+.pmoves b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; }
+.pmoves small { margin-left: auto; font-size: 13px; }
+.pcard { width: 100%; padding: 20px 16px; border-radius: 16px; background: #fbf8ef; color: #17121f; text-align: center; overflow-wrap: anywhere; }
+.pcard strong { font-size: 26px; line-height: 1.25; }
+.pcard ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pcard li { padding: 8px; border-radius: 9px; background: #ffd9df; color: #8c0f33; }
+.pcard li::before { content: '✕ '; }
+.pcard .answer-line { margin: 12px 0 0; color: #0b6b3f; font-size: 19px; }
+.pdraw { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; background: #fff; }
+.pdraw polyline { fill: none; stroke: #14101f; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.ppad { display: grid; gap: 8px; width: 100%; }
+.ppad .pdraw { touch-action: none; cursor: crosshair; }
+.pfinal { display: grid; gap: 8px; width: 100%; }
+.pfinal button { min-height: 52px; border: 0; border-radius: 12px; color: #14101f; font-size: 18px; }
+.pjudge { width: 100%; }
+.party .task strong { font-size: 18px; }
+
+.board.party { max-width: none; min-height: 100vh; min-height: 100dvh; display: grid; gap: 20px; align-content: start; }
+.board.party aside { display: grid; gap: 14px; align-content: start; justify-items: center; min-width: 0; }
+.board.party aside header { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.board.party h1.turn { margin: 0; text-align: center; font-size: clamp(24px, 2.6vw, 42px); }
+.board.party h1.turn i { display: inline-block; width: .7em; height: .7em; margin-right: .35em; border-radius: 50%; }
+.board.party aside > .primary, .board.party aside > .task { width: 100%; }
+.plast { margin: 0; text-align: center; font-size: clamp(16px, 1.4vw, 22px); }
+.plobby { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.plobby p { margin: 0; }
+.plobby .qr { width: min(300px, 34vh); height: auto; background: #fff; border-radius: 14px; }
+.board.party .pdraw { max-width: min(100%, 52vh); }
+@media (min-width: 800px) and (orientation: landscape) {
+  .board.party { grid-template-columns: auto minmax(300px, 1fr); align-items: center; padding: 14px 22px; }
+  .pstage { width: min(calc(100vh - 28px), 62vw); width: min(calc(100dvh - 28px), 62vw); }
+  .board.party aside { max-height: calc(100dvh - 28px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pboard .ring, .pdie { animation: none; }
+  .pboard .pawn { transition: none; }
+}
+
+.board.party .task { text-align: center; }
+.board.party aside > .countdown { width: 100%; }
+@media (orientation: portrait) {
+  .pstage { width: min(100%, 46vh); margin: 0 auto; }
+  .board.party .pdraw { max-width: min(100%, 34vh); }
+}

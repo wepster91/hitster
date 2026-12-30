@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
 import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
-import { addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { addDrawing, drawingOf, addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
@@ -262,6 +262,14 @@ app.post(
   }),
 );
 
+// Live meetekenen bij Alles uit de kast.
+app.post('/api/games/:code/draw', (req, res) => {
+  if (!allow('draw', req, 1500, 60_000)) return tooMany(res);
+  const code = normalizeCode(req.params.code);
+  const status = code ? addDrawing(code, req.body) : 404;
+  return status === 404 ? notFound(res) : res.status(status).json(status === 200 ? { ok: true } : { error: 'Tekenen kan nu niet' });
+});
+
 app.get('/api/games/:code/events', (req, res) => {
   const code = normalizeCode(req.params.code);
   if (!code) return notFound(res);
@@ -273,7 +281,10 @@ app.get('/api/games/:code/events', (req, res) => {
   const game = getGame(code) || endedGame(code);
   if (game) send(game);
   else res.write(': wacht\n\n');
-  const stop = listen(code, String(req.query.client || ''), send);
+  const emit = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+  const drawing = drawingOf(code);
+  if (drawing) emit('draw', drawing); // later aangesloten: de hele tekening tot nu toe
+  const stop = listen(code, String(req.query.client || ''), send, emit);
   // Hartslag met het revisienummer: zo merkt een toestel dat het iets heeft gemist of niets meer ontvangt.
   const pulse = () => res.write(`event: beat\ndata: ${(getGame(code) || endedGame(code))?.rev ?? 0}\n\n`);
   const beat = setInterval(pulse, 8_000);

@@ -54,6 +54,7 @@ function cleanUp() {
       if (age > MAX_AGE || won) {
         fs.unlinkSync(file(code));
         games.delete(code);
+  drawings.delete(code);
       }
     } catch {
       /* volgende keer weer */
@@ -159,7 +160,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (['guess', 'beat', 'near', 'buzz', 'top', 'risk'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (['guess', 'beat', 'near', 'buzz', 'top', 'risk', 'party'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),
@@ -175,6 +176,7 @@ export function endGame(code) {
   const last = { ...game, rev: game.rev + 1, state: { ...game.state, undo: null, ended: true }, answers: {} };
   fs.rmSync(file(code), { force: true });
   games.delete(code);
+  drawings.delete(code);
   ended.set(code, last);
   setTimeout(() => ended.delete(code), 24 * 3600 * 1000).unref();
   for (const l of listeners.get(code) || []) l.send(last);
@@ -195,12 +197,40 @@ export function removeGame(code) {
   if (listeners.get(code)?.size || !getGame(code)) return false;
   fs.rmSync(file(code), { force: true });
   games.delete(code);
+  drawings.delete(code);
   return true;
 }
 
-/** Meeluisteren; geeft een functie terug om te stoppen. */
-export function listen(code, client, send) {
-  const entry = { client, send };
+// ---------- tekening (Alles uit de kast) ----------
+// Alleen in het geheugen: een tekening hoeft een herstart van de server niet te overleven.
+const drawings = new Map(); // code -> { round, strokes: [[x, y, x, y, ...], ...], size }
+const MAX_DRAWING = 30_000; // getallen per tekening
+export const drawingOf = (code) => {
+  const d = drawings.get(code);
+  return d && getGame(code)?.state?.task?.key === d.round ? { round: d.round, strokes: d.strokes } : null;
+};
+
+/** Stukje lijn erbij, of alles wissen; gaat meteen door naar de andere schermen. */
+export function addDrawing(code, { player, round, stroke, points, clear } = {}) {
+  const state = getGame(code)?.state;
+  if (!state) return 404;
+  if (state.mode !== 'party' || state.phase !== 'run' || state.task?.cat !== 'draw' || state.turn !== player || state.task.key !== round) return 409;
+  let d = drawings.get(code);
+  if (!d || d.round !== round || clear) d = { round, strokes: [], size: 0 };
+  if (!clear) {
+    if (!Number.isInteger(stroke) || stroke < 0 || stroke > d.strokes.length || stroke > 500 || !Array.isArray(points) || !points.length || points.length % 2 || points.length > 2000 || !points.every((n) => Number.isInteger(n) && n >= 0 && n <= 1000)) return 400;
+    if (d.size + points.length > MAX_DRAWING) return 409;
+    (d.strokes[stroke] ??= []).push(...points);
+    d.size += points.length;
+  }
+  drawings.set(code, d);
+  for (const l of listeners.get(code) || []) l.emit?.('draw', clear ? { round, clear: true } : { round, stroke, points });
+  return 200;
+}
+
+/** Meeluisteren; geeft een functie terug om te stoppen. emit = losse berichten naast de spelstand. */
+export function listen(code, client, send, emit) {
+  const entry = { client, send, emit };
   if (!listeners.has(code)) listeners.set(code, new Set());
   listeners.get(code).add(entry);
   return () => {

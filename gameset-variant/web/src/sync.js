@@ -2,6 +2,7 @@
 // laatste versie; bij gelijktijdige wijzigingen wint wie het eerst was.
 import { useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
+import { receiveDrawing } from './drawing.js';
 
 const META = 'hitster.speel.sync'; // { code, rev, dirty } van het spel op dit toestel
 const LOST_MS = 20_000; // de server laat elke 8 seconden iets horen
@@ -136,6 +137,7 @@ export function useSync(initial, { readOnly = false, remote = false, rev: startR
         setStatus('ok');
         if (Number(e.data) > rev.current && !busy.current) connect(); // iets gemist
       });
+      mine.addEventListener('draw', (e) => source === mine && receiveDrawing(JSON.parse(e.data)));
       mine.onerror = () => source === mine && setStatus('offline');
     };
     connect();

@@ -19,7 +19,7 @@ export function useCards(sku) {
 
   useEffect(() => {
     let off = false;
-    if (sku === OWN || sku === 'risk') {
+    if (sku === OWN || sku === 'risk' || sku === 'party') {
       setSongs(new Map());
       return undefined;
     } // eigen afspeellijst of spel zonder muziek: geen kaarten
@@ -318,17 +318,24 @@ export function JoinForm({ onJoin, initial = '' }) {
 }
 
 /** Code en link om een ander toestel te laten meedoen. */
-export function Share({ code, players, onClose }) {
+/** Adres waarmee een ander toestel meedoet. */
+export function useJoinLink(code) {
   const [host, setHost] = useState(window.location.host);
   useEffect(() => {
     // Op de pc zelf werkt "localhost"; andere toestellen hebben het netwerkadres nodig.
     if (/^(localhost|127\.|\[::1\])/.test(window.location.hostname))
       api.config().then((c) => c.lan?.[0] && setHost(`${c.lan[0]}:${window.location.port}`)).catch(() => {});
+  }, []);
+  return { host, link: `${window.location.protocol}//${host}/speel?spel=${code}` };
+}
+
+export function Share({ code, players, onClose }) {
+  const { host, link } = useJoinLink(code);
+  useEffect(() => {
     const esc = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, []);
-  const link = `${window.location.protocol}//${host}/speel?spel=${code}`;
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Spel delen" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="share">

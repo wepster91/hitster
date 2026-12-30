@@ -125,6 +125,25 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  party: {
+    goal: 'Haal als eerste team alle 5 de kleuren en win daarna de eindopdracht.',
+    parts: [
+      ['Voorbereiding', ['Speel met 2 tot 4 teams van minstens 2 spelers. Elk team heeft één telefoon.', 'Zet het speelbord op een tv, laptop of tablet waar iedereen het ziet. Teams scannen de QR-code op het bord.', 'De app loot welk team begint.']],
+      [
+        'Zo gaat een beurt',
+        [
+          'Gooi de dobbelsteen en kies naar welk vakje je loopt. Teruglopen in dezelfde worp mag niet, en door het midden ook niet.',
+          'De kleur van het vakje bepaalt de opdracht. Je hebt 30 seconden.',
+          'De andere teams zien de kaart ook en tikken op Goed of Fout.',
+          'Goed? Dan gooi je nog een keer. Fout? Dan is het volgende team aan de beurt.',
+          'Laat elke keer iemand anders van je team de opdracht doen.',
+        ],
+      ],
+      ['De opdrachten', ['Samen zeggen: twee teamleden tellen tot drie en zeggen tegelijk hetzelfde antwoord. Eén poging.', 'Uitbeelden: met gebaren en geluiden, zonder te praten.', 'Weetvraag: overleggen mag, je geeft één antwoord.', 'Tekenen: op de telefoon of op papier. Geen letters, cijfers, woorden of gebaren.', 'Niet zeggen: omschrijf het woord zonder de vier verboden woorden of een deel van het woord.']],
+      ['Het bord', ['De grote vakjes rond het midden zijn de hoofdvakjes. Daar verdien je de kleur. Je moet er precies op uitkomen.', 'In het korte spel levert elke goede opdracht een kleur op, op welk vakje je ook staat.', 'Op een dobbelsteen gooi je meteen nog een keer.', 'Op één vakje kan maar één team staan.']],
+      ['Eindopdracht', ['Heb je alle 5 de kleuren, dan sta je in het midden. De andere teams kiezen de soort opdracht.', 'Goed? Dan heb je gewonnen. Fout? Dan probeer je het de volgende beurt opnieuw.', SHARE, STOP]],
+    ],
+  },
   risk: {
     goal: 'Pak in 3 rondes de meeste kaarten. Elke kaart is 1 punt, de 99 is 3 punten. Dit is een digitale versie van het kaartspel I\'m Gonna Risk It.',
     parts: [

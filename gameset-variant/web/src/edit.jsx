@@ -66,7 +66,7 @@ export function Editor({ game, setGame }) {
             )}
           </div>
           {p.tokens !== undefined && <Stepper label="Tokens" value={p.tokens} max={MAX_TOKENS} onChange={(d) => setGame((g) => setTokens(g, i, g.players[i].tokens + d))} />}
-          {['guess', 'beat', 'near', 'buzz', 'top', 'risk'].includes(game.mode) && <Stepper label="Punten" value={p.score} onChange={(d) => setGame((g) => setScore(g, i, g.players[i].score + d))} />}
+          {['guess', 'beat', 'near', 'buzz', 'top', 'risk', 'party'].includes(game.mode) && <Stepper label="Punten" value={p.score} onChange={(d) => setGame((g) => setScore(g, i, g.players[i].score + d))} />}
           {lines && (
             <>
               <div className="edit-step">
