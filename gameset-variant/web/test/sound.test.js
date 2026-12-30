@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { LEVELS, PASS, SOUND_COUNT, againSound, answersOf, checkSound, createSound, guessers, hintsOf, joinSound, judgeSound, keywords, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundOrder, soundRound } from '../src/sound.js';
+import { BOX_LEVELS, LEVELS, PASS, SOUND_COUNT, againSound, answersOf, checkSound, createSound, guessers, hintsOf, joinSound, judgeSound, keywords, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundOrder, soundRound } from '../src/sound.js';
 import { MAKERS, SOUNDS } from '../src/soundcards.js';
 import { soundPart, wavOf } from '../src/soundplay.js';
 
@@ -82,4 +82,19 @@ test('eigen opname: stilte eraf, niet te lang, geldig wav-bestand', async () => 
   assert.ok(a > 2900 && a <= 3000 && b === a + 8000 && peak > 0.49);
   const w = Buffer.from(await wavOf(new Int16Array(100), 22050).arrayBuffer());
   assert.deepEqual([w.length, w.toString('latin1', 0, 4), w.readUInt32LE(24), w.readUInt32LE(40)], [244, 'RIFF', 22050, 200]);
+});
+
+test('thuiseditie: nummer en link, meteen antwoorden, hints van de spelleider en 3-2-1 punten', () => {
+  let g = make({ box: true, order: [115, 7] });
+  assert.deepEqual([soundOf(g).link, g.plays], ['https://hetgeluidthuiseditie.com/qr/115', 1]);
+  g = judgeSound(checkSound(g, say(g, { 1: 'zeep', 2: PASS }), 'Een deur van de schuur'), [], { answer: 'Een deur van de schuur' });
+  assert.deepEqual([g.level, hintsOf(g)], [1, ['Het antwoord heeft 4 woorden. Het laatste woord heeft 6 letters.']]);
+  assert.ok(looksRight(soundOf(g), 'schuurdeur') && !looksRight(soundOf(g), 'zeep'));
+  g = judgeSound(checkSound(g, {}), [], { hint: ' In de tuin ' });
+  assert.deepEqual([g.level, hintsOf(g).at(-1)], [2, 'In de tuin']);
+  const done = judgeSound(checkSound(g, say(g, { 2: 'schuur' })), [2]);
+  assert.deepEqual([done.phase, done.points, done.answer], ['result', { 2: BOX_LEVELS[2].points }, 'Een deur van de schuur']);
+  const next = nextSound(done);
+  assert.deepEqual([next.answer, next.told, next.plays, soundOf(next).nr], ['', [], 1, 7]);
+  assert.equal(looksRight(soundOf(next), 'alles'), false);
 });

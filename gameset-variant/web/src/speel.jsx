@@ -55,7 +55,7 @@ import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, 
 import { MIN_QUIZ, createQuiz, isQuiz, ownPhones } from './quiz.js';
 import { createParty, newCards } from './party.js';
 import { PartyBoard, PartyPhone, PartySetup } from './party.jsx';
-import { SOUND_COUNT, createSound, soundOrder } from './sound.js';
+import { BOX_COUNT, SOUND_COUNT, createSound, soundOrder } from './sound.js';
 import { SoundBoard, SoundPhone, SoundSetup } from './sound.jsx';
 import { createRisk } from './risk.js';
 import { RiskBoard, RiskPhone, RiskSetup } from './risk.jsx';
@@ -2193,11 +2193,14 @@ function Speel() {
     save(SOUND, options);
     try {
       // Verder waar de vorige keer gebleven was, zodat je niet steeds dezelfde geluiden hoort.
-      const all = Array.from({ length: SOUND_COUNT }, (_, i) => i);
-      let d = loadDeck('sound', all);
+      const { box } = options;
+      const key = box ? 'sound-box' : 'sound';
+      const all = Array.from({ length: box ? BOX_COUNT : SOUND_COUNT }, (_, i) => (box ? i + 1 : i));
+      let d = loadDeck(key, all);
       if (d.pos >= d.order.length) d = newDeck(all);
-      saveDeck('sound', { ...d, pos: Math.min(d.pos + 15, d.order.length) });
-      const made = await api.newGame(createSound({ ...options, own, order: soundOrder([...d.order.slice(d.pos), ...d.order.slice(0, d.pos)], own.length) }));
+      saveDeck(key, { ...d, pos: Math.min(d.pos + 15, d.order.length) });
+      const order = [...d.order.slice(d.pos), ...d.order.slice(0, d.pos)];
+      const made = await api.newGame(createSound({ ...options, own, order: box ? order : soundOrder(order, own.length) }));
       go({ name: 'seat', code: made.code }, { initial: made, invite: true });
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);

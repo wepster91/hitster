@@ -6,8 +6,8 @@ import { Celebration } from './fireworks.jsx';
 import { MAX_PLAYERS, MODES } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { isFree } from './seats.js';
-import { CodeButton, Share } from './shared.jsx';
-import { LEVELS, MIN_SOUND, PASS, againSound, answersOf, checkSound, enoughForSound, guessers, hintsOf, judgeSound, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundRound } from './sound.js';
+import { CodeButton, Qr, Share } from './shared.jsx';
+import { BOX_COUNT, MIN_SOUND, PASS, againSound, answersOf, checkSound, enoughForSound, guessers, hintsOf, judgeSound, keywords, levelsOf, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundRound } from './sound.js';
 import { MAKERS } from './soundcards.js';
 import { playSound, preload, stopSound, toWav, unlockSound } from './soundplay.js';
 
@@ -219,6 +219,7 @@ export function SoundSetup({ saved, onBack, onStart }) {
   const [goal, setGoal] = useState(saved?.goal === undefined ? 15 : saved.goal);
   const [own, setOwn] = useState([]);
   const [use, setUse] = useState(true);
+  const [box, setBox] = useState(!!saved?.box);
   const [busy, setBusy] = useState(false);
   const count = (n) => setList((l) => Array.from({ length: n }, (_, i) => l[i] ?? ''));
   return (
@@ -231,7 +232,7 @@ export function SoundSetup({ saved, onBack, onStart }) {
           e.preventDefault();
           setBusy(true);
           stopSound();
-          await onStart({ names: list, goal, own: use ? own : [] });
+          await onStart({ names: list, goal, box, own: use && !box ? own : [] });
           setBusy(false);
         }}
       >
@@ -267,7 +268,24 @@ export function SoundSetup({ saved, onBack, onStart }) {
             ))}
           </div>
         </fieldset>
-        <OwnSounds {...{ list: own, setList: setOwn, use, setUse }} />
+        <fieldset>
+          <legend>Welke geluiden?</legend>
+          <label className={`option ${box ? '' : 'on'}`}>
+            <input type="radio" checked={!box} onChange={() => setBox(false)} />
+            <span>
+              <strong>Geluiden uit de app</strong>
+              <small>100 geluiden met hints, en je eigen opnames. Begint met 1 seconde.</small>
+            </span>
+          </label>
+          <label className={`option ${box ? 'on' : ''}`}>
+            <input type="radio" checked={box} onChange={() => setBox(true)} />
+            <span>
+              <strong>Het Geluid thuiseditie</strong>
+              <small>{BOX_COUNT} geluiden via een QR-code, zoals op de kaartjes uit de doos. Geluid en antwoord komen van de site van Qmusic.</small>
+            </span>
+          </label>
+        </fieldset>
+        {!box && <OwnSounds {...{ list: own, setList: setOwn, use, setUse }} />}
         <footer>
           <button type="submit" className="primary" disabled={busy}>
             {busy ? 'Bezig…' : 'Start'}
@@ -281,11 +299,11 @@ export function SoundSetup({ saved, onBack, onStart }) {
 // ---------- spelen ----------
 /** Hoe ver zijn we: vier stappen met hun punten. */
 const Steps = ({ game }) => (
-  <ol className="sound-steps" aria-label={`Je hoort ${LONG[game.level]}, goed is ${points(LEVELS[game.level].points)}`}>
-    {LEVELS.map((l, i) => (
+  <ol className="sound-steps" style={{ gridTemplateColumns: `repeat(${levelsOf(game).length}, 1fr)` }} aria-label={`${game.box ? '' : `Je hoort ${LONG[game.level]}, `}goed is ${points(levelsOf(game)[game.level].points)}`}>
+    {levelsOf(game).map((l, i) => (
       <li key={i} className={i === game.level ? 'on' : i < game.level ? 'past' : ''}>
         <strong>{l.points}</strong>
-        <small>{['1 sec', '2,5 sec', 'hint 1', 'hint 2'][i]}</small>
+        <small>{(game.box ? ['geluid', 'hint 1', 'hint 2'] : ['1 sec', '2,5 sec', 'hint 1', 'hint 2'])[i]}</small>
       </li>
     ))}
   </ol>
@@ -314,6 +332,16 @@ const Wave = ({ on }) => (
 function Answer({ game }) {
   const s = soundOf(game);
   const by = s.n === undefined ? null : MAKERS[s.n];
+  if (s.link)
+    return (
+      <div className="sound-answer">
+        <small>{s.answer ? 'Het was' : 'Het antwoord zie je bij'}</small>
+        <strong>{s.answer || `Geluid ${s.nr}`}</strong>
+        <a href={s.link} target="_blank" rel="noopener">
+          Bekijk het filmpje bij Het Geluid
+        </a>
+      </div>
+    );
   return (
     <div className="sound-answer">
       <small>Het was</small>
@@ -338,7 +366,7 @@ const Scores = ({ game }) => (
 function resultLine(g, me) {
   const won = Object.keys(g.points).map(Number);
   if (!won.length) return 'Niemand heeft het geraden';
-  const p = points(LEVELS[g.level].points);
+  const p = points(levelsOf(g)[g.level].points);
   return won.includes(me) ? `Goed! ${p}` : `${names(g, won)} ${won.length > 1 ? 'hebben' : 'heeft'} het goed: ${p}`;
 }
 
@@ -348,7 +376,7 @@ function usePlayer(url) {
   const [error, setError] = useState(null);
   useEffect(() => {
     setError(null);
-    preload(url).catch((e) => setError(e.message));
+    if (url) preload(url).catch((e) => setError(e.message));
   }, [url]);
   useEffect(() => stopSound, []);
   async function play(secs) {
@@ -378,17 +406,25 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
   const phase = playing ? game.phase : 'done';
   const leading = playing && game.turn === me;
   const leader = game.players[game.turn].name;
-  const level = LEVELS[game.level];
+  const level = levelsOf(game)[game.level];
   const list = guessers(game);
   const given = answersOf(game, sent);
   const mine = given[me];
   const waiting = list.filter((i) => !(i in given));
   const enough = enoughForSound(game);
-  const isRight = (i) => marks[i] ?? looksRight(sound, given[i]);
+  const [typed, setTyped] = useState(''); // thuiseditie: antwoord en hint die de spelleider typt
+  const [hint, setHint] = useState('');
+  const typing = typed || game.answer || '';
+  const judging = game.box ? { ...sound, ok: keywords(typing) } : sound;
+  const isRight = (i) => marks[i] ?? looksRight(judging, given[i]);
   const right = phase === 'check' ? list.filter((i) => i in given && given[i] !== PASS && isRight(i)) : [];
-  const lastStep = game.level + 1 >= LEVELS.length;
+  const lastStep = game.level + 1 >= levelsOf(game).length;
 
   useEffect(() => {
+    setTyped('');
+  }, [game.round, game.deck.pos]);
+  useEffect(() => {
+    setHint('');
     setText('');
     setEdit(false);
     setMarks({});
@@ -461,7 +497,22 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
         {phase === 'ask' && !enough && <p className="notice">Wacht tot er minstens {MIN_SOUND} spelers meedoen. Tik bovenaan op de spelcode om iemand te laten scannen.</p>}
         {(phase === 'ask' || phase === 'check') && <Steps game={game} />}
 
-        {leading && phase === 'ask' && enough && (
+        {leading && game.box && (phase === 'ask' || phase === 'check') && enough && (
+          <>
+            {phase === 'ask' && (
+              <>
+                <a className="sound-play" href={sound.link} target="_blank" rel="noopener">
+                  <Wave on={false} />
+                  Open geluid {sound.nr}
+                </a>
+                <p className="beat-hint">Speel daar het geluid af. Tik er op Toon antwoord om het antwoord zelf te zien, en laat je scherm aan niemand zien. Kom daarna hier terug.</p>
+              </>
+            )}
+            <input className="sound-type" type="text" maxLength={80} value={typing} placeholder="Typ het antwoord (mag leeg)" aria-label="Het antwoord, alleen voor jou" autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
+            <p className="muted small">Typ je het antwoord, dan helpt de app met nakijken en hints, en ziet iedereen het aan het eind.</p>
+          </>
+        )}
+        {leading && !game.box && phase === 'ask' && enough && (
           <>
             <div className="sound-answer secret">
               <small>Alleen voor jou: het is</small>
@@ -512,7 +563,7 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
 
         {phase === 'check' && (
           <>
-            {leading && (
+            {leading && !game.box && (
               <div className="sound-answer secret">
                 <small>Alleen voor jou: het is</small>
                 <strong>{sound.answer}</strong>
@@ -536,7 +587,8 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
                 );
               })}
             </ul>
-            {leading && list.some((i) => given[i] && given[i] !== PASS) && <p className="beat-hint">De app doet een voorstel. Tik op Goed of Fout om het te wijzigen.</p>}
+            {leading && list.some((i) => given[i] && given[i] !== PASS) && <p className="beat-hint">{game.box && !typing ? 'Tik op Fout als iemand het toch goed heeft.' : 'De app doet een voorstel. Tik op Goed of Fout om het te wijzigen.'}</p>}
+            {leading && game.box && !right.length && !lastStep && <input className="sound-type" type="text" maxLength={140} value={hint} placeholder={`Hint ${game.level + 1} voor iedereen (mag leeg)`} aria-label={`Hint ${game.level + 1} voor iedereen`} autoComplete="off" onChange={(e) => setHint(e.target.value)} />}
           </>
         )}
         {phase === 'result' && <Answer game={game} />}
@@ -550,7 +602,7 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
       {(leading || !playing) && (
         <footer>
           {phase === 'ask' && enough && game.plays > 0 && (
-            <button type="button" className={waiting.length ? 'secondary' : 'primary'} disabled={busy} onClick={() => change(checkSound)}>
+            <button type="button" className={waiting.length ? 'secondary' : 'primary'} disabled={busy} onClick={() => change((g, answers) => checkSound(g, answers, game.box ? typing : undefined))}>
               {waiting.length ? 'Niet langer wachten: nakijken' : 'Antwoorden nakijken'}
             </button>
           )}
@@ -559,14 +611,14 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
               Ander geluid
             </button>
           )}
-          {phase === 'ask' && !game.plays && (
+          {phase === 'ask' && (!game.plays || (game.box && game.level === 0)) && (
             <button type="button" className="secondary" onClick={() => setSharing(true)}>
               + Speler toevoegen
             </button>
           )}
           {phase === 'check' && (
-            <button type="button" className="primary" disabled={busy} onClick={() => change((g) => judgeSound(g, right))}>
-              {right.length ? `${names(game, right)}: ${points(level.points)}` : lastStep ? 'Niemand goed: toon het antwoord' : `Niemand goed: ${['langer stuk laten horen', 'alles met een hint', 'nog een hint'][game.level]}`}
+            <button type="button" className="primary" disabled={busy} onClick={() => change((g) => judgeSound(g, right, game.box ? { answer: typing, hint } : undefined))}>
+              {right.length ? `${names(game, right)}: ${points(level.points)}` : lastStep ? 'Niemand goed: toon het antwoord' : `Niemand goed: ${(game.box ? ['geef een hint', 'geef nog een hint'] : ['langer stuk laten horen', 'alles met een hint', 'nog een hint'])[game.level]}`}
             </button>
           )}
           {phase === 'result' && (
@@ -574,9 +626,11 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
               <button type="button" className="primary" disabled={busy} onClick={() => change(nextSound)}>
                 {nextSound(game).winner !== null ? 'Naar de uitslag' : 'Volgende ronde'}
               </button>
-              <button type="button" className="secondary" disabled={on} onClick={() => play(null)}>
-                Luister nog een keer
-              </button>
+              {!game.box && (
+                <button type="button" className="secondary" disabled={on} onClick={() => play(null)}>
+                  Luister nog een keer
+                </button>
+              )}
             </>
           )}
           {!playing && (
@@ -604,7 +658,7 @@ export function SoundBoard({ game, sent, status, party, endParty, onBack }) {
   useEffect(() => {
     if (heard.current === ask) return;
     heard.current = ask;
-    if (speaker && game.plays && phase === 'ask') play(LEVELS[game.level].secs);
+    if (speaker && !game.box && game.plays && phase === 'ask') play(levelsOf(game)[game.level].secs);
   }, [ask]);
   useEffect(() => {
     if (phase === 'check' || phase === 'done') stopSound();
@@ -639,15 +693,31 @@ export function SoundBoard({ game, sent, status, party, endParty, onBack }) {
       <div className="board-body">
         <div className="board-card">
           {(phase === 'ask' || phase === 'check') && <Steps game={game} />}
-          {phase === 'ask' && <Wave on={on} />}
+          {game.box && phase === 'ask' && (
+            <div className="sound-qr">
+              <Qr link={soundOf(game).link} label={`QR-code van geluid ${soundOf(game).nr}`} />
+              <p>
+                <strong>Geluid {soundOf(game).nr}</strong>
+                {game.players[game.turn].name} is de spelleider en scant de code. De rest scant niet: op die pagina staat ook het antwoord.
+              </p>
+            </div>
+          )}
+          {game.box && (phase === 'ask' || phase === 'result') && (
+            <a className="sound-open" href={soundOf(game).link} target="_blank" rel="noopener">
+              {phase === 'ask' ? '♪ Speel het geluid af op dit scherm' : 'Toon het antwoord op dit scherm'}
+            </a>
+          )}
+          {phase === 'ask' && !game.box && <Wave on={on} />}
           {phase === 'ask' && !game.plays && <p className="beat-hint">{game.players[game.turn].name} is de spelleider en start het geluid</p>}
           {(phase === 'ask' || phase === 'check') && <Hints game={game} />}
           {phase === 'result' && <Answer game={game} />}
           {phase !== 'done' && <Tried game={game} />}
           {(error || playError) && <p className="notice bad">{error || playError}</p>}
-          <button type="button" className={speaker ? 'secondary' : 'primary'} onClick={toggle}>
-            {speaker ? '♪ Geluid komt uit dit scherm. Uitzetten' : '♪ Geluid via dit scherm'}
-          </button>
+          {!game.box && (
+            <button type="button" className={speaker ? 'secondary' : 'primary'} onClick={toggle}>
+              {speaker ? '♪ Geluid komt uit dit scherm. Uitzetten' : '♪ Geluid via dit scherm'}
+            </button>
+          )}
         </div>
         <ol className="board-players">
           {game.players.map((p, i) => !isFree(p) && (

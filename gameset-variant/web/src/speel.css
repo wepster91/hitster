@@ -928,3 +928,12 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .own-take .file:focus-within { outline: 3px solid var(--yellow); }
 .own-take .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .sound-wave.on i { animation: none; transform: scaleY(.8); } }
+
+a.sound-play { text-decoration: none; font-weight: 700; }
+.sound-type { width: 100%; min-height: 50px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; font-size: 17px; }
+.sound-answer a { color: #0b5fa8; font-size: 16px; padding: 8px; }
+.sound-qr { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px; }
+.sound-qr .qr { width: min(300px, 36vh); height: auto; border-radius: 14px; background: #fff; }
+.sound-qr p { max-width: 330px; margin: 0; font-size: 19px; }
+.sound-qr p strong { display: block; margin-bottom: 8px; font-size: 38px; }
+.sound-open { padding: 13px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); text-decoration: none; }
