@@ -1,6 +1,7 @@
 // Lopende spellen, gedeeld tussen toestellen met een code van vier letters.
 // Elk spel heeft een revisienummer: wie op een oude versie voortbouwt, krijgt
 // de nieuwste terug in plaats van die te overschrijven.
+import { boxCard, rememberBox } from './box.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomInt } from 'node:crypto';
@@ -81,7 +82,7 @@ function store(code, rev, state, client) {
   const before = games.get(code);
   // Bingo: de klok loopt vanaf het moment dat de server het hoort, niet op de klok van een telefoon.
   const clockAt = !state.startedAt ? null : before?.state?.startedAt === state.startedAt && before.clockAt ? before.clockAt : Date.now();
-  return keep(code, { code, rev, updated: Date.now(), state: { ...state, code }, answers: before?.answers || {}, clockAt }, client);
+  return keep(code, { code, rev, updated: Date.now(), state: { ...state, code }, answers: before?.answers || {}, clockAt, trusted: !!before?.trusted }, client);
 }
 
 /** Bewaren en doorsturen naar alle andere toestellen. */
@@ -98,13 +99,15 @@ function keep(code, game, client) {
   return game;
 }
 
-export function createSharedGame(state) {
+/** trusted: gestart door iemand die als beheerder is aangemeld; alleen zo'n spel gebruikt de eigen antwoordenlijst. */
+export function createSharedGame(state, trusted = false) {
   if (!validState(state)) return null;
   cleanUp();
   let code;
   do code = Array.from({ length: 4 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
   while (getGame(code) || ended.has(code));
-  return store(code, 1, state);
+  const game = store(code, 1, state);
+  return trusted ? keep(code, { ...game, trusted }) : game;
 }
 
 /** @returns {{ status: 200|400|409, game?: object }} */
@@ -114,6 +117,7 @@ export function updateSharedGame(code, rev, state, client) {
   const current = getGame(code);
   if (current && current.rev !== rev) return { status: 409, game: current };
   // Bestaat het niet meer (opgeruimd), dan leeft het hiermee weer op.
+  if (current?.trusted && state.box && state.phase === 'result') rememberBox(state.deck.order[state.deck.pos], state.answer);
   return { status: 200, game: store(code, (Number(rev) || 0) + 1, state, client) };
 }
 
@@ -226,6 +230,12 @@ export function addDrawing(code, { player, round, stroke, points, clear } = {}) 
   drawings.set(code, d);
   for (const l of listeners.get(code) || []) l.emit?.('draw', clear ? { round, clear: true } : { round, stroke, points });
   return 200;
+}
+
+/** Eigen antwoord en hints bij het geluid van nu, of niets. */
+export function boxOf(code) {
+  const game = getGame(code);
+  return game?.trusted && game.state.box ? boxCard(game.state.deck.order[game.state.deck.pos]) : null;
 }
 
 /** Meeluisteren; geeft een functie terug om te stoppen. emit = losse berichten naast de spelstand. */

@@ -937,3 +937,5 @@ a.sound-play { text-decoration: none; font-weight: 700; }
 .sound-qr p { max-width: 330px; margin: 0; font-size: 19px; }
 .sound-qr p strong { display: block; margin-bottom: 8px; font-size: 38px; }
 .sound-open { padding: 13px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); text-decoration: none; }
+
+.own-add textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }

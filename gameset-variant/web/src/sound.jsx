@@ -7,7 +7,7 @@ import { MAX_PLAYERS, MODES } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { isFree } from './seats.js';
 import { CodeButton, Qr, Share } from './shared.jsx';
-import { BOX_COUNT, MIN_SOUND, PASS, againSound, answersOf, checkSound, enoughForSound, guessers, hintsOf, judgeSound, keywords, levelsOf, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundRound } from './sound.js';
+import { BOX_COUNT, MIN_SOUND, PASS, againSound, answersOf, boxText, checkSound, enoughForSound, guessers, hintsOf, judgeSound, keywords, levelsOf, looksRight, nextSound, otherSound, parseBox, played, skipSound, soundOf, soundRound } from './sound.js';
 import { MAKERS } from './soundcards.js';
 import { playSound, preload, stopSound, toWav, unlockSound } from './soundplay.js';
 
@@ -118,18 +118,16 @@ function AddSound({ onAdded, onClose }) {
   );
 }
 
-/** Eigen geluiden bekijken, toevoegen en verwijderen: alleen na aanmelden, want de site is openbaar. */
-function OwnSounds({ list, setList, use, setUse }) {
+/** Alleen voor de beheerder, want de site is openbaar: kijkt of je bent aangemeld en haalt dan de gegevens op. */
+function useAdmin(load) {
   const [state, setState] = useState('load'); // load | login | setup | ok | error
-  const [adding, setAdding] = useState(false);
-  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   async function open() {
     setError(null);
     try {
       const s = await api.adminStatus();
       if (!s.loggedIn) return setState(s.configured ? 'login' : 'setup');
-      setList((await api.ownSounds()).sounds);
+      await load();
       return setState('ok');
     } catch (e) {
       setError(e.message);
@@ -138,8 +136,12 @@ function OwnSounds({ list, setList, use, setUse }) {
   }
   useEffect(() => {
     open();
-    return stopSound;
   }, []);
+  return { state, error, setError, open };
+}
+
+function Login({ admin: { state, open, setError }, children }) {
+  const [password, setPassword] = useState('');
   async function login() {
     setError(null);
     try {
@@ -150,6 +152,86 @@ function OwnSounds({ list, setList, use, setUse }) {
       setError(e.message);
     }
   }
+  if (state === 'setup') return <p className="muted small">Kies eerst een beheerwachtwoord op de pagina /admin. {children}</p>;
+  if (state !== 'login') return null;
+  return (
+    <>
+      <p className="muted small">Meld je aan met je beheerwachtwoord. {children}</p>
+      <div className="own-take">
+        <input type="password" value={password} placeholder="Beheerwachtwoord" aria-label="Beheerwachtwoord" autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), password && login())} />
+        <button type="button" className="secondary" disabled={!password} onClick={login}>
+          Aanmelden
+        </button>
+      </div>
+    </>
+  );
+}
+
+/** Eigen antwoorden en hints bij de thuiseditie; ze staan alleen op de eigen server. */
+function BoxAnswers() {
+  const [text, setText] = useState('');
+  const [saved, setSaved] = useState('');
+  const [edit, setEdit] = useState(false);
+  const [done, setDone] = useState(false);
+  const take = ({ cards }) => {
+    const t = boxText(cards);
+    setText(t);
+    setSaved(t);
+  };
+  const admin = useAdmin(async () => take(await api.boxCards()));
+  const { cards, bad } = parseBox(text);
+  const count = Object.keys(parseBox(saved).cards).length;
+  async function save() {
+    admin.setError(null);
+    try {
+      take(await api.saveBoxCards(cards));
+      setEdit(false);
+      setDone(true);
+    } catch (e) {
+      admin.setError(e.message);
+    }
+  }
+  return (
+    <fieldset className="own-sounds">
+      <legend>Antwoorden en hints van je kaartjes</legend>
+      <Login admin={admin}>Dan onthoudt de app de antwoorden die jullie intypen, en kun je ze hier vooraf invullen.</Login>
+      {admin.state === 'ok' && !edit && (
+        <>
+          <p className="muted small">
+            {done ? 'Bewaard. ' : ''}
+            {count} van de {BOX_COUNT} kaartjes ingevuld. Typt de spelleider tijdens het spel een antwoord, dan komt dat er vanzelf bij. De lijst staat alleen op je eigen server.
+          </p>
+          <button type="button" className="secondary" onClick={() => (setEdit(true), setDone(false))}>
+            Antwoorden en hints invullen
+          </button>
+        </>
+      )}
+      {edit && (
+        <div className="own-add">
+          <p className="muted small">Eén kaartje per regel: nummer | antwoord | hint 1 | hint 2. De hints mag je weglaten.</p>
+          <textarea rows={10} value={text} spellCheck={false} placeholder={'12 | De kliko buiten zetten | Dit doe je elke week | Hij is grijs of groen'} aria-label="Antwoorden en hints, één kaartje per regel" onChange={(e) => setText(e.target.value)} />
+          {bad.length > 0 && <p className="notice bad">Deze {bad.length === 1 ? 'regel klopt' : 'regels kloppen'} niet of het nummer staat er dubbel: {bad.slice(0, 8).join(', ')}. Begin elke regel met een nummer van 1 tot en met {BOX_COUNT}.</p>}
+          <div className="own-take">
+            <button type="button" className="secondary" onClick={() => (setText(saved), setEdit(false))}>
+              Annuleer
+            </button>
+            <button type="button" className="primary" disabled={bad.length > 0 || text === saved} onClick={save}>
+              Bewaar
+            </button>
+          </div>
+        </div>
+      )}
+      {admin.error && <p className="notice bad">{admin.error}</p>}
+    </fieldset>
+  );
+}
+
+/** Eigen geluiden bekijken, toevoegen en verwijderen. */
+function OwnSounds({ list, setList, use, setUse }) {
+  const [adding, setAdding] = useState(false);
+  const admin = useAdmin(async () => setList((await api.ownSounds()).sounds));
+  const { state, error, setError } = admin;
+  useEffect(() => stopSound, []);
   const remove = async (s) => {
     if (!confirm(`"${s.answer}" verwijderen?`)) return;
     try {
@@ -161,18 +243,7 @@ function OwnSounds({ list, setList, use, setUse }) {
   return (
     <fieldset className="own-sounds">
       <legend>Eigen geluiden</legend>
-      {state === 'login' && (
-        <>
-          <p className="muted small">Meld je aan met je beheerwachtwoord om eigen geluiden toe te voegen of mee te laten spelen. Zonder aanmelden speel je met de {MODES.sound.name}-geluiden uit de app.</p>
-          <div className="own-take">
-            <input type="password" value={password} placeholder="Beheerwachtwoord" aria-label="Beheerwachtwoord" autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), password && login())} />
-            <button type="button" className="secondary" disabled={!password} onClick={login}>
-              Aanmelden
-            </button>
-          </div>
-        </>
-      )}
-      {state === 'setup' && <p className="muted small">Kies eerst een beheerwachtwoord op de pagina /admin. Daarna kun je hier eigen geluiden toevoegen.</p>}
+      <Login admin={admin}>Dan kun je eigen geluiden toevoegen en mee laten spelen. Zonder aanmelden speel je met de geluiden uit de app.</Login>
       {state === 'ok' && (
         <>
           {list.length > 0 && (
@@ -285,6 +356,7 @@ export function SoundSetup({ saved, onBack, onStart }) {
             </span>
           </label>
         </fieldset>
+        {box && <BoxAnswers />}
         {!box && <OwnSounds {...{ list: own, setList: setOwn, use, setUse }} />}
         <footer>
           <button type="submit" className="primary" disabled={busy}>
@@ -412,19 +484,26 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
   const mine = given[me];
   const waiting = list.filter((i) => !(i in given));
   const enough = enoughForSound(game);
-  const [typed, setTyped] = useState(''); // thuiseditie: antwoord en hint die de spelleider typt
-  const [hint, setHint] = useState('');
-  const typing = typed || game.answer || '';
+  const [known, setKnown] = useState({}); // uit de eigen lijst op de server
+  const [typed, setTyped] = useState(null); // thuiseditie: antwoord en hint die de spelleider typt
+  const [hintText, setHint] = useState(null);
+  const hint = hintText ?? known.hints?.[game.level] ?? '';
+  const typing = typed ?? (game.answer || known.answer || '');
   const judging = game.box ? { ...sound, ok: keywords(typing) } : sound;
   const isRight = (i) => marks[i] ?? looksRight(judging, given[i]);
   const right = phase === 'check' ? list.filter((i) => i in given && given[i] !== PASS && isRight(i)) : [];
   const lastStep = game.level + 1 >= levelsOf(game).length;
 
   useEffect(() => {
-    setTyped('');
-  }, [game.round, game.deck.pos]);
+    setTyped(null);
+    setKnown({});
+    if (!game.box || !leading) return undefined;
+    let on = true;
+    api.boxCard(game.code).then((c) => on && setKnown(c)).catch(() => {}); // zonder lijst typt de spelleider het zelf
+    return () => (on = false);
+  }, [game.round, game.deck.pos, leading]);
   useEffect(() => {
-    setHint('');
+    setHint(null);
     setText('');
     setEdit(false);
     setMarks({});
@@ -509,7 +588,7 @@ export function SoundPhone({ game, player: me, sent, status, party, endParty, in
               </>
             )}
             <input className="sound-type" type="text" maxLength={80} value={typing} placeholder="Typ het antwoord (mag leeg)" aria-label="Het antwoord, alleen voor jou" autoComplete="off" onChange={(e) => setTyped(e.target.value)} />
-            <p className="muted small">Typ je het antwoord, dan helpt de app met nakijken en hints, en ziet iedereen het aan het eind.</p>
+            <p className="muted small">{known.answer ? 'Dit antwoord komt uit jullie eigen lijst. Alleen jij ziet het.' : 'Typ je het antwoord, dan helpt de app met nakijken en hints, en ziet iedereen het aan het eind.'}</p>
           </>
         )}
         {leading && !game.box && phase === 'ask' && enough && (

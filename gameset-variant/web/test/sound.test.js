@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BOX_LEVELS, LEVELS, PASS, SOUND_COUNT, againSound, answersOf, checkSound, createSound, guessers, hintsOf, joinSound, judgeSound, keywords, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundOrder, soundRound } from '../src/sound.js';
+import { BOX_LEVELS, LEVELS, PASS, SOUND_COUNT, againSound, answersOf, boxText, checkSound, createSound, guessers, hintsOf, joinSound, judgeSound, keywords, looksRight, nextSound, otherSound, parseBox, played, skipSound, soundOf, soundOrder, soundRound } from '../src/sound.js';
 import { MAKERS, SOUNDS } from '../src/soundcards.js';
 import { soundPart, wavOf } from '../src/soundplay.js';
 
@@ -97,4 +97,13 @@ test('thuiseditie: nummer en link, meteen antwoorden, hints van de spelleider en
   const next = nextSound(done);
   assert.deepEqual([next.answer, next.told, next.plays, soundOf(next).nr], ['', [], 1, 7]);
   assert.equal(looksRight(soundOf(next), 'alles'), false);
+});
+
+test('eigen antwoordenlijst: regels lezen, terugschrijven en fouten aanwijzen', () => {
+  const { cards, bad } = parseBox('12 | De kliko | Elke week | Hij is groen\n\n7 Een rits\n#200. | De deurbel\n0 | x\n201 | y\n12 | dubbel\nzonder nummer\n9 |');
+  assert.deepEqual(cards, { 7: { answer: 'Een rits', hints: [] }, 12: { answer: 'De kliko', hints: ['Elke week', 'Hij is groen'] }, 200: { answer: 'De deurbel', hints: [] } });
+  assert.deepEqual(bad, [5, 6, 7, 8, 9]);
+  assert.deepEqual(parseBox(boxText(cards)), { cards, bad: [] });
+  const noAnswer = { 5: { answer: '', hints: ['Alleen een hint'] } };
+  assert.deepEqual(parseBox(boxText(noAnswer)).cards, noAnswer);
 });

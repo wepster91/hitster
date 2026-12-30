@@ -5,10 +5,11 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseInput, scrapeCollection, apiCollection, getTrack, trackMetaWithLog } from './spotify.js';
 import { lookupYear, yearFromItunes, yearFromMusicBrainz, appleMusicLink } from './years.js';
-import { addDrawing, drawingOf, addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
-import { admin, requireAdmin, setupCode } from './admin.js';
+import { addDrawing, boxOf, drawingOf, addAnswer, createSharedGame, endGame, endedGame, gamesFull, getGame, listen, normalizeCode, updateSharedGame } from './games.js';
+import { admin, loggedIn, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
+import { box } from './box.js';
 import { sounds } from './sounds.js';
 import { reportProblem } from './problems.js';
 import { TOP_SKU, topCard, topFact, topGameset, topSummary } from './top2000.js';
@@ -199,7 +200,7 @@ app.post(
   wrap(async (req, res) => {
     if (!allow('new', req, 30, 600_000)) return tooMany(res);
     if (gamesFull()) return res.status(503).json({ error: 'Er zijn te veel spellen bewaard op deze server' });
-    const game = createSharedGame(req.body?.state);
+    const game = createSharedGame(req.body?.state, loggedIn(req));
     if (!game) return res.status(400).json({ error: 'Ongeldig spel' });
     res.json(publicGame(game));
   }),
@@ -212,6 +213,16 @@ app.get(
     const game = code && getGame(code);
     if (!game) return allow('code', req, 30, 60_000) ? notFound(res) : tooMany(res); // geen codes raden
     res.set('Cache-Control', 'no-store').json(publicGame(game));
+  }),
+);
+
+// Eigen antwoord en hints bij het kaartje van nu, voor de spelleider.
+app.get(
+  '/api/games/:code/box',
+  wrap(async (req, res) => {
+    const code = normalizeCode(req.params.code);
+    if (!code || !getGame(code)) return allow('code', req, 30, 60_000) ? notFound(res) : tooMany(res);
+    res.set('Cache-Control', 'no-store').json(boxOf(code) || {});
   }),
 );
 
@@ -249,6 +260,7 @@ app.post('/api/problem', (req, res) => {
 
 app.use('/api/admin', admin);
 app.use('/api/sounds', sounds);
+app.use('/api/box', box);
 
 // Live meekijken (server-sent events).
 const MAX_STREAMS = 500;

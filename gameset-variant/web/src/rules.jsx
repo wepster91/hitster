@@ -142,7 +142,7 @@ const RULES = {
         ],
       ],
       ['Punten', ['Goed na 1 seconde: 4 punten.', 'Goed na 2,5 seconde: 3 punten.', 'Goed na de eerste hint: 2 punten.', 'Goed na de tweede hint: 1 punt.', 'Hebben meer spelers het goed, dan krijgen ze allemaal punten.']],
-      ['Met Het Geluid thuiseditie', ['Kies bij het instellen voor de thuiseditie. Je speelt dan met geluid 1 tot en met 200 uit de doos van Qmusic.', 'De spelleider opent het geluid op zijn telefoon, of scant de QR-code op het grote scherm. Daar staat ook het antwoord.', 'Meteen goed is 3 punten, na de eerste hint 2 en na de tweede hint 1. De spelleider typt de hints, bijvoorbeeld van het kaartje.']],
+      ['Met Het Geluid thuiseditie', ['Kies bij het instellen voor de thuiseditie. Je speelt dan met geluid 1 tot en met 200 uit de doos van Qmusic.', 'De spelleider opent het geluid op zijn telefoon, of scant de QR-code op het grote scherm. Daar staat ook het antwoord.', 'Meteen goed is 3 punten, na de eerste hint 2 en na de tweede hint 1. De spelleider typt de hints, bijvoorbeeld van het kaartje.', 'Ben je bij het starten aangemeld als beheerder, dan onthoudt de app de antwoorden. Antwoorden en hints vooraf invullen kan ook, bij het instellen.']],
       ['Eigen geluiden', ['Voeg bij het instellen zelf opgenomen geluiden toe, met het antwoord en twee hints.', 'Ze worden bewaard, dus je kunt ze vooraf klaarzetten.']],
       ['Goed om te weten', ['De geluiden komen van Freesound, via ESC-50. Alle makers staan in /geluiden/bronnen.txt.', SHARE, STOP]],
     ],

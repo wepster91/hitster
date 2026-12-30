@@ -74,7 +74,7 @@ function tokenOf(req) {
   const m = String(req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([a-f0-9]{64})(?:;|$)`));
   return m ? m[1] : null;
 }
-function loggedIn(req) {
+export function loggedIn(req) {
   const token = tokenOf(req);
   const until = token && sessions.get(sha(token));
   return !!until && until > Date.now();

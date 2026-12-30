@@ -26,6 +26,22 @@ export const BOX_LEVELS = [
 export const BOX_COUNT = 200; // nummers 1 t/m 200, net als op de kaartjes
 export const levelsOf = (g) => (g.box ? BOX_LEVELS : LEVELS);
 
+/** Eigen lijst als tekst, één kaartje per regel: nummer | antwoord | hint 1 | hint 2. */
+export const boxText = (cards) => Object.entries(cards).map(([n, c]) => [n, c.answer, ...c.hints].join(' | ')).join('\n');
+/** En terug; geeft ook de regels die niet kloppen. */
+export function parseBox(text) {
+  const cards = {};
+  const bad = [];
+  text.split('\n').forEach((line, i) => {
+    if (!line.trim()) return;
+    const [, nr, rest] = line.match(/^\s*#?(\d{1,3})\s*[.:;,)-]?\s*\|?\s*(.*)$/) || [];
+    const [answer = '', ...hints] = (rest || '').split(/\s*[|\t]\s*/).map((s) => s.trim());
+    if (!nr || nr < 1 || nr > BOX_COUNT || !(answer || hints.some(Boolean)) || cards[Number(nr)]) bad.push(i + 1);
+    else cards[Number(nr)] = { answer, hints: hints.slice(0, 2) };
+  });
+  return { cards, bad };
+}
+
 /** Volgorde: eerst van elke soort één opname, met de eigen geluiden ertussen; dan pas de tweede opnames. */
 export function soundOrder(library, own = 0, rnd = shuffle) {
   const seen = new Set();

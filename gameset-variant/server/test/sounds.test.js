@@ -29,6 +29,24 @@ test('eigen geluiden: alleen na aanmelden toevoegen en verwijderen, afspelen kan
   assert.equal((await fetch(`${base}/sounds/..%2Flijst.wav`)).status, 404);
   assert.deepEqual((await (await call(`/sounds/${s.id}`, 'DELETE', null, cookie)).json()).sounds, []);
   assert.equal((await fetch(`${base}/sounds/${s.id}.wav`)).status, 404);
+
+  // Eigen antwoorden bij de thuiseditie: alleen in een spel dat de beheerder start.
+  assert.deepEqual([(await call('/box')).status, (await call('/box', 'PUT', { cards: {} })).status], [401, 401]);
+  await call('/box', 'PUT', { cards: { 12: { answer: ' De  kliko', hints: ['Elke week'] }, 201: { answer: 'x' }, 3: {} } }, cookie);
+  assert.deepEqual((await (await call('/box', 'GET', null, cookie)).json()).cards, { 12: { answer: 'De kliko', hints: ['Elke week'] } });
+  const state = { sku: 'sound', mode: 'sound', box: true, phase: 'ask', answer: '', players: [{ name: 'A' }], deck: { order: [12, 5], pos: 0 }, winner: null };
+  const start = async (c) => (await (await call('/games', 'POST', { state }, c)).json());
+  const [mine, strange] = [await start(cookie), await start('')];
+  assert.equal('trusted' in mine, false);
+  const card = async (g) => (await call(`/games/${g.code}/box`)).json();
+  assert.deepEqual([(await card(mine)).answer, await card(strange)], ['De kliko', {}]);
+  for (const g of [strange, mine]) {
+    const put = (rev, more) => call(`/games/${g.code}`, 'PUT', { rev, state: { ...state, deck: { order: [12, 5], pos: 1 }, ...more } });
+    await put(1, { answer: g === mine ? 'Een rits' : 'Onzin' });
+    await put(2, { answer: g === mine ? 'Een rits' : 'Onzin', phase: 'result' });
+  }
+  assert.deepEqual((await (await call('/box', 'GET', null, cookie)).json()).cards[5], { hints: [], answer: 'Een rits' });
+  assert.equal((await card(mine)).answer, 'Een rits');
 });
 
 test('Wat hoor je?: antwoorden kan pas na het geluid en niet als spelleider', () => {
