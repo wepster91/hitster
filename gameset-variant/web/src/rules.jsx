@@ -134,7 +134,8 @@ const RULES = {
         [
           'Gooi de dobbelsteen en kies naar welk vakje je loopt. Teruglopen in dezelfde worp mag niet, en door het midden ook niet.',
           'De kleur van het vakje bepaalt de opdracht. Je hebt 30 seconden.',
-          'De andere teams zien de kaart ook en tikken op Goed of Fout.',
+          'Een geheime kaart lees je door hem ingedrukt te houden. Zo leest de rest van je team niet mee.',
+          'De andere teams zien de kaart ook en tikken op Goed of Fout. Houd die telefoon uit het zicht.',
           'Goed? Dan gooi je nog een keer. Fout? Dan is het volgende team aan de beurt.',
           'Laat elke keer iemand anders van je team de opdracht doen.',
         ],

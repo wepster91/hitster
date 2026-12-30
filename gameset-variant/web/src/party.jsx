@@ -248,6 +248,57 @@ function CardFace({ task, answer }) {
   );
 }
 
+/** Geheime kaart: alleen te lezen zolang de uitvoerder hem ingedrukt houdt. */
+function HoldCard({ task, onSeen }) {
+  const [open, setOpen] = useState(false);
+  const show = () => {
+    setOpen(true);
+    onSeen();
+  };
+  const hide = () => setOpen(false);
+  useEffect(() => {
+    // Ook dicht als de app naar de achtergrond gaat terwijl er nog een vinger op ligt.
+    window.addEventListener('blur', hide);
+    document.addEventListener('visibilitychange', hide);
+    return () => {
+      window.removeEventListener('blur', hide);
+      document.removeEventListener('visibilitychange', hide);
+    };
+  }, []);
+  return (
+    <div
+      className={`phold ${open ? 'open' : ''}`}
+      role="button"
+      tabIndex={0}
+      aria-pressed={open}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        show();
+      }}
+      onPointerUp={hide}
+      onPointerCancel={hide}
+      onLostPointerCapture={hide}
+      onContextMenu={(e) => e.preventDefault()}
+      onKeyDown={(e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        e.preventDefault();
+        show();
+      }}
+      onKeyUp={hide}
+      onBlur={hide}
+    >
+      {open ? (
+        <CardFace task={task} />
+      ) : (
+        <>
+          <strong>Houd ingedrukt om de kaart te zien</strong>
+          <small>Alleen voor de uitvoerder. Laat los en hij is weer dicht.</small>
+        </>
+      )}
+    </div>
+  );
+}
+
 function lastText(g) {
   const { last } = g;
   if (!last) return null;
@@ -354,7 +405,7 @@ const FinalPick = ({ busy, change }) => (
 export function PartyPhone({ game, player: me, status, startedAt, party, endParty, invite, onBack, onSwitch }) {
   const { busy, error, change } = useMoves(game);
   const [sharing, setSharing] = useState(!!invite);
-  const [open, setOpen] = useState(null); // opdracht waarvan de kaart op deze telefoon open ligt
+  const [seen, setSeen] = useState(null); // opdracht waarvan de kaart op deze telefoon is bekeken
   const player = game.players[me];
   const live = game.winner === null;
   const mine = live && game.turn === me;
@@ -384,7 +435,7 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
   else if (phase === 'move') title = mine ? `${game.die} gegooid. Waar gaan jullie heen?` : `${who} gooide ${game.die}`;
   else if (phase === 'final') title = mine ? 'Jullie staan in het midden!' : `Kies de eindopdracht voor ${who}`;
   else if (timeUp) title = 'De tijd is om!';
-  else title = mine ? (phase === 'ready' ? 'Wie doet deze opdracht?' : 'Daar gaan jullie!') : `${who} doet deze opdracht`;
+  else title = mine ? (phase === 'ready' ? (secret ? 'Geef de telefoon aan de uitvoerder' : 'Wie doet deze opdracht?') : 'Daar gaan jullie!') : `${who} doet deze opdracht`;
 
   return (
     <main className={`play beat phone party ${mine ? 'leading' : ''}`}>
@@ -442,15 +493,9 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
         {running && <Countdown startedAt={startedAt} seconds={PARTY_SECONDS} />}
         {live && task && <TaskHead task={task} />}
 
-        {live && phase === 'ready' && mine && secret && open !== task.key && (
-          <button type="button" className="primary" onClick={() => setOpen(task.key)}>
-            Toon de kaart
-          </button>
-        )}
-        {live && phase === 'ready' && mine && secret && <p className="beat-hint">Alleen de uitvoerder mag de kaart zien.</p>}
-        {live && phase === 'ready' && mine && secret && open === task.key && <CardFace task={task} />}
+        {live && task && mine && secret && <HoldCard key={task.key} task={task} onSeen={() => setSeen(task.key)} />}
         {live && phase === 'ready' && mine && !secret && <p className="beat-hint">{task.cat === 'quiz' ? 'De vraag verschijnt zodra de tijd start.' : 'Het onderwerp verschijnt zodra de tijd start. Spreek niets af!'}</p>}
-        {running && mine && <CardFace task={task} />}
+        {running && mine && !secret && <CardFace task={task} />}
         {running && mine && task.cat === 'draw' && <DrawPad code={game.code} player={me} round={task.key} locked={timeUp} />}
 
         {live && task && !mine && (task.cat === 'same' && phase === 'ready' ? <p className="beat-hint">Het onderwerp verschijnt zodra de tijd start.</p> : (
@@ -482,7 +527,7 @@ export function PartyPhone({ game, player: me, status, startedAt, party, endPart
           )}
           {live && phase === 'ready' && mine && (
             <>
-              <button type="button" className="primary" disabled={busy || (secret && open !== task.key)} onClick={() => change(startTask)}>
+              <button type="button" className="primary" disabled={busy || (secret && seen !== task.key)} onClick={() => change(startTask)}>
                 Start {PARTY_SECONDS} seconden
               </button>
               <button type="button" className="secondary" disabled={busy} onClick={() => change(otherCard)}>
