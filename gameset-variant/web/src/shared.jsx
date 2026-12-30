@@ -19,10 +19,10 @@ export function useCards(sku) {
 
   useEffect(() => {
     let off = false;
-    if (sku === OWN) {
+    if (sku === OWN || sku === 'risk') {
       setSongs(new Map());
       return undefined;
-    } // eigen afspeellijst: geen kaarten
+    } // eigen afspeellijst of spel zonder muziek: geen kaarten
     setSongs(null); // een ander toestel kan een spel met een andere editie beginnen
     let retry;
     const fetchSet = () => api

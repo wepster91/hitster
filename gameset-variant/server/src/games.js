@@ -159,7 +159,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (['guess', 'beat', 'near', 'buzz', 'top'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (['guess', 'beat', 'near', 'buzz', 'top', 'risk'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

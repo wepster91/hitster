@@ -20,6 +20,7 @@ export const MODES = {
   buzz: { name: 'Snelste vinger', text: 'Herken je het nummer? Druk als eerste en noem titel en artiest.' },
   guess: { name: 'Titel en artiest raden', text: 'Eén punt voor elk nummer dat je raadt.' },
   top: { name: 'Top 2000', text: 'Raad artiest, titel, decennium en Top 100. En weet jij wat waar is?' }, // eigen spel, zie top.js
+  risk: { name: 'Durf jij?', text: 'Elke kaart moet hoger zijn dan je vorige. Speel je op zeker of draai je er een om?' }, // eigen spel zonder muziek, zie risk.js
   beat: { name: 'Match my Beat', text: 'Speel het kaartje dat het best bij het nummer past. De jury kiest de winnaar.' }, // eigen spel, zie beat.js
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },
 };

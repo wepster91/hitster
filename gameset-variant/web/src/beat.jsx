@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { joinBingo } from './bingo.js';
 import { isQuiz, joinQuiz, ownPhones } from './quiz.js';
+import { MAX_RISK, joinRisk } from './risk.js';
 import { TOP_SKU, joinTop } from './top.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
 import { MIN_BEAT, OWN, again, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards, skipJury } from './beat.js';
@@ -234,7 +235,7 @@ export async function act(code, change) {
 async function claim(code, name, seat) {
   let player;
   await act(code, (state) => {
-    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : joinBeat)(state, name, seat);
+    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : state.mode === 'risk' ? joinRisk : joinBeat)(state, name, seat);
     player = i;
     return next;
   });
@@ -248,7 +249,7 @@ export function BeatSeat({ initial, onPlayer, onHost, onBack }) {
   const [name, setName] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
-  const full = players.length >= MAX_PLAYERS;
+  const full = players.length >= (initial.state.mode === 'risk' ? MAX_RISK : MAX_PLAYERS);
   async function submit(e) {
     e.preventDefault();
     setBusy(true);

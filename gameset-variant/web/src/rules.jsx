@@ -125,6 +125,24 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  risk: {
+    goal: 'Pak in 3 rondes de meeste kaarten. Elke kaart is 1 punt, de 99 is 3 punten. Dit is een digitale versie van het kaartspel I\'m Gonna Risk It.',
+    parts: [
+      ['Voorbereiding', ['Je speelt met 2 tot 5 spelers of teams, elk op één eigen telefoon. Muziek is niet nodig.', 'Er zijn 50 kaarten: alle oneven getallen van 1 tot en met 99. Elke ronde speel je met 16 daarvan.', 'Na Start zie je de QR-code om mee te doen. Scan die, kies Meespelen en tik op je naam of voeg jezelf toe.']],
+      [
+        'Jouw beurt',
+        [
+          'Speel op zeker: pak een kaart die open op een aflegplek ligt. Of durf: draai een onbekende kaart om.',
+          'Elke kaart die je pakt, moet hoger zijn dan je vorige kaart van deze ronde.',
+          'Een omgedraaide kaart mag je houden of wegleggen. Is hij te laag, dan moet je hem wegleggen.',
+          'Wegleggen doe je eerst op een lege plek. Zijn alle drie de plekken bezet, dan kies je zelf een stapel. Zo kun je een kaart voor de anderen blokkeren.',
+        ],
+      ],
+      ['Speciale kaarten', ['11 en 69: de speelrichting draait om. Met 2 spelers merk je daar niets van.', '19 en 61: kies zelf of de kaart als 19 of als 61 telt.', '41 en 51: je moet ook de volgende kaart van de stapel pakken, wat het ook is. Dat wordt je nieuwe hoogste kaart, ook als hij lager is.', '99: telt voor 3 punten.', 'De kracht werkt zodra je de kaart pakt.']],
+      ['Einde van een ronde', ['Is de stapel op, dan is de ronde klaar. Je punten blijven staan en iedereen begint weer laag.', 'De kaarten op de aflegplekken blijven liggen.', 'Wie de minste kaarten pakte, begint. Bij gelijk is dat degene met de laagste kaart.']],
+      ['Einde van het spel', ['Na 3 rondes zijn er 2 kaarten niet gebruikt. Wie de minste kaarten heeft, mag raden welke dat zijn. Goed geraden kaarten krijg je erbij.', 'De meeste punten wint. Bij gelijk wint de hoogste kaart.', SHARE, STOP]],
+    ],
+  },
   top: {
     goal: 'Haal als eerste 40 punten met je kennis van de Top 2000 van NPO Radio 2. Een ander aantal kiezen kan ook.',
     parts: [

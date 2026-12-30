@@ -705,3 +705,52 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .fact-other .solution.solution { padding: 12px 16px; gap: 2px; min-height: 0; }
 .fact-other .solution.solution .year { font-size: 40px; }
 .fact-other .solution .artist { font-size: 18px; }
+
+/* Durf jij? */
+.rcard { position: relative; display: inline-grid; place-items: center; width: 72px; aspect-ratio: 5 / 7; border-radius: 12px; border: 3px solid var(--c); background: #14141d; color: var(--c); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.rcard b { font-weight: 800; }
+.rcard i { position: absolute; right: 5px; bottom: 5px; font-style: normal; font-size: 15px; font-weight: 800; }
+.rcard.power { background: var(--c); color: #0a0a0f; border-color: #fff; }
+.rcard.none { border: 2px dashed #6a6a82; color: #b9b9ca; background: none; font-size: 14px; }
+.rcard.back { border-color: var(--yellow); background: repeating-linear-gradient(45deg, #2b2440 0 8px, #3a2f58 8px 16px); color: var(--yellow); }
+.rcard.big { width: 118px; font-size: 54px; border-width: 4px; border-radius: 16px; }
+.rcard.big i { font-size: 24px; right: 9px; bottom: 9px; }
+.rcard.small { width: 46px; font-size: 20px; border-width: 2px; border-radius: 9px; }
+.rcard.small i { font-size: 10px; right: 3px; bottom: 3px; }
+.rcard.tiny { width: 32px; font-size: 14px; border-width: 2px; border-radius: 7px; }
+.rcard.tiny i { display: none; }
+.rseats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.rseats li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 54px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.rseats .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rseats li.on { border-color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow); }
+.rseats li.got { background: #22e08a; border-color: #22e08a; color: #000; }
+.rseats strong { font-size: 20px; min-width: 1.2em; text-align: right; }
+.rtable { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 460px; justify-self: center; }
+.rtable button { display: grid; justify-items: center; gap: 4px; min-width: 0; padding: 8px 2px; border: 2px solid transparent; border-radius: 14px; background: none; }
+.rtable button:disabled { opacity: 1; color: inherit; cursor: default; }
+.rtable button.go { border-color: #22e08a; background: rgba(34, 224, 138, .12); }
+.rtable small { min-height: 1.4em; font-size: 13px; color: #c4c4d4; }
+.rtable .rcard { width: min(100%, 72px); }
+.rflip { display: grid; justify-items: center; gap: 8px; }
+.rrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.rkeep { width: 100%; }
+.rkeep button, .risk .pair button { width: 100%; min-height: 56px; }
+.risk .rkeep .yes { border: 0; border-radius: 12px; background: #22e08a; color: #000; font-size: 17px; }
+.rmine { width: 100%; text-align: center; }
+.rmine h2 { margin: 0 0 8px; font-size: 16px; color: #c4c4d4; }
+.rresult { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; }
+.rresult li { padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.rresult li > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; }
+.rresult .rrow { justify-content: flex-start; }
+.rrest { width: 100%; text-align: center; }
+.rguess { display: grid; gap: 10px; width: 100%; }
+.rguess > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rguess input { width: 100%; min-width: 0; min-height: 72px; text-align: center; font: inherit; font-size: 34px; color: var(--text); background: var(--panel); border: 1px solid #6a6a82; border-radius: 12px; }
+.board.risk { display: grid; align-content: start; gap: 18px; justify-items: center; }
+.board.risk > header, .board.risk > .rseats, .board.risk > .rresult { width: 100%; }
+@media (min-width: 700px) {
+  .board.risk .rtable { max-width: 760px; }
+  .board.risk .rtable .rcard { width: 124px; font-size: 54px; }
+  .board.risk .rcard.none { font-size: 18px; }
+  .board.risk .rtable small { font-size: 17px; }
+}
