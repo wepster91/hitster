@@ -14,6 +14,9 @@ test('kaartjes: genoeg, compleet en niets dubbel', () => {
     assert.equal(new Set(keys).size, keys.length, c);
   }
   for (const [q, a] of CARDS.quiz) assert.ok(q.endsWith('?') && a, q);
+  // Keuzevraag: drie verschillende keuzes en het antwoord noemt de juiste letter met tekst.
+  for (const [q, a, ...c] of CARDS.quiz) if (c.length) assert.ok(new Set(c).size === 3 && c.some((x, i) => a === `${'ABC'[i]}. ${x}`), q);
+  for (const [q, a] of CARDS.quiz) if (q.includes('Waar of niet waar')) assert.match(a, /^(Waar|Niet waar)(\.|$)/, q);
   for (const [w, no] of CARDS.ban) assert.ok(no.length === 4 && no.every(Boolean), w);
 });
 

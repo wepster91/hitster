@@ -824,3 +824,7 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
   .pstage { width: min(100%, 46vh); margin: 0 auto; }
   .board.party .pdraw { max-width: min(100%, 34vh); }
 }
+
+.pcard .abc { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; text-align: left; }
+.pcard .abc li { padding: 9px 12px; border-radius: 9px; background: #e9e4f7; color: #17121f; font-size: 18px; }
+.pcard .abc li::before { content: none; }

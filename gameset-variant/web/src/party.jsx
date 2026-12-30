@@ -170,6 +170,15 @@ function CardFace({ task, answer }) {
       {task.cat === 'quiz' ? (
         <>
           <strong>{card[0]}</strong>
+          {card.length > 2 && (
+            <ol className="abc">
+              {card.slice(2).map((c, i) => (
+                <li key={c}>
+                  <b>{LETTERS[i]}</b> {c}
+                </li>
+              ))}
+            </ol>
+          )}
           {answer && <p className="answer-line">Antwoord: {card[1]}</p>}
         </>
       ) : task.cat === 'ban' ? (
@@ -195,7 +204,7 @@ function lastText(g) {
   if (last.skipped) return `${who} is overgeslagen.`;
   if (last.stuck) return `${who} gooide ${last.die}, maar kan nergens heen.`;
   if (last.again) return `${who} mag nog een keer gooien.`;
-  const what = last.cat === 'same' ? '' : ` Het was: ${answerOf(last.cat, cardOf(last))}.`;
+  const what = last.cat === 'same' ? '' : ` Het was: ${answerOf(last.cat, cardOf(last)).replace(/\.$/, '')}.`;
   return `${last.ok ? 'Goed!' : 'Helaas, fout.'}${what}${last.all ? ` ${who} heeft alle kleuren!` : last.disc ? ` ${who} verdient de kleur van ${CATS[last.cat].name}.` : ''}`;
 }
 
