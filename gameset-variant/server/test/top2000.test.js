@@ -61,3 +61,13 @@ test('elk nummer heeft een jaartal en solo of groep, per artiest steeds hetzelfd
   assert.deepEqual(Object.entries(types).filter(([, t]) => t.size !== 1 || t.has(undefined)).map(([a]) => a), []);
   assert.deepEqual([[...types['The Beatles']], [...types['Elvis Presley']]], [['group'], ['solo']]);
 });
+
+test('het jaartal van een Hitster-kaart gaat voor dat van NPO', async () => {
+  const { knownYear } = await import('../src/gamesets.js');
+  const g = topGameset();
+  const cards = g.cards.filter((c) => c.hitster && knownYear(c.spotify));
+  assert.ok(cards.length > 600);
+  assert.deepEqual(cards.filter((c) => g.years[c.spotify] !== knownYear(c.spotify)), []);
+  const song = g.cards.find((c) => c.title === 'Stand By Me' && /Ben E/.test(c.artists[0]));
+  assert.equal(g.years[song.spotify], 1961);
+});

@@ -29,7 +29,13 @@ const own = readJson(YEARS_FILE); // opgezocht of handmatig verbeterd
 const years = { ...own };
 for (const [id, v] of Object.entries(verified)) if (!own[id]?.edited) years[id] = v;
 
+let yearsRev = 0; // telt mee in de cache van de Top 2000
+export const yearsVersion = () => yearsRev;
+/** Bekend jaartal van een Hitster-kaart, ook een zelf verbeterd jaar. */
+export const knownYear = (id) => years[id]?.year ?? null;
+
 function setYear(id, entry) {
+  yearsRev++;
   own[id] = entry;
   years[id] = entry;
 }

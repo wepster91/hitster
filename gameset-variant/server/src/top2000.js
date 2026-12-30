@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SPOTIFY_ID, listGamesets, readGameset } from './gamesets.js';
+import { SPOTIFY_ID, knownYear, listGamesets, readGameset, yearsVersion } from './gamesets.js';
 import { WEETJES } from './weetjes.js';
 
 export const TOP_SKU = 'top2000';
@@ -102,13 +102,14 @@ const stamp = (file) => {
   }
 };
 function data() {
-  const key = [stamp(FILE), stamp(EXTRA), ...listGamesets().map((g) => `${g.sku}:${g.count}`)].join();
+  const key = [yearsVersion(), stamp(FILE), stamp(EXTRA), ...listGamesets().map((g) => `${g.sku}:${g.count}`)].join();
   if (cache?.key === key) return cache;
   const { year, list } = readList();
   const cards = editionCards();
   const known = new Map();
   for (const c of cards) if (c.artist_type && c.artists?.length === 1) known.set(artistKeys(c.artists[0]).at(-1), c.artist_type);
-  const songs = combine(list, cards, readExtra()).map((s) => ({ ...s, type: typeOf(s, known, year) }));
+  // Heeft een nummer een Hitster-kaart, dan is het jaartal daarvan leidend.
+  const songs = combine(list, cards, readExtra()).map((s) => ({ ...s, year: (s.card.sku && knownYear(s.card.spotify)) || s.year, type: typeOf(s, known, year) }));
   cache = { key, year, list, songs, byId: new Map(songs.map((s) => [s.card.spotify, s])) };
   return cache;
 }
