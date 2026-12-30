@@ -141,7 +141,7 @@ const RULES = {
         ],
       ],
       ['De opdrachten', ['Samen zeggen: twee teamleden tellen tot drie en zeggen tegelijk hetzelfde antwoord. Eén poging.', 'Uitbeelden: met gebaren en geluiden, zonder te praten.', 'Weetvraag: overleggen mag, je geeft één antwoord.', 'Tekenen: op de telefoon of op papier. Geen letters, cijfers, woorden of gebaren.', 'Niet zeggen: omschrijf het woord zonder de vier verboden woorden of een deel van het woord.']],
-      ['Het bord', ['De grote vakjes rond het midden zijn de hoofdvakjes. Daar verdien je de kleur. Je moet er precies op uitkomen.', 'In het korte spel levert elke goede opdracht een kleur op, op welk vakje je ook staat.', 'Op een dobbelsteen gooi je meteen nog een keer.', 'Op één vakje kan maar één team staan.']],
+      ['Het bord', ['Het speelbord is 3D: sleep om het te draaien, knijp of scrol om te zoomen. Hapert het of werkt het niet, tik dan op 2D.', 'De grote vakjes rond het midden zijn de hoofdvakjes. Daar verdien je de kleur. Je moet er precies op uitkomen.', 'In het korte spel levert elke goede opdracht een kleur op, op welk vakje je ook staat.', 'Op een dobbelsteen gooi je meteen nog een keer.', 'Op één vakje kan maar één team staan.']],
       ['Eindopdracht', ['Heb je alle 5 de kleuren, dan sta je in het midden. De andere teams kiezen de soort opdracht.', 'Goed? Dan heb je gewonnen. Fout? Dan probeer je het de volgende beurt opnieuw.', SHARE, STOP]],
     ],
   },

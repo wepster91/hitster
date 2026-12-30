@@ -125,6 +125,107 @@ function BoardMap({ game, onNode, motion }) {
 
 // Per getal de stand van de kubus waarbij dat vlak voor ligt.
 const TURNED = { 1: [0, 0], 2: [0, -90], 3: [-90, 0], 4: [90, 0], 5: [0, 90], 6: [0, 180] };
+const VIEW = 'hitster.speel.party.bord';
+const savedView = () => {
+  try {
+    return localStorage.getItem(VIEW) !== '2d';
+  } catch {
+    return true;
+  }
+};
+
+/** Speelbord op het centrale scherm: 3D als het toestel dat kan, anders of op verzoek het platte bord. */
+function Stage({ game, motion, onNode }) {
+  const [flat, setFlat] = useState(() => !savedView());
+  const [failed, setFailed] = useState(false);
+  const [board, setBoard] = useState(null);
+  const box = useRef(null);
+  const pick = useRef(onNode);
+  pick.current = onNode;
+  const is3d = !flat && !failed;
+  useEffect(() => {
+    if (!is3d) return undefined;
+    let made = null;
+    let gone = false;
+    (async () => {
+      try {
+        const [{ createBoard3D }] = await Promise.all([import('./board3d.js'), document.fonts?.load('700 40px Montserrat').catch(() => {})]);
+        if (gone) return;
+        made = createBoard3D(box.current, { onNode: (n) => pick.current?.(n), onLost: () => setFailed(true) });
+        setBoard(made);
+      } catch {
+        if (!gone) setFailed(true); // geen 3D op dit toestel
+      }
+    })();
+    return () => {
+      gone = true;
+      setBoard(null);
+      made?.destroy();
+    };
+  }, [is3d]);
+  const { walking, rolling, die } = motion;
+  const live = game.winner === null;
+  const teams = teamsOf(game);
+  useEffect(() => {
+    board?.update({
+      teams: teams.map((i) => ({ i, name: game.players[i].name, color: TEAM[i], node: walking?.team === i ? walking.node : game.players[i].pos, walking: walking?.team === i, on: live && game.phase !== 'lobby' && game.turn === i })),
+      options: live && game.phase === 'move' && !rolling ? game.options : [],
+      die: live ? die : null,
+      rolling,
+      canPick: !!onNode,
+    });
+  });
+  function choose(next) {
+    setFlat(next);
+    setFailed(false);
+    try {
+      localStorage.setItem(VIEW, next ? '2d' : '3d');
+    } catch {
+      /* alleen voor dit bezoek */
+    }
+  }
+  return (
+    <div className={`pstage ${is3d ? 'deep' : ''}`}>
+      {is3d ? (
+        <div ref={box} className="pspace" role="img" aria-label={`Speelbord in 3D. ${teams.map((i) => `${game.players[i].name}: ${game.players[i].pos ? nodeName(game.players[i].pos) : 'midden'}`).join('. ')}`}>
+          {!board && <p>Speelbord laden…</p>}
+        </div>
+      ) : (
+        <>
+          {rolling && (
+            <div className="pthrow">
+              <Die n={die} rolling />
+            </div>
+          )}
+          <BoardMap game={game} motion={motion} onNode={onNode} />
+        </>
+      )}
+      <div className="pcam">
+        {is3d && (
+          <>
+            <button type="button" aria-label="Draai naar links" onClick={() => board?.turn(-36)}>
+              ⟲
+            </button>
+            <button type="button" aria-label="Draai naar rechts" onClick={() => board?.turn(36)}>
+              ⟳
+            </button>
+            <button type="button" onClick={() => board?.above()}>
+              Boven
+            </button>
+            <button type="button" onClick={() => board?.reset()}>
+              Schuin
+            </button>
+          </>
+        )}
+        <button type="button" onClick={() => choose(is3d)}>
+          {is3d ? '2D' : '3D'}
+        </button>
+        {failed && <span>3D lukt niet op dit toestel.</span>}
+      </div>
+    </div>
+  );
+}
+
 function Die({ n, rolling }) {
   const [x, y] = TURNED[n || 5];
   return (
@@ -564,14 +665,7 @@ export function PartyBoard({ game, status, startedAt, party, endParty, onBack })
   return (
     <main className="board party">
       {party && !live && <Celebration name={game.players[game.winner].name} detail="Alle kleuren en de eindopdracht!" onClose={endParty} />}
-      <div className="pstage">
-        {motion.rolling && (
-          <div className="pthrow">
-            <Die n={motion.die} rolling />
-          </div>
-        )}
-        <BoardMap game={game} motion={motion} onNode={busy || moving ? null : (n) => change((g) => moveTo(g, n))} />
-      </div>
+      <Stage game={game} motion={motion} onNode={busy || moving ? null : (n) => change((g) => moveTo(g, n))} />
       <aside>
         <header>
           <button type="button" className="link" onClick={onBack}>
