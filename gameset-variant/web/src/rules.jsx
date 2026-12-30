@@ -140,6 +140,7 @@ const RULES = {
           'De ronde is klaar als er nog maar één speler zoekt.',
         ],
       ],
+      ['Tijdrace', ['Kies bij het instellen voor Tijdrace en hoeveel minuten elke speler krijgt.', 'Eén speler raadt. De anderen zien op hun telefoon steeds hetzelfde kaartje en omschrijven het, zonder de naam of een deel ervan te zeggen. Vragen stellen mag ook.', 'Goed geraden? Tik op Goed, dan komt meteen het volgende kaartje. Kom je er niet uit, tik dan op Pas.', 'Elk goed kaartje is 1 punt. Wie na één beurt per speler de meeste heeft, wint. Wie gelijk bovenaan staat, krijgt nog een beurt.']],
       ['Punten en hints', ['Wie het als eerste raadt krijgt 3 punten, de tweede 2 en daarna steeds 1.', 'Kom je er niet uit, neem dan een hint. Je kunt er twee nemen en elke hint kost 1 punt. Je houdt altijd minstens 1 punt over.', 'Wie na de laatste ronde de meeste punten heeft, wint. Bij een gelijke stand speel je een extra ronde.']],
       ['Goed om te weten', ['Kent iemand het kaartje niet? Bij elke andere speler staat de knop Ander kaartje.', 'Op het scorebord staat een kaartje pas als het geraden is, dus dat mag gewoon op de tv.', SHARE, STOP]],
     ],

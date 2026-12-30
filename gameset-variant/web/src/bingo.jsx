@@ -74,7 +74,7 @@ export function Countdown({ startedAt, seconds = SECONDS }) {
   const css = left > 10 ? '#22e08a' : left > 5 ? '#ffd23f' : '#ff8080';
   return (
     <div className="countdown" role="timer">
-      <strong style={{ color: css }}>{left > 0 ? Math.ceil(left) : 'Tijd is om!'}</strong>
+      <strong style={{ color: css }}>{left <= 0 ? 'Tijd is om!' : seconds > 60 ? `${Math.floor(Math.ceil(left) / 60)}:${String(Math.ceil(left) % 60).padStart(2, '0')}` : Math.ceil(left)}</strong>
       <i>
         <b style={{ width: `${(left / seconds) * 100}%`, background: css }} />
       </i>

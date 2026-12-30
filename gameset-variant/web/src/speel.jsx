@@ -972,7 +972,7 @@ function Board({ initial, onBack }) {
     if (open) lookup(song);
   }, [open, song]);
   if (wasEnded(game)) return <Ended onBack={onBack} />;
-  if (game.mode === 'who') return <WhoBoard {...{ game, status, party, endParty, onBack }} />;
+  if (game.mode === 'who') return <WhoBoard {...{ game, startedAt, status, party, endParty, onBack }} />;
   if (game.mode === 'sound') return <SoundBoard {...{ game, sent, status, party, endParty, onBack }} />;
   if (game.mode === 'party') return <PartyBoard {...{ game, status, startedAt, party, endParty, onBack }} />;
   if (game.mode === 'risk') return <RiskBoard {...{ game, status, party, endParty, onBack }} />;
@@ -1749,7 +1749,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
-  if (game.mode === 'who' && player) return <WhoPhone {...{ game, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
+  if (game.mode === 'who' && player) return <WhoPhone {...{ game, startedAt, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'sound' && player) return <SoundPhone {...{ game, sent, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'party' && player) return <PartyPhone {...{ game, status, startedAt, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'risk' && player) return <RiskPhone {...{ game, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
@@ -2221,10 +2221,10 @@ function Speel() {
         const ids = idsOf(c);
         let d = loadDeck(`who-${c}`, ids);
         if (d.pos >= d.order.length) d = newDeck(ids);
-        saveDeck(`who-${c}`, { ...d, pos: Math.min(d.pos + 10, d.order.length) });
+        saveDeck(`who-${c}`, { ...d, pos: Math.min(d.pos + (options.race ? 30 : 10), d.order.length) });
         return [...d.order.slice(d.pos), ...d.order.slice(0, d.pos)];
       });
-      const made = await api.newGame(createWho({ names: options.names, rounds: options.rounds, own, order: whoOrder(lists, own.length) }));
+      const made = await api.newGame(createWho({ names: options.names, rounds: options.rounds, race: options.race, own, order: whoOrder(lists, own.length) }));
       go({ name: 'seat', code: made.code }, { initial: made, invite: true });
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);

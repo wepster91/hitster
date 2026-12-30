@@ -968,3 +968,17 @@ a.sound-play { text-decoration: none; font-weight: 700; }
 .who-board .who-card small { font-size: 20px; font-weight: 700; }
 .who-board .who-card strong { font-size: 32px; }
 .who-board p { margin: 8px 0 0; }
+
+.who-card.big { padding: 26px 16px; }
+.who-card.big strong { font-size: 34px; }
+.who-card.big span { font-size: 17px; }
+.who-answer > .secondary { width: 100%; }
+.who-done { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 0; padding: 0; }
+.who-done li { padding: 5px 12px; border-radius: 99px; background: var(--panel); color: var(--muted); font-size: 15px; }
+.who-done li.ok { background: #14402c; color: #8df5c0; }
+.whoami .countdown { width: 100%; }
+.who-race { display: grid; justify-items: center; gap: 14px; max-width: 900px; margin: 0 auto; }
+.who-race .countdown strong { font-size: 90px; }
+.who-count { font-size: 60px; line-height: 1; color: #22e08a; }
+.who-count::after { content: ' goed'; font-size: 26px; }
+.who-race .who-done li { font-size: 20px; }

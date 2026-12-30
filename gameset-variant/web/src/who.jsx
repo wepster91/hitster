@@ -1,16 +1,17 @@
 // Schermen van Wie ben ik?: instellen, de telefoon van een speler en het grote scherm.
 import { useEffect, useState } from 'react';
 import { act } from './beat.jsx';
+import { Countdown, useTimeUp } from './bingo.jsx';
 import { Celebration } from './fireworks.jsx';
 import { MAX_PLAYERS, MODES } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { isFree } from './seats.js';
 import { CodeButton, Share } from './shared.jsx';
-import { LIB, MAX_HINTS, MIN_WHO, againWho, answered, enoughForWho, guessing, hintsFor, judgeWho, lastRound, nextWho, notYet, openAll, parseOwn, seekers, skipWho, startWho, swapCard, takeHint, whoCard } from './who.js';
+import { LIB, MAX_HINTS, MIN_WHO, againWho, answered, beginRace, endRace, enoughForWho, guessing, hintsFor, judgeWho, lastRound, nextRacer, nextWho, notYet, openAll, parseOwn, raceCard, seekers, skipWho, startWho, swapCard, takeHint, whoCard } from './who.js';
 import { IDEAS, WHO, WHO_CATS } from './whocards.js';
 
 const points = (n) => `${n} ${n === 1 ? 'punt' : 'punten'}`;
-const roundText = (g) => (g.round ? `ronde ${g.round}${g.goal ? ` van ${Math.max(g.goal, g.round)}` : ''}` : '');
+const roundText = (g) => (g.race ? `${g.race} ${g.race === 1 ? 'minuut' : 'minuten'}` : g.round ? `ronde ${g.round}${g.goal ? ` van ${Math.max(g.goal, g.round)}` : ''}` : '');
 const cardOf = (g, i) => (g.players[i].card === null ? null : whoCard(g, g.players[i].card));
 
 export function WhoSetup({ saved, onBack, onStart }) {
@@ -18,13 +19,14 @@ export function WhoSetup({ saved, onBack, onStart }) {
   const [cats, setCats] = useState(() => (saved?.cats?.length ? saved.cats : LIB));
   const [text, setText] = useState(saved?.text || '');
   const [rounds, setRounds] = useState(saved?.rounds === undefined ? 3 : saved.rounds);
+  const [race, setRace] = useState(saved?.race ?? null);
   const [busy, setBusy] = useState(false);
   const own = parseOwn(text);
   const count = (n) => setList((l) => Array.from({ length: n }, (_, i) => l[i] ?? ''));
   const toggle = (c) => setCats((l) => (l.includes(c) ? l.filter((x) => x !== c) : [...l, c]));
   const useOwn = cats.includes('own');
   // Alleen eigen kaartjes mag, maar dan wel genoeg voor iedereen.
-  const enough = cats.some((c) => c !== 'own') || (useOwn && own.length >= list.length);
+  const enough = cats.some((c) => c !== 'own') || (useOwn && own.length >= (race ? 20 : list.length));
   return (
     <main className="setup">
       <button type="button" className="link" onClick={onBack}>
@@ -34,14 +36,39 @@ export function WhoSetup({ saved, onBack, onStart }) {
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
-          await onStart({ names: list, cats, text, rounds, own: useOwn ? own : [] });
+          await onStart({ names: list, cats, text, rounds, race, own: useOwn ? own : [] });
           setBusy(false);
         }}
       >
         <h1>
           {MODES.who.name} <InfoButton mode="who" />
         </h1>
-        <p className="muted beat-music">Iedereen ziet op zijn eigen telefoon wie de anderen zijn, maar niet wie hij zelf is. Stel ja/nee-vragen en raad het als eerste.</p>
+        <fieldset>
+          <legend>Hoe wil je spelen?</legend>
+          <label className={`option ${race ? '' : 'on'}`}>
+            <input type="radio" checked={!race} onChange={() => setRace(null)} />
+            <span>
+              <strong>Om de beurt vragen</strong>
+              <small>Iedereen heeft een eigen kaartje. Stel ja/nee-vragen en raad het als eerste.</small>
+            </span>
+          </label>
+          <label className={`option ${race ? 'on' : ''}`}>
+            <input type="radio" checked={!!race} onChange={() => setRace(3)} />
+            <span>
+              <strong>Tijdrace</strong>
+              <small>Eén speler raadt zoveel mogelijk kaartjes binnen de tijd. De anderen helpen met omschrijven.</small>
+            </span>
+          </label>
+          {race && (
+            <div className="own-goal" role="group" aria-label="Tijd per speler">
+              {[1, 2, 3, 5].map((n) => (
+                <button key={n} type="button" aria-pressed={race === n} onClick={() => setRace(n)}>
+                  {n} min
+                </button>
+              ))}
+            </div>
+          )}
+        </fieldset>
         <fieldset>
           <legend>Wie of wat kun je zijn? Je mag er meer kiezen</legend>
           {[...LIB, 'own'].map((c) => (
@@ -80,6 +107,7 @@ export function WhoSetup({ saved, onBack, onStart }) {
             <input key={i} type="text" value={n} maxLength={20} placeholder={`Speler ${i + 1}`} aria-label={`Naam van speler ${i + 1}`} autoComplete="off" onChange={(e) => setList(list.map((x, j) => (j === i ? e.target.value : x)))} />
           ))}
         </fieldset>
+        {!race && (
         <fieldset>
           <legend>Hoeveel rondes?</legend>
           <div className="own-goal" role="group" aria-label="Aantal rondes">
@@ -90,6 +118,7 @@ export function WhoSetup({ saved, onBack, onStart }) {
             ))}
           </div>
         </fieldset>
+        )}
         <footer>
           <button type="submit" className="primary" disabled={busy || !enough}>
             {busy ? 'Bezig…' : enough ? 'Start' : useOwn ? 'Vul meer eigen kaartjes in' : 'Kies eerst een soort'}
@@ -103,7 +132,7 @@ export function WhoSetup({ saved, onBack, onStart }) {
 const Scores = ({ game }) => (
   <div className="scores">
     {game.players.map((p, i) => !isFree(p) && (
-      <button key={i} type="button" disabled className={game.winner === i || (game.winner === null && p.place) ? 'got' : game.winner === null && ['ask', 'guess'].includes(game.phase) && i === game.turn ? 'on' : ''}>
+      <button key={i} type="button" disabled className={game.winner === i || (game.winner === null && p.place) ? 'got' : game.winner === null && ['ask', 'guess', 'ready', 'race', 'raced'].includes(game.phase) && i === game.turn ? 'on' : ''}>
         <span className="who">{p.name}</span>
         <strong>{p.score}</strong>
       </button>
@@ -122,9 +151,9 @@ function lastText(g, me) {
   return `${name} ${mine ? 'hebt' : 'heeft'} het geraden: ${points(last.points)}!`;
 }
 
-function Identity({ card, name, done }) {
+function Identity({ card, name, done, big }) {
   return (
-    <div className="who-card" style={{ '--c': card ? WHO_CATS[card.cat].css : '#bdb6d6' }}>
+    <div className={`who-card ${big ? 'big' : ''}`} style={{ '--c': card ? WHO_CATS[card.cat].css : '#bdb6d6' }}>
       <small>{name}</small>
       <strong>{card ? card.name : '?'}</strong>
       {card?.about && <span>{card.about}</span>}
@@ -133,7 +162,20 @@ function Identity({ card, name, done }) {
   );
 }
 
-export function WhoPhone({ game, player: me, status, party, endParty, invite, onBack, onSwitch }) {
+/** Tijdrace: wat er al geweest is. */
+const Done = ({ game }) => game.done.length > 0 && (
+  <ul className="who-done">
+    {[...game.done].reverse().map(([id, ok], k) => (
+      <li key={game.done.length - k} className={ok ? 'ok' : ''}>
+        {ok ? '✓' : '–'} {whoCard(game, id).name}
+      </li>
+    ))}
+  </ul>
+);
+const good = (g) => g.done.filter(([, ok]) => ok).length;
+const seconds = (g) => (g.race || 0) * 60;
+
+export function WhoPhone({ game, startedAt, player: me, status, party, endParty, invite, onBack, onSwitch }) {
   const [sharing, setSharing] = useState(!!invite);
   const [ideas, setIdeas] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -149,6 +191,19 @@ export function WhoPhone({ game, player: me, status, party, endParty, invite, on
   const others = game.players.flatMap((p, i) => (isFree(p) || i === me || p.card === null ? [] : [i]));
   const sorted = going ? [...others].sort((a, b) => (b === game.turn) - (a === game.turn)) : others;
   const enough = enoughForWho(game);
+  const racing = phase === 'race';
+  const racer = !!game.race && game.turn === me;
+  const timeUp = useTimeUp(racing ? startedAt : null, seconds(game));
+  const [fresh, setFresh] = useState(false); // net een nieuw kaartje: even geen knoppen, tegen dubbel tikken
+  useEffect(() => {
+    if (!racing) return undefined;
+    setFresh(true);
+    const t = setTimeout(() => setFresh(false), 500);
+    return () => clearTimeout(t);
+  }, [game.step, racing]);
+  useEffect(() => {
+    if (timeUp) navigator.vibrate?.([200, 100, 200]);
+  }, [timeUp]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -171,13 +226,16 @@ export function WhoPhone({ game, player: me, status, party, endParty, invite, on
     setBusy(false);
   }
 
+  const kind = game.race ? cardOf(game, game.turn)?.cat : card?.cat;
   let title;
   if (!playing) title = `${game.players[game.winner].name} wint!`;
   else if (phase === 'lobby') title = enough ? 'Is iedereen er?' : 'Wachten op spelers';
+  else if (phase === 'ready') title = racer ? 'Jij gaat raden!' : `${asker.name} gaat raden`;
+  else if (racing) title = timeUp ? 'De tijd is om!' : racer ? WHO_CATS[kind].question : `Omschrijf dit voor ${asker.name}`;
+  else if (phase === 'raced') title = `${racer ? 'Jij hebt' : `${asker.name} heeft`} er ${good(game)} goed!`;
   else if (phase === 'result') title = 'Alle kaartjes open';
   else if (phase === 'guess') title = mine ? 'Zeg hardop wie of wat je bent' : `${asker.name} doet een gok`;
   else title = mine ? 'Jij bent aan de beurt' : `${asker.name} stelt een vraag`;
-  const kind = card?.cat;
 
   return (
     <main className={`play beat phone whoami ${mine ? 'leading' : ''}`}>
@@ -208,6 +266,51 @@ export function WhoPhone({ game, player: me, status, party, endParty, invite, on
         {status === 'offline' && <div className="notice">Even geen verbinding. We proberen het vanzelf opnieuw.</div>}
         {error && <div className="notice bad">{error}</div>}
         {phase === 'lobby' && <p className="beat-hint">{enough ? 'Tik op Beginnen als iedereen meedoet. Dan krijgt iedereen een kaartje.' : `Je speelt met minstens ${MIN_WHO} spelers, elk op een eigen telefoon.`}</p>}
+
+        {phase === 'ready' && (
+          <>
+            <p className="beat-hint">
+              {racer ? `Je hebt ${game.race} ${game.race === 1 ? 'minuut' : 'minuten'}. De anderen zien steeds een kaartje en omschrijven het, en jij roept wat je denkt.` : `Kijk straks op je telefoon en omschrijf het kaartje. De naam zelf of een deel ervan zeggen mag niet. Roept ${asker.name} het goede antwoord, tik dan op Goed.`}
+            </p>
+            {!racer && (
+              <button type="button" className="link beat-skip" disabled={busy} onClick={() => confirm(`Reageert ${asker.name} niet? Dan is de volgende speler aan de beurt.`) && change(nextRacer)}>
+                {asker.name} overslaan?
+              </button>
+            )}
+          </>
+        )}
+        {racing && startedAt && <Countdown startedAt={startedAt} seconds={seconds(game)} />}
+        {racing && !timeUp && (
+          <>
+            {racer ? (
+              <div className="who-me">
+                <strong>?</strong>
+                <span>
+                  {WHO_CATS[kind].icon} {WHO_CATS[kind].name}
+                </span>
+              </div>
+            ) : (
+              <Identity card={cardOf(game, game.turn)} name="Omschrijf:" big />
+            )}
+            <div className={racer ? 'who-answer' : 'pair who-answer'}>
+              <button type="button" className={racer ? 'secondary' : 'no'} disabled={busy || fresh} onClick={() => change((g) => raceCard(g, false))}>
+                Pas
+              </button>
+              {!racer && (
+                <button type="button" className="yes" disabled={busy || fresh} onClick={() => change((g) => raceCard(g, true))}>
+                  Goed
+                </button>
+              )}
+            </div>
+          </>
+        )}
+        {racing && timeUp && !racer && <Identity card={cardOf(game, game.turn)} name="Dit was het laatste kaartje, het telt niet mee:" />}
+        {(racing || phase === 'raced') && (
+          <>
+            <p className="beat-hint">{good(game)} goed</p>
+            <Done game={game} />
+          </>
+        )}
 
         {going && !open && card && (
           <div className="who-me">
@@ -308,8 +411,23 @@ export function WhoPhone({ game, player: me, status, party, endParty, invite, on
           </button>
         )}
       </div>
-      {(phase === 'lobby' || phase === 'result' || !playing) && (
+      {(phase === 'lobby' || phase === 'result' || (phase === 'ready' && racer) || (racing && timeUp) || phase === 'raced' || !playing) && (
         <footer>
+          {phase === 'ready' && racer && (
+            <button type="button" className="primary" disabled={busy} onClick={() => change((g) => beginRace(g))}>
+              Start mijn {game.race} {game.race === 1 ? 'minuut' : 'minuten'}
+            </button>
+          )}
+          {racing && timeUp && (
+            <button type="button" className="primary" disabled={busy} onClick={() => change(endRace)}>
+              Toon het resultaat
+            </button>
+          )}
+          {phase === 'raced' && (
+            <button type="button" className="primary" disabled={busy} onClick={() => change(nextRacer)}>
+              {nextRacer(game).winner !== null ? 'Naar de uitslag' : `Volgende: ${game.players[nextRacer(game).turn].name}`}
+            </button>
+          )}
           {phase === 'lobby' && (
             <>
               <button type="button" className="primary" disabled={busy || !enough} onClick={() => change((g) => startWho(g))}>
@@ -337,13 +455,15 @@ export function WhoPhone({ game, player: me, status, party, endParty, invite, on
 }
 
 /** Groot scherm: iedereen kijkt mee, dus een kaartje staat er pas als het geraden is. */
-export function WhoBoard({ game, status, party, endParty, onBack }) {
+export function WhoBoard({ game, startedAt, status, party, endParty, onBack }) {
   const playing = game.winner === null;
   const phase = playing ? game.phase : 'done';
   const going = phase === 'ask' || phase === 'guess';
   const name = game.players[game.turn].name;
   const left = seekers(game).length;
-  const title = !playing ? `${game.players[game.winner].name} wint!` : phase === 'lobby' ? MODES.who.name : phase === 'result' ? 'Alle kaartjes open' : phase === 'guess' ? `${name} doet een gok` : `${name} stelt een vraag`;
+  const racing = phase === 'race';
+  const timeUp = useTimeUp(racing ? startedAt : null, seconds(game));
+  const title = !playing ? `${game.players[game.winner].name} wint!` : phase === 'lobby' ? MODES.who.name : phase === 'ready' ? `${name} gaat raden` : racing ? (timeUp ? 'De tijd is om!' : `${name} raadt`) : phase === 'raced' ? `${name} heeft er ${good(game)} goed!` : phase === 'result' ? 'Alle kaartjes open' : phase === 'guess' ? `${name} doet een gok` : `${name} stelt een vraag`;
   return (
     <main className="board beat whoami">
       {party && !playing && <Celebration name={game.players[game.winner].name} detail={points(game.players[game.winner].score)} onClose={endParty} />}
@@ -361,11 +481,27 @@ export function WhoBoard({ game, status, party, endParty, onBack }) {
       </header>
       <h1 className="turn">{title}</h1>
       <p className="who-line">{phase === 'lobby' ? 'Tik op de spelcode om de QR-code te laten zien. Iedereen doet mee op zijn eigen telefoon.' : going ? lastText(game, null) || `Nog ${left} ${left === 1 ? 'speler zoekt' : 'spelers zoeken'} wie of wat ze zijn` : ''}</p>
+      {(racing || phase === 'raced') && (
+        <div className="who-race">
+          {racing && startedAt && <Countdown startedAt={startedAt} seconds={seconds(game)} />}
+          {racing && <strong className="who-count">{good(game)}</strong>}
+          <Done game={game} />
+        </div>
+      )}
       <ul className="who-board">
         {game.players.map((p, i) => {
           if (isFree(p)) return null;
           const card = cardOf(game, i);
-          const show = card && (p.place > 0 || !going);
+          const show = card && !racing && (p.place > 0 || !going);
+          if (game.race)
+            return (
+              <li key={i} className={game.winner === i ? 'got' : playing && phase !== 'lobby' && i === game.turn ? 'on' : ''}>
+                <div className="who-card" style={{ '--c': '#bdb6d6' }}>
+                  <small>{p.name}</small>
+                  <strong>{p.score}</strong>
+                </div>
+              </li>
+            );
           return (
             <li key={i} className={game.winner === i || (playing && p.place) ? 'got' : going && i === game.turn ? 'on' : ''}>
               <Identity card={show ? card : null} name={p.name} done={going && p.place > 0} />

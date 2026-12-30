@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LIB, againWho, answered, createWho, guessing, hintsFor, idsOf, joinWho, judgeWho, nextWho, notYet, openAll, parseOwn, seekers, skipWho, startWho, swapCard, takeHint, whoCard, whoOrder } from '../src/who.js';
+import { LIB, againWho, answered, beginRace, createWho, endRace, guessing, hintsFor, idsOf, joinWho, judgeWho, nextRacer, nextWho, notYet, openAll, parseOwn, raceCard, seekers, skipWho, startWho, swapCard, takeHint, whoCard, whoOrder } from '../src/who.js';
 import { WHO } from '../src/whocards.js';
 
 const order = whoOrder(LIB.map(idsOf));
@@ -76,4 +76,35 @@ test('ander kaartje, later meedoen, vrije plekken en eigen kaartjes', () => {
   const [j, i] = joinWho(s, 'Cas', 1);
   assert.deepEqual([i, j.players[1].card, j.turn], [1, 0, 0]);
   assert.equal(joinWho(j, 'Dé')[0].players[3].card, 1000);
+});
+
+test('tijdrace: goed is een punt, pas niet, iedereen één beurt en bij gelijk nog een', () => {
+  let g = make(['An', 'Bo', 'Cas', ''], { race: 3 });
+  assert.deepEqual([g.phase, g.turn, g.goal], ['ready', 0, null]);
+  const turn = (n) => {
+    g = beginRace(g, 1000);
+    assert.deepEqual([g.startedAt, g.players.filter((p) => p.card !== null).length], [1000, 1]);
+    for (let i = 0; i < n; i++) g = raceCard(g, true);
+    g = raceCard(g, false);
+    g = nextRacer(endRace(g));
+  };
+  turn(2);
+  assert.deepEqual([g.turn, g.players[0].score, g.done, g.phase], [1, 2, [], 'ready']);
+  assert.equal(raceCard(g, true), g);
+  turn(4);
+  turn(4);
+  assert.deepEqual([g.winner, g.phase, g.turn], [null, 'ready', 1]);
+  turn(1);
+  assert.equal(g.turn, 2);
+  g = nextRacer(g); // Cas slaat over
+  assert.deepEqual([g.winner, g.players.map((p) => p.score)], [1, [2, 5, 4, 0]]);
+  assert.deepEqual([againWho(g).race, startWho(againWho(g)).phase], [3, 'ready']);
+});
+
+test('tijdrace: wie tijdens het spel aansluit krijgt ook een beurt', () => {
+  let g = beginRace(make(['An', 'Bo'], { race: 5 }), 1);
+  g = joinWho(g, 'Cas')[0];
+  assert.deepEqual([g.turn, g.players[2].card], [0, null]);
+  g = nextRacer(endRace(beginRace(nextRacer(endRace(g)), 2)));
+  assert.equal(g.turn, 2);
 });

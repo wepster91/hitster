@@ -47,19 +47,22 @@ const seated = (g) => g.players.flatMap((p, i) => (isFree(p) ? [] : [i]));
 export const seekers = (g) => seated(g).filter((i) => !g.players[i].place);
 export const enoughForWho = (g) => seated(g).length >= MIN_WHO;
 
-export function createWho({ names, rounds = 3, order, own = [], id = Math.random().toString(36).slice(2, 8) }) {
+export function createWho({ names, rounds = 3, race = null, order, own = [], id = Math.random().toString(36).slice(2, 8) }) {
   return {
     sku: WHO_SKU,
     mode: 'who',
-    goal: rounds, // aantal rondes, null = zonder einde
+    goal: race ? null : rounds, // aantal rondes, null = zonder einde
+    race, // Tijdrace: aantal minuten per speler, of null voor het gewone spel
     id,
     lead: true,
-    players: names.map((name, i) => ({ name: name.trim() || `Speler ${i + 1}`, score: 0, card: null, ...blank })),
+    players: names.map((name, i) => ({ name: name.trim() || `Speler ${i + 1}`, score: 0, card: null, ...blank, raced: false })),
     turn: 0,
     own,
     deck: { order, pos: 0 },
     round: 0,
-    phase: 'lobby', // lobby -> ask <-> guess -> ... -> result (alle kaartjes open)
+    startedAt: null,
+    done: [], // Tijdrace: kaartjes van deze beurt, [nummer, goed]
+    phase: 'lobby', // Tijdrace: lobby -> ready -> race -> raced -> ready; gewoon: lobby -> ask <-> guess -> ... -> result (alle kaartjes open)
     step: 0,
     last: null, // wat er net gebeurde: { player, right | no | skipped }
     winner: null,
@@ -97,7 +100,43 @@ function deal(g, first) {
   const next = go(g, { deck, players, round: g.round + 1, phase: 'ask', last: null, revealed: false });
   return { ...next, turn: isFree(players[first % players.length]) ? after(next, first) : first % players.length };
 }
-export const startWho = (g, rnd = Math.random) => (live(g, 'lobby') && enoughForWho(g) ? deal(g, seated(g)[Math.floor(rnd() * seated(g).length)]) : g);
+export function startWho(g, rnd = Math.random) {
+  if (!live(g, 'lobby') || !enoughForWho(g)) return g;
+  const first = seated(g)[Math.floor(rnd() * seated(g).length)];
+  return g.race ? go(g, { phase: 'ready', turn: first, round: 1 }) : deal(g, first);
+}
+
+// ---------- Tijdrace: zoveel mogelijk kaartjes raden binnen de tijd ----------
+const newCard = (g) => {
+  const [card, deck] = draw(g.deck);
+  return { deck, players: g.players.map((p, i) => ({ ...p, card: i === g.turn ? card : null })) };
+};
+export const beginRace = (g, now = Date.now()) => (live(g, 'ready') ? go(g, { ...newCard(g), phase: 'race', startedAt: now, done: [], last: null }) : g);
+/** Goed of pas: meteen het volgende kaartje. */
+export function raceCard(g, ok) {
+  if (!live(g, 'race')) return g;
+  const scored = { ...g, players: g.players.map((p, i) => (i === g.turn && ok ? { ...p, score: p.score + 1 } : p)) };
+  return go(scored, { ...newCard(scored), done: [...g.done, [g.players[g.turn].card, ok]] });
+}
+/** De tijd is om; het kaartje dat nog open lag telt niet mee. */
+export const endRace = (g) => (live(g, 'race') ? go(g, { phase: 'raced', startedAt: null, players: g.players.map((p, i) => (i === g.turn ? { ...p, raced: true, last: g.done.filter(([, ok]) => ok).length } : p)) }) : g);
+/** Volgende speler. Iedereen geweest: winnaar, of nog een beurt voor wie gelijk bovenaan staat. */
+export function nextRacer(g) {
+  if (!live(g, 'raced') && !live(g, 'ready')) return g;
+  // Nog niet begonnen en toch verder: deze speler wordt overgeslagen.
+  const players = g.players.map((p, i) => ({ ...p, card: null, raced: p.raced || i === g.turn }));
+  const n = players.length;
+  const find = (list) => {
+    for (let k = 1; k <= n; k++) if (list((g.turn + k) % n)) return (g.turn + k) % n;
+    return -1;
+  };
+  const next = find((i) => !isFree(players[i]) && !players[i].raced);
+  if (next >= 0) return go(g, { players, phase: 'ready', turn: next, done: [] });
+  const top = Math.max(...players.map((p) => p.score));
+  const best = players.flatMap((p, i) => (!isFree(p) && p.score === top ? [i] : []));
+  if (best.length === 1) return go(g, { players, winner: best[0], done: [] });
+  return go(g, { players: players.map((p, i) => ({ ...p, raced: !best.includes(i) })), phase: 'ready', turn: find((i) => best.includes(i)), round: g.round + 1, done: [] });
+}
 
 export function joinWho(g, name, seat = null) {
   const [next, i] = takeSeat(g, name, seat, (s) => [s, { card: null, ...blank }]);
@@ -151,4 +190,4 @@ export function nextWho(g) {
   return deal(g, open[g.round % open.length]);
 }
 export const lastRound = (g) => nextWho(g).winner !== null;
-export const againWho = (g) => (g.winner === null ? g : { ...createWho({ names: g.players.map((p) => p.name), rounds: g.goal, order: g.deck.order, own: g.own }), deck: g.deck, code: g.code });
+export const againWho = (g) => (g.winner === null ? g : { ...createWho({ names: g.players.map((p) => p.name), rounds: g.goal, race: g.race, order: g.deck.order, own: g.own }), deck: g.deck, code: g.code });
