@@ -57,6 +57,8 @@ import { createParty, newCards } from './party.js';
 import { PartyBoard, PartyPhone, PartySetup } from './party.jsx';
 import { BOX_COUNT, SOUND_COUNT, createSound, soundOrder } from './sound.js';
 import { SoundBoard, SoundPhone, SoundSetup } from './sound.jsx';
+import { createWho, idsOf, whoOrder } from './who.js';
+import { WhoBoard, WhoPhone, WhoSetup } from './who.jsx';
 import { createRisk } from './risk.js';
 import { RiskBoard, RiskPhone, RiskSetup } from './risk.jsx';
 import { TOP_SKU, createTop, topDeck } from './top.js';
@@ -82,6 +84,7 @@ const TOP = 'hitster.speel.top2000';
 const RISK = 'hitster.speel.risk';
 const PARTY = 'hitster.speel.party';
 const SOUND = 'hitster.speel.sound';
+const WHO = 'hitster.speel.who';
 const LAST = 'hitster.speel.last'; // spel waar deze telefoon later weer aan kan meedoen
 const OPEN = 'hitster.speel.open'; // deze sessie al geopend? Dan na herladen verder waar je was
 function load(k) {
@@ -247,6 +250,25 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
           <InfoButton mode="party" />
         </li>
         <li>
+          <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #ffb36b, #ffd96b)' }} onClick={() => onPick('who')}>
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle cx="36" cy="38" r="25" fill="#17121f" />
+              <rect x="17" y="10" width="38" height="24" rx="5" fill="#fff" stroke="#17121f" strokeWidth="4" />
+              <text x="36" y="29.5" textAnchor="middle" fontSize="21" fontWeight="800" fill="#17121f">
+                ?
+              </text>
+              <circle cx="27" cy="43" r="3.4" fill="#ffd96b" />
+              <circle cx="45" cy="43" r="3.4" fill="#ffd96b" />
+              <path d="M27 52q9 7 18 0" fill="none" stroke="#ffd96b" strokeWidth="3.6" strokeLinecap="round" />
+            </svg>
+            <span>
+              <strong>{MODES.who.name}</strong>
+              <span className="text">{MODES.who.text}</span>
+            </span>
+          </button>
+          <InfoButton mode="who" />
+        </li>
+        <li>
           <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #8fd3ff, #a8f0c6)' }} onClick={() => onPick('sound')}>
             <svg viewBox="0 0 72 72" aria-hidden="true">
               <circle cx="36" cy="36" r="33" fill="#17121f" />
@@ -380,7 +402,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
         {sku === TOP_SKU && <TopNotice />}
           <fieldset>
           <legend>Wat wil je spelen?</legend>
-          {Object.entries(MODES).filter(([k]) => !['beat', 'top', 'risk', 'party', 'sound'].includes(k)).map(([k, m]) => (
+          {Object.entries(MODES).filter(([k]) => !['beat', 'top', 'risk', 'party', 'sound', 'who'].includes(k)).map(([k, m]) => (
             <div key={k} className="option-row">
             <label className={`option ${mode === k ? 'on' : ''}`}>
               <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} />
@@ -950,6 +972,7 @@ function Board({ initial, onBack }) {
     if (open) lookup(song);
   }, [open, song]);
   if (wasEnded(game)) return <Ended onBack={onBack} />;
+  if (game.mode === 'who') return <WhoBoard {...{ game, status, party, endParty, onBack }} />;
   if (game.mode === 'sound') return <SoundBoard {...{ game, sent, status, party, endParty, onBack }} />;
   if (game.mode === 'party') return <PartyBoard {...{ game, status, startedAt, party, endParty, onBack }} />;
   if (game.mode === 'risk') return <RiskBoard {...{ game, status, party, endParty, onBack }} />;
@@ -1726,6 +1749,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
+  if (game.mode === 'who' && player) return <WhoPhone {...{ game, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'sound' && player) return <SoundPhone {...{ game, sent, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'party' && player) return <PartyPhone {...{ game, status, startedAt, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'risk' && player) return <RiskPhone {...{ game, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
@@ -2053,7 +2077,7 @@ function Speel() {
     const code = codeFromLink();
     if (code) return { name: toBoard || toEdit ? 'reopen' : 'join', code, ...(toEdit ? { as: 'edit' } : {}) };
     const v = load(VIEW);
-    if (!seen || !v || ['home', 'picker', 'setup', 'beat', 'top', 'risk', 'party', 'sound'].includes(v.name)) return { name: 'home' };
+    if (!seen || !v || ['home', 'picker', 'setup', 'beat', 'top', 'risk', 'party', 'sound', 'who'].includes(v.name)) return { name: 'home' };
     // Een scorebord moet eerst de actuele stand ophalen.
     if (v?.name === 'edit') return { name: 'reopen', code: v.code, as: 'edit' };
     if (v?.name === 'phone' || v?.name === 'seat') return { name: 'reopen', code: v.code, as: 'phone', player: v.player };
@@ -2184,6 +2208,24 @@ function Speel() {
       const made = await api.newGame(createParty({ quick, cards }));
       if (here === 'board') go({ name: 'board', code: made.code }, { initial: made });
       else go({ name: 'seat', code: made.code }, { initial: made, invite: true });
+    } catch (e) {
+      alert(`Spel starten mislukt: ${e.message}`);
+    }
+  }
+
+  async function startWho({ own, ...options }) {
+    save(WHO, options);
+    try {
+      // Per soort verder in de stapel van vorige keer, zodat je andere kaartjes krijgt.
+      const lists = options.cats.filter((c) => c !== 'own').map((c) => {
+        const ids = idsOf(c);
+        let d = loadDeck(`who-${c}`, ids);
+        if (d.pos >= d.order.length) d = newDeck(ids);
+        saveDeck(`who-${c}`, { ...d, pos: Math.min(d.pos + 10, d.order.length) });
+        return [...d.order.slice(d.pos), ...d.order.slice(0, d.pos)];
+      });
+      const made = await api.newGame(createWho({ names: options.names, rounds: options.rounds, own, order: whoOrder(lists, own.length) }));
+      go({ name: 'seat', code: made.code }, { initial: made, invite: true });
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);
     }
@@ -2353,6 +2395,7 @@ function Speel() {
     );
   if (view.name === 'setup')
     return <Setup sku={view.sku} hasGame={running(game)} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
+  if (view.name === 'who') return <WhoSetup saved={load(WHO) || { names: load(SETUP)?.names }} onBack={toHome} onStart={startWho} />;
   if (view.name === 'sound') return <SoundSetup saved={load(SOUND) || { names: load(SETUP)?.names }} onBack={toHome} onStart={startSound} />;
   if (view.name === 'party') return <PartySetup saved={load(PARTY)} onBack={toHome} onStart={startParty} />;
   if (view.name === 'risk') return <RiskSetup saved={load(RISK) || { names: load(SETUP)?.names }} onBack={toHome} onStart={startRisk} />;
@@ -2399,7 +2442,7 @@ function Speel() {
         })
       }
       onJoin={join}
-      onPick={(kind) => (['top', 'risk', 'party', 'sound'].includes(kind) ? go({ name: kind }) : toPicker(kind))}
+      onPick={(kind) => (['top', 'risk', 'party', 'sound', 'who'].includes(kind) ? go({ name: kind }) : toPicker(kind))}
     />
   );
 }

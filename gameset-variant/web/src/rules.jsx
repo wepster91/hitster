@@ -126,6 +126,24 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  who: {
+    goal: 'Raad met ja/nee-vragen als eerste wie of wat je bent.',
+    parts: [
+      ['Voorbereiding', ['Speel met 2 tot 10 spelers, elk op een eigen telefoon.', 'Kies waar de kaartjes uit komen: bekende Nederlanders, wereldsterren, voorwerpen of eigen kaartjes. Meer soorten door elkaar mag ook.', 'Na Beginnen krijgt iedereen een kaartje. Je ziet dat van de anderen, maar niet dat van jezelf.']],
+      [
+        'Zo gaat een beurt',
+        [
+          'Stel hardop een vraag waar de anderen ja of nee op kunnen zeggen, zoals: ben ik een man?',
+          'Was het antwoord ja, tik dan op Ja en stel nog een vraag. Bij Nee is de volgende speler aan de beurt.',
+          'Denk je dat je het weet? Tik op Ik weet het en zeg het hardop. Een ander tikt op Goed of Fout.',
+          'Fout geraden? Dan is de volgende speler aan de beurt.',
+          'De ronde is klaar als er nog maar één speler zoekt.',
+        ],
+      ],
+      ['Punten en hints', ['Wie het als eerste raadt krijgt 3 punten, de tweede 2 en daarna steeds 1.', 'Kom je er niet uit, neem dan een hint. Je kunt er twee nemen en elke hint kost 1 punt. Je houdt altijd minstens 1 punt over.', 'Wie na de laatste ronde de meeste punten heeft, wint. Bij een gelijke stand speel je een extra ronde.']],
+      ['Goed om te weten', ['Kent iemand het kaartje niet? Bij elke andere speler staat de knop Ander kaartje.', 'Op het scorebord staat een kaartje pas als het geraden is, dus dat mag gewoon op de tv.', SHARE, STOP]],
+    ],
+  },
   sound: {
     goal: 'Raad zo snel mogelijk welk geluid je hoort. Hoe minder je ervan nodig hebt, hoe meer punten.',
     parts: [

@@ -939,3 +939,32 @@ a.sound-play { text-decoration: none; font-weight: 700; }
 .sound-open { padding: 13px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); text-decoration: none; }
 
 .own-add textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+
+/* Wie ben ik? */
+.who-card { display: grid; gap: 3px; width: 100%; padding: 12px 14px; border-radius: 14px; background: var(--c); color: #17121f; text-align: center; }
+.who-card strong { font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+.who-card span, .who-card small { font-size: 14px; }
+.who-card em { color: #0a5a34; font-style: normal; font-weight: 700; font-size: 14px; }
+.who-me { display: grid; gap: 6px; width: 100%; padding: 20px 16px; border: 3px dashed var(--yellow); border-radius: 18px; text-align: center; }
+.who-me strong { font-size: 30px; }
+.who-me span { color: var(--muted); }
+.who-me p { margin: 4px 0 0; padding: 9px 12px; border-radius: 10px; background: var(--panel); font-size: 17px; }
+.who-answer { width: 100%; }
+.who-answer button { display: grid; align-content: center; justify-items: center; gap: 2px; font-size: 21px; }
+.who-answer small { font-size: 13px; font-weight: 500; }
+.who-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: 100%; }
+.who-others > div { display: grid; align-content: start; justify-items: center; gap: 2px; }
+.who-others .now { grid-column: 1 / -1; }
+.who-others .now .who-card { box-shadow: 0 0 0 4px var(--yellow); }
+.who-others .now .who-card strong { font-size: 30px; }
+.who-ideas { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 0; padding: 0; }
+.who-ideas li { padding: 7px 12px; border-radius: 99px; background: var(--panel); font-size: 15px; }
+.who-line { margin: 0; text-align: center; color: var(--muted); font-size: clamp(16px, 1.5vw, 24px); }
+.who-board { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; width: 100%; margin: 24px 0 0; padding: 0; }
+.who-board li { padding: 8px; border: 3px solid transparent; border-radius: 20px; text-align: center; }
+.who-board li.on { border-color: var(--yellow); }
+.who-board li.got { border-color: #22e08a; }
+.who-board .who-card { min-height: 150px; align-content: center; }
+.who-board .who-card small { font-size: 20px; font-weight: 700; }
+.who-board .who-card strong { font-size: 32px; }
+.who-board p { margin: 8px 0 0; }
