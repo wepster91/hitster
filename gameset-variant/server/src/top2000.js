@@ -173,9 +173,10 @@ export function topFact(pos, rnd = Math.random) {
   const { list, songs, year } = data();
   const song = songs.find((s) => s.pos === pos);
   if (!song) return null;
-  const truth = rnd() < 0.5;
-  const all = factsFor(song, list, songs, year, rnd).filter((f) => f.truth === truth);
-  const own = all.filter((f) => f.own);
-  const { text } = pick(own.length && rnd() < 0.7 ? own : all.filter((f) => !f.own), rnd);
+  const want = rnd() < 0.5;
+  const facts = factsFor(song, list, songs, year, rnd);
+  const all = facts.some((f) => f.truth === want) ? facts.filter((f) => f.truth === want) : facts; // bovenaan de lijst kan soms maar één van de twee
+  const [own, other] = [all.filter((f) => f.own), all.filter((f) => !f.own)];
+  const { text, truth } = pick(own.length && (!other.length || rnd() < 0.7) ? own : other, rnd);
   return { text: text.replace(/\.\.$/, '.'), truth };
 }
