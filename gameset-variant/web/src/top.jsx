@@ -192,11 +192,18 @@ function FactResult({ game }) {
   const { fact, votes } = game;
   const good = Object.keys(votes).filter((i) => votes[i] === fact.truth).map(Number);
   return (
+    <>
     <div className="fact">
       <p>{fact.text}</p>
       <strong className={fact.truth ? 'is-true' : 'is-false'}>{fact.truth ? 'Waar' : 'Niet waar'}</strong>
       <span>{good.length ? `Goed: ${names(game, good)}` : 'Niemand had het goed'}</span>
     </div>
+    {fact.other && (
+      <div className="fact-other">
+        <Solution song={{ artist: fact.other.artist, name: fact.other.title }} year={fact.other.year} />
+      </div>
+    )}
+    </>
   );
 }
 

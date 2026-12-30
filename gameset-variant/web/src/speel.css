@@ -699,3 +699,9 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .code-kind strong { display: block; font-size: 17px; color: #ff8cc0; }
 .code-kind.spotify strong { color: #22e08a; }
 .game .cue:has(.code-kind) .face { width: min(100%, calc(100dvh - 340px)); }
+
+/* Top 2000: kaartje waarmee de stelling vergelijkt */
+.fact-other { width: 100%; }
+.fact-other .solution.solution { padding: 12px 16px; gap: 2px; min-height: 0; }
+.fact-other .solution.solution .year { font-size: 40px; }
+.fact-other .solution .artist { font-size: 18px; }

@@ -149,7 +149,7 @@ const partsOf = (s) => (s.keys.length > 1 ? s.keys.slice(0, -1) : s.keys).map((k
 /** Alle stellingen die bij dit nummer gemaakt kunnen worden, met of ze waar zijn. */
 export function factsFor(song, list, songs, year, rnd = Math.random) {
   const facts = [];
-  const add = (text, truth) => facts.push({ text, truth });
+  const add = (text, truth, extra) => facts.push({ text, truth, ...extra });
   const own = WEETJES.filter(([artist]) => song.keys.includes(artistKeys(artist).at(-1))).map(([, text, truth]) => ({ text, truth, own: true }));
   const near = (n, min, max) => n >= min && n <= max;
 
@@ -172,9 +172,9 @@ export function factsFor(song, list, songs, year, rnd = Math.random) {
   for (const truth of [true, false]) {
     const other = pick(songs.filter((s) => s.pos <= 100 === top && near(truth ? s.pos - song.pos : song.pos - s.pos, top ? 5 : 30, top ? 30 : 200)), rnd);
     if (other) add(`Dit nummer staat hoger dan ${other.title} van ${other.artist}.`, truth);
-    // Minstens 2 jaar verschil: bronnen verschillen soms een jaar.
-    const age = pick(songs.filter((s) => near(truth ? s.year - song.year : song.year - s.year, 2, 3) && s.pos <= 1000), rnd);
-    if (age) add(`Dit nummer is ouder dan ${age.title} van ${age.artist}.`, truth);
+    // 2 tot 7 jaar verschil: niet te makkelijk, en bronnen verschillen soms een jaar.
+    const age = pick(songs.filter((s) => near(truth ? s.year - song.year : song.year - s.year, 2, 7) && s.pos <= 1000), rnd);
+    if (age) add(`Dit nummer is ouder dan ${age.title} van ${age.artist}.`, truth, { other: { title: age.title, artist: age.artist, year: age.year } }); // kaartje bij de uitslag
   }
   return [...own, ...facts];
 }
@@ -188,6 +188,6 @@ export function topFact(pos, rnd = Math.random) {
   const facts = factsFor(song, list, songs, year, rnd);
   const all = facts.some((f) => f.truth === want) ? facts.filter((f) => f.truth === want) : facts; // bovenaan de lijst kan soms maar één van de twee
   const [own, other] = [all.filter((f) => f.own), all.filter((f) => !f.own)];
-  const { text, truth } = pick(own.length && (!other.length || rnd() < 0.7) ? own : other, rnd);
-  return { text: text.replace(/\.\.$/, '.'), truth };
+  const { text, truth, other: card } = pick(own.length && (!other.length || rnd() < 0.7) ? own : other, rnd);
+  return { text: text.replace(/\.\.$/, '.'), truth, ...(card ? { other: card } : {}) };
 }

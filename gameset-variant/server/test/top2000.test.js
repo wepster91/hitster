@@ -75,7 +75,7 @@ test('het jaartal van een Hitster-kaart gaat voor dat van NPO', async () => {
   assert.equal(g.years[song.spotify], 1961);
 });
 
-test('vergelijken: dichtbij in de lijst, zelfde kant van de Top 100 en 2 of 3 jaar verschil', () => {
+test('vergelijken: dichtbij in de lijst, zelfde kant van de Top 100 en 2 tot 7 jaar verschil', () => {
   const g = topGameset();
   const all = g.cards.map((c) => ({ ...row(Number(c.card_number), c.title, c.artists[0], g.years[c.spotify]) }));
   const find = (rest) => all.find((s) => rest === `${s.title} van ${s.artist}.`);
@@ -90,7 +90,8 @@ test('vergelijken: dichtbij in de lijst, zelfde kant van de Top 100 en 2 of 3 ja
         assert.ok(Math.abs(song.pos - o.pos) <= 200 && song.pos <= 100 === o.pos <= 100, f.text);
       } else {
         assert.equal(f.truth, song.year < o.year, f.text);
-        assert.ok(Math.abs(song.year - o.year) <= 3, f.text);
+        assert.ok(Math.abs(song.year - o.year) <= 7, f.text);
+        assert.deepEqual(f.other, { title: o.title, artist: o.artist, year: o.year });
       }
     }
 });
