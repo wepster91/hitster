@@ -262,7 +262,7 @@ app.post(
   }),
 );
 
-// Live meetekenen bij Alles uit de kast.
+// Live meetekenen bij Party & Co.
 app.post('/api/games/:code/draw', (req, res) => {
   if (!allow('draw', req, 1500, 60_000)) return tooMany(res);
   const code = normalizeCode(req.params.code);

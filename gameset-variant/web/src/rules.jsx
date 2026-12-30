@@ -1,4 +1,5 @@
 // Uitgebreide uitleg per spelsoort, achter de i-knop.
+import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import { MODES } from './game.js';
 
@@ -218,6 +219,20 @@ const RULES = {
       ['Handig om te weten', ['Gelijk drukken kan niet: de server kijkt wie het eerst binnen was. Traag wifi kan een fractie van een seconde schelen.', 'Weet niemand het? De quizmaster tikt op Niemand weet het.', 'Speel je de muziek via de QR-code, zet dan zelf de knoppen aan en de muziek stil.', 'Verkeerd getikt? De quizmaster kan het met Ongedaan terugdraaien.', SHARE, STOP]],
     ],
   },
+  hitster: {
+    goal: 'Luister naar een nummer en raad uit welk jaar het komt. Leg je kaart op de juiste plek in je tijdlijn.',
+    parts: [
+      ['Zo gaat het', ['Kies je editie: de doos met kaarten die je hebt, of de Top 2000.', 'Kies een spelvorm en vul de spelers of teams in.', 'Speel het nummer af met de QR-code of met het fragment op het scherm.', 'Raad, draai de kaart om en houd de score bij in de app.']],
+      ['De spelvormen', ['timeline', 'mic', 'generations', 'bingo', 'near', 'buzz', 'guess', 'free'].map((m) => `${MODES[m].name}: ${MODES[m].text}`)],
+      ['Goed om te weten', ['Bij elke spelvorm vind je met de i-knop de volledige spelregels.']],
+    ],
+  },
+  karaoke: {
+    goal: 'Zing mee met het liedje en haal zoveel mogelijk punten.',
+    parts: [
+      ['Zo gaat het', ['Karaoke is een eigen app en opent in een nieuw tabblad. Zet die op het grote scherm.', 'Gebruik je telefoon als microfoon.', 'Kies een liedje en zing de tekst op het scherm mee. Hoe zuiverder je zingt, hoe meer punten.']],
+    ],
+  },
   free: {
     goal: 'Er is geen winnaar: je krijgt willekeurige kaarten en speelt met je eigen regels, bijvoorbeeld naast het echte spel.',
     parts: [
@@ -228,14 +243,18 @@ const RULES = {
 };
 
 /** i-knop die de uitleg van een spelsoort opent. */
+/** Uitleg op het startscherm voor spellen die zelf geen spelvorm zijn. */
+const TITLES = { hitster: 'Hitster', karaoke: 'Karaoke' };
+const titleOf = (mode) => TITLES[mode] ?? MODES[mode].name;
+
 export function InfoButton({ mode }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="info" aria-label={`Uitleg van ${MODES[mode].name}`} onClick={() => setOpen(true)}>
+      <button type="button" className="info" aria-label={`Uitleg van ${titleOf(mode)}`} onClick={() => setOpen(true)}>
         i
       </button>
-      {open && <Rules mode={mode} onClose={() => setOpen(false)} />}
+      {open && createPortal(<Rules mode={mode} onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }
@@ -252,10 +271,10 @@ function Rules({ mode, onClose }) {
     };
   }, []);
   return (
-    <div className="overlay rules-overlay" role="dialog" aria-modal="true" aria-label={`Uitleg van ${MODES[mode].name}`} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="overlay rules-overlay" role="dialog" aria-modal="true" aria-label={`Uitleg van ${titleOf(mode)}`} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="rules">
         <div className="rules-text">
-          <h2>{MODES[mode].name}</h2>
+          <h2>{titleOf(mode)}</h2>
           <h3>Doel van het spel</h3>
           <p>{goal}</p>
           {parts.map(([title, items]) => {

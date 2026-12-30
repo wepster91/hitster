@@ -201,7 +201,7 @@ export function removeGame(code) {
   return true;
 }
 
-// ---------- tekening (Alles uit de kast) ----------
+// ---------- tekening (Party & Co) ----------
 // Alleen in het geheugen: een tekening hoeft een herstart van de server niet te overleven.
 const drawings = new Map(); // code -> { round, strokes: [[x, y, x, y, ...], ...], size }
 const MAX_DRAWING = 30_000; // getallen per tekening

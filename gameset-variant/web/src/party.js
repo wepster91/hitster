@@ -1,4 +1,4 @@
-// Spelregels van Alles uit de kast ('party'): teams, speelbord en vijf soorten opdrachten.
+// Spelregels van Party & Co ('party'): teams, speelbord en vijf soorten opdrachten.
 // Zonder DOM of React (getest in test/party.test.js).
 import { shuffle } from './deck.js';
 import { isFree, takeSeat } from './seats.js';

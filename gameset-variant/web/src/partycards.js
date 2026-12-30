@@ -1,4 +1,4 @@
-// Eigen kaartjes voor Alles uit de kast. Aanvullen mag: één regel per kaartje, achteraan.
+// Eigen kaartjes voor Party & Co. Aanvullen mag: één regel per kaartje, achteraan.
 // same = onderwerp, act en draw = wat je uitbeeldt of tekent, quiz = [vraag, antwoord] of met keuzes [vraag, antwoord, A, B, C], ban = [woord, vier verboden woorden].
 const lines = (s) => s.trim().split('\n').map((x) => x.trim());
 const pairs = (s) => lines(s).map((x) => x.split(' | '));

@@ -1,4 +1,4 @@
-// Schermen van Alles uit de kast: instellen, speelbord op een centraal scherm en de telefoon van een team.
+// Schermen van Party & Co: instellen, speelbord op een centraal scherm en de telefoon van een team.
 import { useEffect, useRef, useState } from 'react';
 import { act } from './beat.jsx';
 import { Countdown, useTimeUp } from './bingo.jsx';

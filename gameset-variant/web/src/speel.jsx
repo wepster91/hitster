@@ -187,6 +187,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">Leg nummers op de juiste plek in de tijd. Ook met Bingo en Flying Mic.</span>
             </span>
           </button>
+          <InfoButton mode="hitster" />
         </li>
         <li>
           <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #7fe0d4, #b79bff)' }} onClick={() => onPick('beat')}>
@@ -196,6 +197,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">{MODES.beat.text}</span>
             </span>
           </button>
+          <InfoButton mode="beat" />
         </li>
         <li>
           <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #ff9d8a, #ffd36b)' }} onClick={() => onPick('top')}>
@@ -210,6 +212,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">{MODES.top.text}</span>
             </span>
           </button>
+          <InfoButton mode="top" />
         </li>
         <li>
           <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #a8e06b, #4dd0c0)' }} onClick={() => onPick('risk')}>
@@ -223,6 +226,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">{MODES.risk.text}</span>
             </span>
           </button>
+          <InfoButton mode="risk" />
         </li>
         <li>
           <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #c5a3ff, #ff9fcf)' }} onClick={() => onPick('party')}>
@@ -237,6 +241,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">{MODES.party.text}</span>
             </span>
           </button>
+          <InfoButton mode="party" />
         </li>
         <li>
           <a className="game-tile" style={{ background: 'linear-gradient(135deg, #ffe14d, #ff8f8f)' }} href={KARAOKE_URL} target="_blank" rel="noopener">
@@ -246,6 +251,7 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
               <span className="text">Zing mee en scoor punten. Telefoons zijn de microfoons.</span>
             </span>
           </a>
+          <InfoButton mode="karaoke" />
         </li>
       </ul>
       <JoinForm onJoin={onJoin} />

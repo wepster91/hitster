@@ -21,7 +21,7 @@ export const MODES = {
   guess: { name: 'Titel en artiest raden', text: 'Eén punt voor elk nummer dat je raadt.' },
   top: { name: 'Top 2000', text: 'Raad artiest, titel, decennium en Top 100. En weet jij wat waar is?' }, // eigen spel, zie top.js
   risk: { name: 'Durf jij?', text: 'Elke kaart moet hoger zijn dan je vorige. Speel je op zeker of draai je er een om?' }, // eigen spel zonder muziek, zie risk.js
-  party: { name: 'Alles uit de kast', text: 'Teams beelden uit, tekenen en raden op een speelbord. Zet het bord op de tv of een tablet.' }, // eigen spel, zie party.js
+  party: { name: 'Party & Co', text: 'Teams beelden uit, tekenen en raden op een speelbord. Zet het bord op de tv of een tablet.' }, // eigen versie met eigen kaartjes, zie party.js
   beat: { name: 'Match my Beat', text: 'Speel het kaartje dat het best bij het nummer past. De jury kiest de winnaar.' }, // eigen spel, zie beat.js
   free: { name: 'Alleen kaarten', text: 'Willekeurige kaarten, zonder spelers of score.' },
 };

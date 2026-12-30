@@ -1,4 +1,4 @@
-// Speelbord van Alles uit de kast in 3D. Wordt pas geladen als een groot scherm het 3D-bord toont.
+// Speelbord van Party & Co in 3D. Wordt pas geladen als een groot scherm het 3D-bord toont.
 // Zonder React: maak met createBoard3D, geef elke nieuwe stand door met update().
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
