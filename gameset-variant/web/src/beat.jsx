@@ -4,6 +4,7 @@ import { api } from './api.js';
 import { joinBingo } from './bingo.js';
 import { isQuiz, joinQuiz, ownPhones } from './quiz.js';
 import { MAX_TEAMS, joinParty } from './party.js';
+import { joinSound } from './sound.js';
 import { MAX_RISK, joinRisk } from './risk.js';
 import { TOP_SKU, joinTop } from './top.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
@@ -236,7 +237,7 @@ export async function act(code, change) {
 async function claim(code, name, seat) {
   let player;
   await act(code, (state) => {
-    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : state.mode === 'risk' ? joinRisk : state.mode === 'party' ? joinParty : joinBeat)(state, name, seat);
+    const [next, i] = (state.mode === 'bingo' ? joinBingo : isQuiz(state.mode) ? joinQuiz : state.mode === 'top' ? joinTop : state.mode === 'risk' ? joinRisk : state.mode === 'party' ? joinParty : state.mode === 'sound' ? joinSound : joinBeat)(state, name, seat);
     player = i;
     return next;
   });

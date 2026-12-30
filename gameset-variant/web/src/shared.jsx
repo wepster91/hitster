@@ -19,7 +19,7 @@ export function useCards(sku) {
 
   useEffect(() => {
     let off = false;
-    if (sku === OWN || sku === 'risk' || sku === 'party') {
+    if (sku === OWN || sku === 'risk' || sku === 'party' || sku === 'sound') {
       setSongs(new Map());
       return undefined;
     } // eigen afspeellijst of spel zonder muziek: geen kaarten

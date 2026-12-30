@@ -55,6 +55,8 @@ import { AnswerForm, AnswerList, BingoCard, BingoLegend, BingoMarks, BingoTask, 
 import { MIN_QUIZ, createQuiz, isQuiz, ownPhones } from './quiz.js';
 import { createParty, newCards } from './party.js';
 import { PartyBoard, PartyPhone, PartySetup } from './party.jsx';
+import { SOUND_COUNT, createSound, soundOrder } from './sound.js';
+import { SoundBoard, SoundPhone, SoundSetup } from './sound.jsx';
 import { createRisk } from './risk.js';
 import { RiskBoard, RiskPhone, RiskSetup } from './risk.jsx';
 import { TOP_SKU, createTop, topDeck } from './top.js';
@@ -79,6 +81,7 @@ const BEAT = 'hitster.speel.beat'; // idem voor Match my Beat
 const TOP = 'hitster.speel.top2000';
 const RISK = 'hitster.speel.risk';
 const PARTY = 'hitster.speel.party';
+const SOUND = 'hitster.speel.sound';
 const LAST = 'hitster.speel.last'; // spel waar deze telefoon later weer aan kan meedoen
 const OPEN = 'hitster.speel.open'; // deze sessie al geopend? Dan na herladen verder waar je was
 function load(k) {
@@ -244,6 +247,21 @@ function Home({ game, last, onResume, onEnd, onBack, onForget, onJoin, onPick })
           <InfoButton mode="party" />
         </li>
         <li>
+          <button type="button" className="game-tile" style={{ background: 'linear-gradient(135deg, #8fd3ff, #a8f0c6)' }} onClick={() => onPick('sound')}>
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle cx="36" cy="36" r="33" fill="#17121f" />
+              {[[17, 12], [25, 26], [33, 40], [41, 20], [49, 32], [57, 10]].map(([x, h]) => (
+                <rect key={x} x={x - 2.5} y={36 - h / 2} width="5" height={h} rx="2.5" fill="#8fe6d8" />
+              ))}
+            </svg>
+            <span>
+              <strong>{MODES.sound.name}</strong>
+              <span className="text">{MODES.sound.text}</span>
+            </span>
+          </button>
+          <InfoButton mode="sound" />
+        </li>
+        <li>
           <a className="game-tile" style={{ background: 'linear-gradient(135deg, #ffe14d, #ff8f8f)' }} href={KARAOKE_URL} target="_blank" rel="noopener">
             <EditionIcon sku="aaaa0082" />
             <span>
@@ -362,7 +380,7 @@ function Setup({ sku, hasGame, onBack, onStart }) {
         {sku === TOP_SKU && <TopNotice />}
           <fieldset>
           <legend>Wat wil je spelen?</legend>
-          {Object.entries(MODES).filter(([k]) => !['beat', 'top', 'risk', 'party'].includes(k)).map(([k, m]) => (
+          {Object.entries(MODES).filter(([k]) => !['beat', 'top', 'risk', 'party', 'sound'].includes(k)).map(([k, m]) => (
             <div key={k} className="option-row">
             <label className={`option ${mode === k ? 'on' : ''}`}>
               <input type="radio" name="mode" checked={mode === k} onChange={() => setMode(k)} />
@@ -932,6 +950,7 @@ function Board({ initial, onBack }) {
     if (open) lookup(song);
   }, [open, song]);
   if (wasEnded(game)) return <Ended onBack={onBack} />;
+  if (game.mode === 'sound') return <SoundBoard {...{ game, sent, status, party, endParty, onBack }} />;
   if (game.mode === 'party') return <PartyBoard {...{ game, status, startedAt, party, endParty, onBack }} />;
   if (game.mode === 'risk') return <RiskBoard {...{ game, status, party, endParty, onBack }} />;
   if (game.mode === 'top') return <TopBoard {...{ game, sent, startedAt, years, status, party, endParty, onBack }} song={songs?.get(game.deck.order[game.deck.pos])} />;
@@ -1707,6 +1726,7 @@ function Phone({ initial, player: me, invite, onBack, onSwitch }) {
   const leave = () => onBack(game);
   if (wasEnded(game)) return <Ended onBack={leave} />;
   if (game.mode === 'beat' && player) return <BeatPhone {...{ game, sent, status, party, endParty, songs, years, lookup, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
+  if (game.mode === 'sound' && player) return <SoundPhone {...{ game, sent, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'party' && player) return <PartyPhone {...{ game, status, startedAt, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'risk' && player) return <RiskPhone {...{ game, status, party, endParty, invite, onSwitch }} onBack={leave} player={me} />;
   if (game.mode === 'top' && player) return <TopPhone {...{ game, sent, status, startedAt, party, endParty, songs, years, invite, onSwitch }} loadError={cardError} onBack={leave} player={me} />;
@@ -2033,7 +2053,7 @@ function Speel() {
     const code = codeFromLink();
     if (code) return { name: toBoard || toEdit ? 'reopen' : 'join', code, ...(toEdit ? { as: 'edit' } : {}) };
     const v = load(VIEW);
-    if (!seen || !v || ['home', 'picker', 'setup', 'beat', 'top', 'risk', 'party'].includes(v.name)) return { name: 'home' };
+    if (!seen || !v || ['home', 'picker', 'setup', 'beat', 'top', 'risk', 'party', 'sound'].includes(v.name)) return { name: 'home' };
     // Een scorebord moet eerst de actuele stand ophalen.
     if (v?.name === 'edit') return { name: 'reopen', code: v.code, as: 'edit' };
     if (v?.name === 'phone' || v?.name === 'seat') return { name: 'reopen', code: v.code, as: 'phone', player: v.player };
@@ -2164,6 +2184,21 @@ function Speel() {
       const made = await api.newGame(createParty({ quick, cards }));
       if (here === 'board') go({ name: 'board', code: made.code }, { initial: made });
       else go({ name: 'seat', code: made.code }, { initial: made, invite: true });
+    } catch (e) {
+      alert(`Spel starten mislukt: ${e.message}`);
+    }
+  }
+
+  async function startSound({ own, ...options }) {
+    save(SOUND, options);
+    try {
+      // Verder waar de vorige keer gebleven was, zodat je niet steeds dezelfde geluiden hoort.
+      const all = Array.from({ length: SOUND_COUNT }, (_, i) => i);
+      let d = loadDeck('sound', all);
+      if (d.pos >= d.order.length) d = newDeck(all);
+      saveDeck('sound', { ...d, pos: Math.min(d.pos + 15, d.order.length) });
+      const made = await api.newGame(createSound({ ...options, own, order: soundOrder([...d.order.slice(d.pos), ...d.order.slice(0, d.pos)], own.length) }));
+      go({ name: 'seat', code: made.code }, { initial: made, invite: true });
     } catch (e) {
       alert(`Spel starten mislukt: ${e.message}`);
     }
@@ -2315,6 +2350,7 @@ function Speel() {
     );
   if (view.name === 'setup')
     return <Setup sku={view.sku} hasGame={running(game)} onBack={() => toPicker()} onStart={(o) => start(view.sku, o, view.code)} />;
+  if (view.name === 'sound') return <SoundSetup saved={load(SOUND) || { names: load(SETUP)?.names }} onBack={toHome} onStart={startSound} />;
   if (view.name === 'party') return <PartySetup saved={load(PARTY)} onBack={toHome} onStart={startParty} />;
   if (view.name === 'risk') return <RiskSetup saved={load(RISK) || { names: load(SETUP)?.names }} onBack={toHome} onStart={startRisk} />;
   if (view.name === 'top') return <TopSetup saved={load(TOP)} names={load(SETUP)?.names} onBack={toHome} onStart={startTop2000} />;
@@ -2360,7 +2396,7 @@ function Speel() {
         })
       }
       onJoin={join}
-      onPick={(kind) => (['top', 'risk', 'party'].includes(kind) ? go({ name: kind }) : toPicker(kind))}
+      onPick={(kind) => (['top', 'risk', 'party', 'sound'].includes(kind) ? go({ name: kind }) : toPicker(kind))}
     />
   );
 }

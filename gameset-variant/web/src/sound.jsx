@@ -1,0 +1,668 @@
+// Schermen van Wat hoor je?: instellen (met eigen geluiden), de telefoon van een speler en het grote scherm.
+import { useEffect, useRef, useState } from 'react';
+import { api } from './api.js';
+import { act } from './beat.jsx';
+import { Celebration } from './fireworks.jsx';
+import { MAX_PLAYERS, MODES } from './game.js';
+import { InfoButton } from './rules.jsx';
+import { isFree } from './seats.js';
+import { CodeButton, Share } from './shared.jsx';
+import { LEVELS, MIN_SOUND, PASS, againSound, answersOf, checkSound, enoughForSound, guessers, hintsOf, judgeSound, looksRight, nextSound, otherSound, played, skipSound, soundOf, soundRound } from './sound.js';
+import { MAKERS } from './soundcards.js';
+import { playSound, preload, stopSound, toWav, unlockSound } from './soundplay.js';
+
+const names = (g, list) => list.map((i) => g.players[i].name).join(', ').replace(/, ([^,]*)$/, ' en $1');
+const points = (n) => `${n} ${n === 1 ? 'punt' : 'punten'}`;
+const winText = (g) => `Punten: ${g.players[g.winner].score}`;
+const goalText = (g) => (g.goal ? `tot ${g.goal}` : '');
+const LONG = ['1 seconde', '2,5 seconde', 'alles, met een hint', 'alles, met twee hints'];
+
+// ---------- eigen geluiden ----------
+const base64 = (blob) =>
+  new Promise((ok, no) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result.split(',')[1]);
+    r.onerror = () => no(new Error('Het bestand lezen lukt niet.'));
+    r.readAsDataURL(blob);
+  });
+
+/** Opnemen in de browser; dat mag alleen op een beveiligde pagina (https of deze computer zelf). */
+function Recorder({ onSound, onError }) {
+  const [rec, setRec] = useState(null);
+  const stop = useRef(null);
+  useEffect(() => () => stop.current?.(), []);
+  async function start() {
+    onError(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const r = new MediaRecorder(stream);
+      const parts = [];
+      let keep = true;
+      const timer = setTimeout(() => r.state === 'recording' && r.stop(), 10_000);
+      stop.current = () => {
+        keep = false;
+        if (r.state === 'recording') r.stop();
+      };
+      r.ondataavailable = (e) => parts.push(e.data);
+      r.onstop = () => {
+        clearTimeout(timer);
+        stream.getTracks().forEach((t) => t.stop());
+        stop.current = null;
+        if (!keep) return;
+        setRec(null);
+        onSound(new Blob(parts, { type: r.mimeType }));
+      };
+      r.start();
+      setRec(r);
+    } catch (e) {
+      onError(e.name === 'NotAllowedError' ? 'De microfoon mag niet gebruikt worden. Sta dat toe in je browser, of kies een bestand.' : 'Opnemen lukt hier niet. Kies een bestand.');
+    }
+  }
+  return (
+    <button type="button" className={rec ? 'primary' : 'secondary'} onClick={() => (rec ? rec.stop() : start())}>
+      {rec ? '■ Stop de opname' : '● Neem op'}
+    </button>
+  );
+}
+
+function AddSound({ onAdded, onClose }) {
+  const [clip, setClip] = useState(null); // { blob, url }
+  const [answer, setAnswer] = useState('');
+  const [hints, setHints] = useState(['', '']);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const canRecord = !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  useEffect(() => () => clip && URL.revokeObjectURL(clip.url), [clip]);
+  async function work(fn) {
+    setBusy(true);
+    setError(null);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  }
+  const take = (file) =>
+    file &&
+    work(async () => {
+      const blob = await toWav(file);
+      setClip({ blob, url: URL.createObjectURL(blob) });
+    });
+  const save = () => work(async () => onAdded((await api.addSound({ answer, hints, audio: await base64(clip.blob) })).sounds));
+  return (
+    <div className="own-add">
+      <p className="muted small">{canRecord ? 'Neem een geluid op of kies een bestand.' : 'Neem het geluid op met de opname-app van je telefoon (bij een iPhone: Dictafoon, en bewaar het in Bestanden). Kies het daarna hier. Een filmpje met het geluid mag ook.'} Van een lange opname blijven de eerste 8 seconden over.</p>
+      <div className="own-take">
+        {canRecord && <Recorder onSound={take} onError={setError} />}
+        <label className="secondary file">
+          Kies een bestand
+          <input type="file" accept="audio/*,video/*,.m4a,.mp3,.wav" onChange={(e) => take(e.target.files[0])} />
+        </label>
+      </div>
+      {clip && <audio controls src={clip.url} aria-label="Beluister je geluid" />}
+      <input type="text" maxLength={60} value={answer} placeholder="Wat is het? Bijvoorbeeld: de kliko" aria-label="Wat is het geluid?" autoComplete="off" onChange={(e) => setAnswer(e.target.value)} />
+      {hints.map((h, i) => (
+        <input key={i} type="text" maxLength={140} value={h} placeholder={i ? 'Duidelijke hint (mag leeg)' : 'Vage hint (mag leeg)'} aria-label={i ? 'Duidelijke hint' : 'Vage hint'} autoComplete="off" onChange={(e) => setHints(hints.map((x, j) => (j === i ? e.target.value : x)))} />
+      ))}
+      {error && <p className="notice bad">{error}</p>}
+      <div className="own-take">
+        <button type="button" className="secondary" onClick={onClose}>
+          Annuleer
+        </button>
+        <button type="button" className="primary" disabled={busy || !clip || !answer.trim()} onClick={save}>
+          {busy ? 'Bezig…' : 'Bewaar'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Eigen geluiden bekijken, toevoegen en verwijderen: alleen na aanmelden, want de site is openbaar. */
+function OwnSounds({ list, setList, use, setUse }) {
+  const [state, setState] = useState('load'); // load | login | setup | ok | error
+  const [adding, setAdding] = useState(false);
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState(null);
+  async function open() {
+    setError(null);
+    try {
+      const s = await api.adminStatus();
+      if (!s.loggedIn) return setState(s.configured ? 'login' : 'setup');
+      setList((await api.ownSounds()).sounds);
+      return setState('ok');
+    } catch (e) {
+      setError(e.message);
+      return setState('error');
+    }
+  }
+  useEffect(() => {
+    open();
+    return stopSound;
+  }, []);
+  async function login() {
+    setError(null);
+    try {
+      await api.adminLogin(password);
+      setPassword('');
+      await open();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  const remove = async (s) => {
+    if (!confirm(`"${s.answer}" verwijderen?`)) return;
+    try {
+      setList((await api.removeSound(s.id)).sounds);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+  return (
+    <fieldset className="own-sounds">
+      <legend>Eigen geluiden</legend>
+      {state === 'login' && (
+        <>
+          <p className="muted small">Meld je aan met je beheerwachtwoord om eigen geluiden toe te voegen of mee te laten spelen. Zonder aanmelden speel je met de {MODES.sound.name}-geluiden uit de app.</p>
+          <div className="own-take">
+            <input type="password" value={password} placeholder="Beheerwachtwoord" aria-label="Beheerwachtwoord" autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), password && login())} />
+            <button type="button" className="secondary" disabled={!password} onClick={login}>
+              Aanmelden
+            </button>
+          </div>
+        </>
+      )}
+      {state === 'setup' && <p className="muted small">Kies eerst een beheerwachtwoord op de pagina /admin. Daarna kun je hier eigen geluiden toevoegen.</p>}
+      {state === 'ok' && (
+        <>
+          {list.length > 0 && (
+            <label className="own-use">
+              <input type="checkbox" checked={use} onChange={(e) => setUse(e.target.checked)} /> Speel mee met {list.length === 1 ? 'dit eigen geluid' : `deze ${list.length} eigen geluiden`}
+            </label>
+          )}
+          <ul>
+            {list.map((s) => (
+              <li key={s.id}>
+                <button type="button" aria-label={`Beluister ${s.answer}`} onClick={() => playSound(`/api/sounds/${s.id}.wav`).catch((e) => setError(e.message))}>
+                  ▶
+                </button>
+                <span>{s.answer}</span>
+                <button type="button" aria-label={`Verwijder ${s.answer}`} onClick={() => remove(s)}>
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+          {adding ? (
+            <AddSound
+              onClose={() => setAdding(false)}
+              onAdded={(l) => {
+                setList(l);
+                setUse(true);
+                setAdding(false);
+              }}
+            />
+          ) : (
+            <button type="button" className="secondary" onClick={() => setAdding(true)}>
+              + Geluid toevoegen
+            </button>
+          )}
+        </>
+      )}
+      {error && <p className="notice bad">{error}</p>}
+    </fieldset>
+  );
+}
+
+export function SoundSetup({ saved, onBack, onStart }) {
+  const [list, setList] = useState(() => Array.from({ length: Math.min(MAX_PLAYERS, Math.max(3, saved?.names?.length || 0)) }, (_, i) => saved?.names?.[i] ?? ''));
+  const [goal, setGoal] = useState(saved?.goal === undefined ? 15 : saved.goal);
+  const [own, setOwn] = useState([]);
+  const [use, setUse] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const count = (n) => setList((l) => Array.from({ length: n }, (_, i) => l[i] ?? ''));
+  return (
+    <main className="setup">
+      <button type="button" className="link" onClick={onBack}>
+        ‹ Menu
+      </button>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setBusy(true);
+          stopSound();
+          await onStart({ names: list, goal, own: use ? own : [] });
+          setBusy(false);
+        }}
+      >
+        <h1>
+          {MODES.sound.name} <InfoButton mode="sound" />
+        </h1>
+        <p className="muted beat-music">Raad het geluid na één seconde. Weet niemand het, dan komen er een langer stuk en hints. Iedereen typt op zijn eigen telefoon.</p>
+        <fieldset>
+          <legend>
+            Spelers ({MIN_SOUND} tot {MAX_PLAYERS})
+          </legend>
+          <p className="muted small">Namen mag je leeg laten: iedereen vult na het scannen zijn eigen naam in.</p>
+          <div className="stepper">
+            <button type="button" aria-label="Eén minder" disabled={list.length <= MIN_SOUND} onClick={() => count(list.length - 1)}>
+              −
+            </button>
+            <output>{list.length}</output>
+            <button type="button" aria-label="Eén erbij" disabled={list.length >= MAX_PLAYERS} onClick={() => count(list.length + 1)}>
+              +
+            </button>
+          </div>
+          {list.map((n, i) => (
+            <input key={i} type="text" value={n} maxLength={20} placeholder={`Speler ${i + 1}`} aria-label={`Naam van speler ${i + 1}`} autoComplete="off" onChange={(e) => setList(list.map((x, j) => (j === i ? e.target.value : x)))} />
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>Hoeveel punten om te winnen?</legend>
+          <div className="own-goal" role="group" aria-label="Punten om te winnen">
+            {[10, 15, 25, null].map((n) => (
+              <button key={n} type="button" aria-pressed={goal === n} onClick={() => setGoal(n)}>
+                {n ?? 'Geen einde'}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <OwnSounds {...{ list: own, setList: setOwn, use, setUse }} />
+        <footer>
+          <button type="submit" className="primary" disabled={busy}>
+            {busy ? 'Bezig…' : 'Start'}
+          </button>
+        </footer>
+      </form>
+    </main>
+  );
+}
+
+// ---------- spelen ----------
+/** Hoe ver zijn we: vier stappen met hun punten. */
+const Steps = ({ game }) => (
+  <ol className="sound-steps" aria-label={`Je hoort ${LONG[game.level]}, goed is ${points(LEVELS[game.level].points)}`}>
+    {LEVELS.map((l, i) => (
+      <li key={i} className={i === game.level ? 'on' : i < game.level ? 'past' : ''}>
+        <strong>{l.points}</strong>
+        <small>{['1 sec', '2,5 sec', 'hint 1', 'hint 2'][i]}</small>
+      </li>
+    ))}
+  </ol>
+);
+const Hints = ({ game }) => hintsOf(game).map((h, i) => (
+  <p key={i} className="sound-hint">
+    <small>Hint {i + 1}</small>
+    {h}
+  </p>
+));
+const Tried = ({ game }) => game.tried.length > 0 && (
+  <div className="sound-tried">
+    <small>Niet goed:</small>
+    {game.tried.map((t) => (
+      <span key={t}>{t}</span>
+    ))}
+  </div>
+);
+const Wave = ({ on }) => (
+  <span className={`sound-wave ${on ? 'on' : ''}`} aria-hidden="true">
+    {Array.from({ length: 9 }, (_, i) => (
+      <i key={i} style={{ '--h': [0.3, 0.6, 0.9, 0.5, 1, 0.6, 0.8, 0.5, 0.3][i], animationDelay: `${i * -0.13}s` }} />
+    ))}
+  </span>
+);
+function Answer({ game }) {
+  const s = soundOf(game);
+  const by = s.n === undefined ? null : MAKERS[s.n];
+  return (
+    <div className="sound-answer">
+      <small>Het was</small>
+      <strong>{s.answer}</strong>
+      {by && <small>Opname: {by[0]} via Freesound ({by[1]})</small>}
+    </div>
+  );
+}
+const Scores = ({ game }) => (
+  <div className="scores">
+    {game.players.map((p, i) => !isFree(p) && (
+      <button key={i} type="button" disabled className={game.winner === i || (game.winner === null && game.points[i]) ? 'got' : game.winner === null && i === game.turn ? 'on' : ''}>
+        <span className="who">
+          {p.name}
+          {game.winner === null && i === game.turn && <small className="jury" role="img" aria-label="spelleider"> ★</small>}
+        </span>
+        <strong>{p.score}</strong>
+      </button>
+    ))}
+  </div>
+);
+function resultLine(g, me) {
+  const won = Object.keys(g.points).map(Number);
+  if (!won.length) return 'Niemand heeft het geraden';
+  const p = points(LEVELS[g.level].points);
+  return won.includes(me) ? `Goed! ${p}` : `${names(g, won)} ${won.length > 1 ? 'hebben' : 'heeft'} het goed: ${p}`;
+}
+
+/** Speelt het geluid op dit toestel en houdt bij of het klinkt. */
+function usePlayer(url) {
+  const [on, setOn] = useState(false);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    setError(null);
+    preload(url).catch((e) => setError(e.message));
+  }, [url]);
+  useEffect(() => stopSound, []);
+  async function play(secs) {
+    setOn(true);
+    setError(null);
+    try {
+      await playSound(url, secs);
+    } catch (e) {
+      if (e.name !== 'AbortError') setError(e.name === 'NotAllowedError' ? 'Tik nog een keer om het geluid te horen.' : e.message);
+    }
+    setOn(false);
+  }
+  return { on, error, play };
+}
+
+export function SoundPhone({ game, player: me, sent, status, party, endParty, invite, onBack, onSwitch }) {
+  const [sharing, setSharing] = useState(!!invite);
+  const [text, setText] = useState('');
+  const [edit, setEdit] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null);
+  const [marks, setMarks] = useState({}); // spelleider: zelf aangetikt goed of fout
+  const sound = soundOf(game);
+  const { on, error: playError, play } = usePlayer(sound.url);
+  const key = soundRound(game);
+  const playing = game.winner === null;
+  const phase = playing ? game.phase : 'done';
+  const leading = playing && game.turn === me;
+  const leader = game.players[game.turn].name;
+  const level = LEVELS[game.level];
+  const list = guessers(game);
+  const given = answersOf(game, sent);
+  const mine = given[me];
+  const waiting = list.filter((i) => !(i in given));
+  const enough = enoughForSound(game);
+  const isRight = (i) => marks[i] ?? looksRight(sound, given[i]);
+  const right = phase === 'check' ? list.filter((i) => i in given && given[i] !== PASS && isRight(i)) : [];
+  const lastStep = game.level + 1 >= LEVELS.length;
+
+  useEffect(() => {
+    setText('');
+    setEdit(false);
+    setMarks({});
+    setError(null);
+  }, [key]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [key, phase]);
+  useEffect(() => {
+    if (phase !== 'ask') stopSound();
+  }, [phase, key]);
+
+  async function run(work) {
+    setBusy(true);
+    setError(null);
+    try {
+      await work();
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  }
+  /** Alleen als het spel nog op hetzelfde punt is: zo telt dubbel tikken niet dubbel. */
+  const change = (fn) => run(() => act(game.code, (g, answers) => (g.mode === 'sound' && soundRound(g) === key && g.phase === game.phase && g.winner === game.winner ? fn(g, answers) : g)));
+  const send = (value) =>
+    run(async () => {
+      await api.answer(game.code, { player: me, round: key, value });
+      setEdit(false);
+    });
+  function hear(here) {
+    if (here) play(level.secs); // meteen op de tik, anders mag het niet van iOS
+    if (!here || !game.plays) change(played);
+  }
+
+  let title;
+  if (!playing) title = `${game.players[game.winner].name} wint!`;
+  else if (phase === 'result') title = resultLine(game, me);
+  else if (phase === 'check') title = leading ? 'Wie heeft het goed?' : `${leader} kijkt de antwoorden na`;
+  else if (leading) title = 'Jij bent de spelleider';
+  else title = game.plays ? 'Wat hoor je?' : 'Luister goed…';
+
+  return (
+    <main className={`play beat phone sound ${leading ? 'leading' : ''}`}>
+      {party && !playing && <Celebration name={game.players[game.winner].name} detail={winText(game)} onClose={endParty} />}
+      {sharing && <Share code={game.code} players onClose={() => setSharing(false)} />}
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Menu
+        </button>
+        <div>
+          <strong>
+            {game.players[me].name} <InfoButton mode="sound" />
+          </strong>
+          <span>
+            <CodeButton code={game.code} status={status} /> {goalText(game)}
+          </span>
+        </div>
+        <button type="button" className="link" onClick={onSwitch}>
+          Wissel
+        </button>
+      </header>
+      <Scores game={game} />
+      <div className="center">
+        <h1 className="turn" aria-live="polite">
+          {title}
+          {phase === 'ask' && !leading && <small className="era-line">★ {leader} is de spelleider</small>}
+        </h1>
+        {status === 'offline' && <div className="notice">Even geen verbinding. We proberen het vanzelf opnieuw.</div>}
+        {(error || (leading && playError)) && <div className="notice bad">{error || playError}</div>}
+        {phase === 'ask' && !enough && <p className="notice">Wacht tot er minstens {MIN_SOUND} spelers meedoen. Tik bovenaan op de spelcode om iemand te laten scannen.</p>}
+        {(phase === 'ask' || phase === 'check') && <Steps game={game} />}
+
+        {leading && phase === 'ask' && enough && (
+          <>
+            <div className="sound-answer secret">
+              <small>Alleen voor jou: het is</small>
+              <strong>{sound.answer}</strong>
+            </div>
+            <button type="button" className="sound-play" disabled={on || busy} onClick={() => hear(!game.speaker)}>
+              <Wave on={on} />
+              {game.plays ? 'Speel nog een keer' : 'Speel het geluid'} ({game.level < 2 ? LONG[game.level] : 'alles'})
+            </button>
+            {game.speaker ? (
+              <button type="button" className="link" disabled={on} onClick={() => hear(true)}>
+                Klinkt het niet op het grote scherm? Speel het hier
+              </button>
+            ) : (
+              <p className="beat-hint">Het geluid komt uit deze telefoon. Zet hem hard. Of open het scorebord op een tv en tik daar op "Geluid via dit scherm".</p>
+            )}
+          </>
+        )}
+        {(phase === 'ask' || phase === 'check') && <Hints game={game} />}
+
+        {phase === 'ask' && !leading && enough && (game.plays === 0 ? (
+          <Wave on />
+        ) : mine === undefined || edit ? (
+          <form
+            className="answer text"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (text.trim() && !busy) send(text.trim());
+            }}
+          >
+            <input type="text" maxLength={60} value={text} placeholder="Ik hoor…" aria-label="Wat hoor je?" autoComplete="off" onChange={(e) => setText(e.target.value)} />
+            <button type="submit" className="send" disabled={!text.trim() || busy}>
+              {text.trim() ? 'Verstuur' : 'Vul eerst je antwoord in'}
+            </button>
+            <button type="button" className="secondary" disabled={busy} onClick={() => send(PASS)}>
+              Geen idee
+            </button>
+          </form>
+        ) : (
+          <p className="my-answer">
+            Jouw antwoord: <strong>{mine === PASS ? 'geen idee' : mine}</strong>
+            <button type="button" className="link" onClick={() => (setText(mine === PASS ? '' : mine), setEdit(true))}>
+              Wijzig
+            </button>
+          </p>
+        ))}
+        {phase === 'ask' && enough && game.plays > 0 && <p className="beat-hint">{waiting.length ? `Nog bezig: ${names(game, waiting)}` : '✓ Alle antwoorden zijn binnen'}</p>}
+
+        {phase === 'check' && (
+          <>
+            {leading && (
+              <div className="sound-answer secret">
+                <small>Alleen voor jou: het is</small>
+                <strong>{sound.answer}</strong>
+              </div>
+            )}
+            <ul className="sound-check">
+              {list.map((i) => {
+                const none = !(i in given) || given[i] === PASS;
+                return (
+                  <li key={i}>
+                    <span>
+                      <small>{game.players[i].name}</small>
+                      <strong>{none ? (i in given ? 'geen idee' : 'geen antwoord') : given[i]}</strong>
+                    </span>
+                    {leading && !none && (
+                      <button type="button" aria-pressed={isRight(i)} className={isRight(i) ? 'yes' : 'no'} onClick={() => setMarks({ ...marks, [i]: !isRight(i) })}>
+                        {isRight(i) ? '✓ Goed' : '✕ Fout'}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            {leading && list.some((i) => given[i] && given[i] !== PASS) && <p className="beat-hint">De app doet een voorstel. Tik op Goed of Fout om het te wijzigen.</p>}
+          </>
+        )}
+        {phase === 'result' && <Answer game={game} />}
+        {(phase === 'ask' || phase === 'check' || phase === 'result') && <Tried game={game} />}
+        {playing && !leading && (
+          <button type="button" className="link beat-skip" onClick={() => confirm(`Reageert ${leader} niet? Dan neemt de volgende speler het over.`) && change(skipSound)}>
+            {leader} reageert niet?
+          </button>
+        )}
+      </div>
+      {(leading || !playing) && (
+        <footer>
+          {phase === 'ask' && enough && game.plays > 0 && (
+            <button type="button" className={waiting.length ? 'secondary' : 'primary'} disabled={busy} onClick={() => change(checkSound)}>
+              {waiting.length ? 'Niet langer wachten: nakijken' : 'Antwoorden nakijken'}
+            </button>
+          )}
+          {phase === 'ask' && enough && (
+            <button type="button" className="secondary" disabled={busy} onClick={() => change(otherSound)}>
+              Ander geluid
+            </button>
+          )}
+          {phase === 'ask' && !game.plays && (
+            <button type="button" className="secondary" onClick={() => setSharing(true)}>
+              + Speler toevoegen
+            </button>
+          )}
+          {phase === 'check' && (
+            <button type="button" className="primary" disabled={busy} onClick={() => change((g) => judgeSound(g, right))}>
+              {right.length ? `${names(game, right)}: ${points(level.points)}` : lastStep ? 'Niemand goed: toon het antwoord' : `Niemand goed: ${['langer stuk laten horen', 'alles met een hint', 'nog een hint'][game.level]}`}
+            </button>
+          )}
+          {phase === 'result' && (
+            <>
+              <button type="button" className="primary" disabled={busy} onClick={() => change(nextSound)}>
+                {nextSound(game).winner !== null ? 'Naar de uitslag' : 'Volgende ronde'}
+              </button>
+              <button type="button" className="secondary" disabled={on} onClick={() => play(null)}>
+                Luister nog een keer
+              </button>
+            </>
+          )}
+          {!playing && (
+            <button type="button" className="primary" disabled={busy} onClick={() => run(() => act(game.code, (g) => (g.mode === 'sound' ? againSound(g) : g)))}>
+              Nog een keer spelen
+            </button>
+          )}
+        </footer>
+      )}
+    </main>
+  );
+}
+
+/** Groot scherm: speelt het geluid zodra de spelleider dat vraagt; toont nooit het antwoord te vroeg. */
+export function SoundBoard({ game, sent, status, party, endParty, onBack }) {
+  const [speaker, setSpeaker] = useState(false); // speelt dit scherm het geluid?
+  const [error, setError] = useState(null);
+  const { on, error: playError, play } = usePlayer(soundOf(game).url);
+  const playing = game.winner === null;
+  const phase = playing ? game.phase : 'done';
+  const given = answersOf(game, sent);
+  const list = guessers(game);
+  const ask = `${game.id}:${game.round}:${game.deck.pos}:${game.plays}`;
+  const heard = useRef(ask);
+  useEffect(() => {
+    if (heard.current === ask) return;
+    heard.current = ask;
+    if (speaker && game.plays && phase === 'ask') play(LEVELS[game.level].secs);
+  }, [ask]);
+  useEffect(() => {
+    if (phase === 'check' || phase === 'done') stopSound();
+  }, [phase]);
+  async function toggle() {
+    setError(null);
+    try {
+      if (!speaker) await unlockSound();
+      await act(game.code, (g) => (g.mode === 'sound' ? { ...g, speaker: !speaker } : g));
+      setSpeaker(!speaker);
+    } catch (e) {
+      setError(e.name === 'NotAllowedError' ? 'Dit scherm mag nog geen geluid maken. Tik nog een keer.' : e.message);
+    }
+  }
+  const title = !playing ? `${game.players[game.winner].name} wint!` : phase === 'result' ? resultLine(game, null) : phase === 'check' ? 'Wie heeft het goed?' : 'Wat hoor je?';
+  return (
+    <main className="board beat sound">
+      {party && !playing && <Celebration name={game.players[game.winner].name} detail={winText(game)} onClose={endParty} />}
+      <header>
+        <button type="button" className="link" onClick={onBack}>
+          ‹ Menu
+        </button>
+        <div>
+          <strong>
+            {MODES.sound.name} <InfoButton mode="sound" />
+          </strong>
+          <CodeButton code={game.code} status={status} />
+        </div>
+        <span className="muted">{goalText(game)}</span>
+      </header>
+      <h1 className="turn">{title}</h1>
+      <div className="board-body">
+        <div className="board-card">
+          {(phase === 'ask' || phase === 'check') && <Steps game={game} />}
+          {phase === 'ask' && <Wave on={on} />}
+          {phase === 'ask' && !game.plays && <p className="beat-hint">{game.players[game.turn].name} is de spelleider en start het geluid</p>}
+          {(phase === 'ask' || phase === 'check') && <Hints game={game} />}
+          {phase === 'result' && <Answer game={game} />}
+          {phase !== 'done' && <Tried game={game} />}
+          {(error || playError) && <p className="notice bad">{error || playError}</p>}
+          <button type="button" className={speaker ? 'secondary' : 'primary'} onClick={toggle}>
+            {speaker ? '♪ Geluid komt uit dit scherm. Uitzetten' : '♪ Geluid via dit scherm'}
+          </button>
+        </div>
+        <ol className="board-players">
+          {game.players.map((p, i) => !isFree(p) && (
+            <li key={i} className={game.winner === i || (playing && game.points[i]) ? 'got' : playing && i === game.turn ? 'on' : ''}>
+              <div>
+                <span>
+                  {p.name}
+                  {playing && <small className="board-answer">{i === game.turn ? '★ spelleider' : !list.includes(i) || !(i in given) ? '' : phase === 'ask' ? '✓ ingevuld' : given[i] === PASS ? 'geen idee' : given[i]}</small>}
+                </span>
+                <strong>{p.score}</strong>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </main>
+  );
+}

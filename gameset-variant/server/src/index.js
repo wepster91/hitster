@@ -9,6 +9,7 @@ import { addDrawing, drawingOf, addAnswer, createSharedGame, endGame, endedGame,
 import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
+import { sounds } from './sounds.js';
 import { reportProblem } from './problems.js';
 import { TOP_SKU, topCard, topFact, topGameset, topSummary } from './top2000.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
@@ -247,6 +248,7 @@ app.post('/api/problem', (req, res) => {
 });
 
 app.use('/api/admin', admin);
+app.use('/api/sounds', sounds);
 
 // Live meekijken (server-sent events).
 const MAX_STREAMS = 500;

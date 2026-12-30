@@ -1,0 +1,106 @@
+Geluiden in 'Wat hoor je?'
+
+De geluiden komen van Freesound.org, via de verzameling ESC-50 van Karol J. Piczak
+(https://github.com/karolpiczak/ESC-50, CC BY-NC 3.0). Ze zijn ingekort, op gelijk volume gezet en omgezet naar mp3.
+Licenties: https://creativecommons.org/publicdomain/zero/1.0/ (CC0) en https://creativecommons.org/licenses/by/3.0/ (CC BY).
+
+0.mp3 | Een vliegtuig | "VHCL_S_Airplane_Prop_001.wav" door conleec | http://www.freesound.org/people/conleec/sounds/193767/ | CC0 1.0
+1.mp3 | Een vliegtuig | "Jet Plane 3" door cliftonmcarlson | http://www.freesound.org/people/cliftonmcarlson/sounds/251957/ | CC BY 3.0
+2.mp3 | Iemand die ademt | "Breath Human Sci.wav" door cidchili | http://www.freesound.org/people/cidchili/sounds/54961/ | CC0 1.0
+3.mp3 | Iemand die ademt | "Breath" door mcroce | http://www.freesound.org/people/mcroce/sounds/234335/ | CC0 1.0
+4.mp3 | Tandenpoetsen | "Brushing of the Teeth.wav" door steviebones | http://www.freesound.org/people/steviebones/sounds/144468/ | CC0 1.0
+5.mp3 | Tandenpoetsen | "Brushing Teeth.aif" door JasonElrod | http://www.freesound.org/people/JasonElrod/sounds/85434/ | CC BY 3.0
+6.mp3 | Een blikje openen | "openning can.wav" door Nic3_one | http://www.freesound.org/people/Nic3_one/sounds/166546/ | CC0 1.0
+7.mp3 | Een blikje openen | "Drinks Can Tab Opening " door Motion_S | http://www.freesound.org/people/Motion_S/sounds/188003/ | CC BY 3.0
+8.mp3 | Een autoclaxon | "120218_01 car horn (2).wav" door toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/175855/ | CC0 1.0
+9.mp3 | Een autoclaxon | "120213_01 car horn (3).wav" door toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/175846/ | CC0 1.0
+10.mp3 | Een kat | "Cat wants something" door Jeanine2012 | http://www.freesound.org/people/Jeanine2012/sounds/149940/ | CC0 1.0
+11.mp3 | Een kat | "garage cat 01.wav" door Kyster | http://www.freesound.org/people/Kyster/sounds/82274/ | CC BY 3.0
+12.mp3 | Een kettingzaag | "Chainsaws (distant)" door micadoe | http://www.freesound.org/people/micadoe/sounds/170338/ | CC0 1.0
+13.mp3 | Een kettingzaag | "Chainsaw - Tree cases.WAV" door Ohrwurm | http://www.freesound.org/people/Ohrwurm/sounds/68391/ | CC0 1.0
+14.mp3 | Fluitende vogels | "bird chirps.wav" door keweldog | http://www.freesound.org/people/keweldog/sounds/181132/ | CC0 1.0
+15.mp3 | Fluitende vogels | "Birds around the sandpit near Melissant.aiff" door ducksingel | http://www.freesound.org/people/ducksingel/sounds/155579/ | CC BY 3.0
+16.mp3 | Kerkklokken | "BRNO Petrov bells.mp3" door JAN69 | http://www.freesound.org/people/JAN69/sounds/156827/ | CC0 1.0
+17.mp3 | Kerkklokken | "Church Bells.wav" door sarson | http://www.freesound.org/people/sarson/sounds/150364/ | CC0 1.0
+18.mp3 | Applaus | "clapping.wav" door SamKolber | http://www.freesound.org/people/SamKolber/sounds/205738/ | CC BY 3.0
+19.mp3 | Applaus | "clapping.wav" door Clagnut | http://www.freesound.org/people/Clagnut/sounds/149465/ | CC0 1.0
+20.mp3 | Een wekker | "alarmclock.mp3" door snowflakes | http://www.freesound.org/people/snowflakes/sounds/72195/ | CC0 1.0
+21.mp3 | Een wekker | "Analog Alarm Clock" door bone666138 | http://www.freesound.org/people/bone666138/sounds/198841/ | CC BY 3.0
+22.mp3 | Een tikkende klok | "clock.wav" door wentzelj | http://www.freesound.org/people/wentzelj/sounds/143933/ | CC0 1.0
+23.mp3 | Een tikkende klok | "TICKTOCK.wav" door needforsuv | http://www.freesound.org/people/needforsuv/sounds/191327/ | CC0 1.0
+24.mp3 | Iemand die hoest | "Cough.wav" door CarlosSolano019 | http://www.freesound.org/people/CarlosSolano019/sounds/132601/ | CC BY 3.0
+25.mp3 | Iemand die hoest | "Man Coughing.wav" door jyoung20 | http://www.freesound.org/people/jyoung20/sounds/125418/ | CC0 1.0
+26.mp3 | Een koe | "Herd Of Cows Mooing" door tdes | http://www.freesound.org/people/tdes/sounds/126358/ | CC BY 3.0
+27.mp3 | Een koe | "Felix Blume - Cows Mooing 1 min" door qubodup | http://www.freesound.org/people/qubodup/sounds/181955/ | CC0 1.0
+28.mp3 | Een knapperend vuur | "20110503_fireplace.00.wav" door dobroide | http://www.freesound.org/people/dobroide/sounds/120644/ | CC BY 3.0
+29.mp3 | Een knapperend vuur | "crackling_fire_021012.wav" door sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/145774/ | CC0 1.0
+30.mp3 | Krekels | "Grillons3.WAV" door J - Luc | http://www.freesound.org/people/J%20-%20Luc/sounds/57318/ | CC BY 3.0
+31.mp3 | Krekels | "meadow, fly, horse, crickets.wav" door cosmician | http://www.freesound.org/people/cosmician/sounds/194246/ | CC0 1.0
+32.mp3 | Een kraai | "crows.wav" door inchadney | http://www.freesound.org/people/inchadney/sounds/127890/ | CC BY 3.0
+33.mp3 | Een kraai | "Crow.WAV" door inchadney | http://www.freesound.org/people/inchadney/sounds/159426/ | CC BY 3.0
+34.mp3 | Een huilende baby | "long baby cry 7 minutes.wav" door klankbeeld | http://www.freesound.org/people/klankbeeld/sounds/198411/ | CC BY 3.0
+35.mp3 | Een huilende baby | "babycrying2.mp3" door morgantj | http://www.freesound.org/people/morgantj/sounds/59579/ | CC BY 3.0
+36.mp3 | Een blaffende hond | "DogBARKING.wav" door ahill86 | http://www.freesound.org/people/ahill86/sounds/207124/ | CC0 1.0
+37.mp3 | Een blaffende hond | "Dog barking outside" door magnus589 | http://www.freesound.org/people/magnus589/sounds/184575/ | CC0 1.0
+38.mp3 | Een krakende deur | "Knakande d\xf6rr.wav" door Ryding | http://www.freesound.org/people/Ryding/sounds/94355/ | CC0 1.0
+39.mp3 | Een krakende deur | "door hinge squeak creak o,c.aiff" door kyles | http://www.freesound.org/people/kyles/sounds/51805/ | CC0 1.0
+40.mp3 | Kloppen op de deur | "Knocking .wav" door sportygurl37 | http://www.freesound.org/people/sportygurl37/sounds/120218/ | CC BY 3.0
+41.mp3 | Kloppen op de deur | "pukanie1.wav" door colo777 | http://www.freesound.org/people/colo777/sounds/251426/ | CC0 1.0
+42.mp3 | Iemand die drinkt | "Swallowing Water.wav" door Razzvio | http://www.freesound.org/people/Razzvio/sounds/79146/ | CC BY 3.0
+43.mp3 | Iemand die drinkt | "swallowing.wav" door freakinbehemoth | http://www.freesound.org/people/freakinbehemoth/sounds/243635/ | CC0 1.0
+44.mp3 | Een draaiende motor | "Motorbike Idling.wav" door lmbubec | http://www.freesound.org/people/lmbubec/sounds/119455/ | CC0 1.0
+45.mp3 | Een draaiende motor | "big crane idle " door Yuval | http://www.freesound.org/people/Yuval/sounds/209992/ | CC BY 3.0
+46.mp3 | Vuurwerk | "fireworks_city-periphery_2013.wav" door matucha | http://www.freesound.org/people/matucha/sounds/172922/ | CC BY 3.0
+47.mp3 | Vuurwerk | "Fireworks 2 16.wav" door ramagochi | http://www.freesound.org/people/ramagochi/sounds/119647/ | CC BY 3.0
+48.mp3 | Voetstappen | "01-21 Footsteps, sneakers on gravel and leaves.wav" door MentalSanityOff | http://www.freesound.org/people/MentalSanityOff/sounds/218304/ | CC0 1.0
+49.mp3 | Voetstappen | "Walking on pavement.wav" door JohnsonBrandEditing | http://www.freesound.org/people/JohnsonBrandEditing/sounds/244310/ | CC0 1.0
+50.mp3 | Kikkers | "FrogsFLP.wav" door daveincamas | http://www.freesound.org/people/daveincamas/sounds/71964/ | CC BY 3.0
+51.mp3 | Kikkers | "200703101950PacificChorusFrogsChorusAndTrainNR.flac" door daveincamas | http://www.freesound.org/people/daveincamas/sounds/32515/ | CC BY 3.0
+52.mp3 | Brekend glas | "glass-shattering_02.ogg" door C_Rogers | http://www.freesound.org/people/C_Rogers/sounds/203374/ | CC0 1.0
+53.mp3 | Brekend glas | "glass-shattering_01.ogg" door C_Rogers | http://www.freesound.org/people/C_Rogers/sounds/203375/ | CC0 1.0
+54.mp3 | Een handzaag | "Saha, halkosaha / Saw, logsaw, man sawing wood manually" door YleArkisto | http://www.freesound.org/people/YleArkisto/sounds/253094/ | CC BY 3.0
+55.mp3 | Een handzaag | "Hand sawing.WAV" door paulw2k | http://www.freesound.org/people/paulw2k/sounds/198360/ | CC BY 3.0
+56.mp3 | Een helikopter | "helicopter take off distance.wav" door bwav | http://www.freesound.org/people/bwav/sounds/68630/ | CC0 1.0
+57.mp3 | Een helikopter | "helicopter1.wav" door dwareing | http://www.freesound.org/people/dwareing/sounds/181071/ | CC0 1.0
+58.mp3 | Een kip | "Farm house - Chicken 1.wav" door E330 | http://www.freesound.org/people/E330/sounds/244315/ | CC BY 3.0
+59.mp3 | Een kip | "Polish hen cackling.wav" door eksaa | http://www.freesound.org/people/eksaa/sounds/232495/ | CC0 1.0
+60.mp3 | Een zoemende vlieg | "110703_05 blue bottle fly.WAV" door toiletrolltube | http://www.freesound.org/people/toiletrolltube/sounds/191246/ | CC0 1.0
+61.mp3 | Een zoemende vlieg | "Fly.wav" door Benboncan | http://www.freesound.org/people/Benboncan/sounds/81970/ | CC BY 3.0
+62.mp3 | Typen op een toetsenbord | "Typing.MP3" door yiannoui | http://www.freesound.org/people/yiannoui/sounds/132830/ | CC0 1.0
+63.mp3 | Typen op een toetsenbord | "Typing External Keyboard 2.wav" door BigKahuna360 | http://www.freesound.org/people/BigKahuna360/sounds/155568/ | CC0 1.0
+64.mp3 | Iemand die lacht | "laugh5_woman.wav" door sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/72695/ | CC0 1.0
+65.mp3 | Iemand die lacht | "0524laugh.wav" door sagetyrtle | http://www.freesound.org/people/sagetyrtle/sounds/73123/ | CC0 1.0
+66.mp3 | Een klikkende computermuis | "Mouse.wav" door CGEffex | http://www.freesound.org/people/CGEffex/sounds/97793/ | CC BY 3.0
+67.mp3 | Een klikkende computermuis | "mouse_clicks.wav" door gokiburi | http://www.freesound.org/people/gokiburi/sounds/202298/ | CC0 1.0
+68.mp3 | Een varken | "Pigs in an intensive pigs farming, in Texas, USA." door felix.blume | http://www.freesound.org/people/felix.blume/sounds/208757/ | CC0 1.0
+69.mp3 | Een varken | "A pig grunting, grumbling and falling asleep (France, Limousin)" door felix.blume | http://www.freesound.org/people/felix.blume/sounds/158746/ | CC0 1.0
+70.mp3 | Water inschenken | "Pouring Liquid.wav" door Dvideoguy | http://www.freesound.org/people/Dvideoguy/sounds/207781/ | CC0 1.0
+71.mp3 | Water inschenken | "ds-001-teacup-pouring-steering.flac" door datSilencer | http://www.freesound.org/people/datSilencer/sounds/187504/ | CC BY 3.0
+72.mp3 | Regen | "medium heavey rain.wav" door Walter_Odington | http://www.freesound.org/people/Walter_Odington/sounds/26222/ | CC0 1.0
+73.mp3 | Regen | "Rain very heavy with thunder.wav" door Danjocross | http://www.freesound.org/people/Danjocross/sounds/164206/ | CC0 1.0
+74.mp3 | Een haan | "chickensMS.wav" door leosalom | http://www.freesound.org/people/leosalom/sounds/234879/ | CC0 1.0
+75.mp3 | Een haan | "rooster 2.aif" door Tomlija | http://www.freesound.org/people/Tomlija/sounds/100786/ | CC BY 3.0
+76.mp3 | Golven van de zee | "beach sea ocean waves crush breakwater 2.wav" door bulbastre | http://www.freesound.org/people/bulbastre/sounds/132157/ | CC BY 3.0
+77.mp3 | Golven van de zee | "Sea tide Waves At Robin Hoods Bay 24/07/2013" door m.newlove | http://www.freesound.org/people/m.newlove/sounds/195497/ | CC BY 3.0
+78.mp3 | Schapen | " A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia (Tierra del Fuego, Argentina)" door felix.blume | http://www.freesound.org/people/felix.blume/sounds/197408/ | CC0 1.0
+79.mp3 | Schapen | "A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia (Tierra del Fuego, Argentina)." door felix.blume | http://www.freesound.org/people/felix.blume/sounds/140199/ | CC0 1.0
+80.mp3 | Een sirene | "police siren perpignan.wav" door thfc140491 | http://www.freesound.org/people/thfc140491/sounds/90014/ | CC BY 3.0
+81.mp3 | Een sirene | "policeSiren.wav" door FatLane | http://www.freesound.org/people/FatLane/sounds/111671/ | CC BY 3.0
+82.mp3 | Iemand die niest | "Female Sneezing -- Two Sneezes Spaced Out.WAV" door Ndheger | http://www.freesound.org/people/Ndheger/sounds/118104/ | CC BY 3.0
+83.mp3 | Iemand die niest | "Sneeze.wav" door Shapeshifter242 | http://www.freesound.org/people/Shapeshifter242/sounds/148330/ | CC BY 3.0
+84.mp3 | Iemand die snurkt | "snore.wav" door sirplus | http://www.freesound.org/people/sirplus/sounds/20545/ | CC0 1.0
+85.mp3 | Iemand die snurkt | "Paolo snores.wav" door thorvandahl | http://www.freesound.org/people/thorvandahl/sounds/184237/ | CC BY 3.0
+86.mp3 | Onweer | "thunderstorm-raw-data.flac" door Erdie | http://www.freesound.org/people/Erdie/sounds/24524/ | CC BY 3.0
+87.mp3 | Onweer | "Storm1408201002.mp3" door csengeri | http://www.freesound.org/people/csengeri/sounds/103051/ | CC BY 3.0
+88.mp3 | Een toilet doortrekken | "JM_HOME&OFFICE_Toilet Flush 01.wav" door Julien Matthey | http://www.freesound.org/people/Julien%20Matthey/sounds/112356/ | CC0 1.0
+89.mp3 | Een toilet doortrekken | "Toilet Flush & Tank-Refill" door Oneirophile | http://www.freesound.org/people/Oneirophile/sounds/141365/ | CC0 1.0
+90.mp3 | Een trein | "Train departs from the station" door toam | http://www.freesound.org/people/toam/sounds/198600/ | CC BY 3.0
+91.mp3 | Een trein | "On a train, between the wagon with the door open (Hungary)" door felix.blume | http://www.freesound.org/people/felix.blume/sounds/168446/ | CC0 1.0
+92.mp3 | Een stofzuiger | "Vacuum cleaner type Bomann 2300 Watt" door ohrpilot | http://www.freesound.org/people/ohrpilot/sounds/181999/ | CC0 1.0
+93.mp3 | Een stofzuiger | "vacuum_cleaner_dyson.wav" door JimAward | http://www.freesound.org/people/JimAward/sounds/60460/ | CC BY 3.0
+94.mp3 | Een wasmachine | "Operate a  washing machine" door edhutschek | http://www.freesound.org/people/edhutschek/sounds/218199/ | CC0 1.0
+95.mp3 | Een wasmachine | "Washing machine full final spin cycle.wav" door earthsounds | http://www.freesound.org/people/earthsounds/sounds/102567/ | CC BY 3.0
+96.mp3 | Druppend water | "Water Drops" door ultradust | http://www.freesound.org/people/ultradust/sounds/168155/ | CC BY 3.0
+97.mp3 | Druppend water | "small water drops" door arseniiv | http://www.freesound.org/people/arseniiv/sounds/257349/ | CC0 1.0
+98.mp3 | Wind | "Wind, strong. through rocks 1.wav" door Leandros.Ntounis | http://www.freesound.org/people/Leandros.Ntounis/sounds/163609/ | CC BY 3.0
+99.mp3 | Wind | "Wind at door howling 4.wav" door Bosk1 | http://www.freesound.org/people/Bosk1/sounds/217186/ | CC BY 3.0

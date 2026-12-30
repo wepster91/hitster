@@ -126,6 +126,26 @@ const RULES = {
       ['Handig om te weten', ['Past het nummer nergens bij? Kies dan Ander nummer.', 'Doet iemand even niet mee? Met Toon alvast speel je de ronde zonder diegene.', 'Is de telefoon van de jury leeg? Tik op Jury reageert niet, dan neemt de volgende speler het over.', 'Is het geen oud en nieuw? Zet die kaartjes bij het instellen uit.', SHARE, STOP]],
     ],
   },
+  sound: {
+    goal: 'Raad zo snel mogelijk welk geluid je hoort. Hoe minder je ervan nodig hebt, hoe meer punten.',
+    parts: [
+      ['Voorbereiding', ['Speel met minstens 2 spelers, elk op een eigen telefoon.', 'Zet het scorebord op een tv, laptop of tablet en tik daar op "Geluid via dit scherm". Dan hoort iedereen hetzelfde.', 'Zonder groot scherm speelt de telefoon van de spelleider het geluid.']],
+      [
+        'Zo gaat een ronde',
+        [
+          'Eén speler is spelleider. Die ziet het antwoord en raadt deze ronde niet mee.',
+          'De spelleider speelt het geluid af. Je hoort eerst maar één seconde.',
+          'Typ op je telefoon wat het is, of tik op Geen idee.',
+          'De spelleider kijkt de antwoorden na. "Blikje cola" kan ook goed zijn voor een blikje dat opengaat: de spelleider beslist.',
+          'Weet niemand het? Dan hoor je een langer stuk, daarna alles met een hint, en als laatste nog een duidelijke hint.',
+          'Daarna is de volgende speler spelleider.',
+        ],
+      ],
+      ['Punten', ['Goed na 1 seconde: 4 punten.', 'Goed na 2,5 seconde: 3 punten.', 'Goed na de eerste hint: 2 punten.', 'Goed na de tweede hint: 1 punt.', 'Hebben meer spelers het goed, dan krijgen ze allemaal punten.']],
+      ['Eigen geluiden', ['Voeg bij het instellen zelf opgenomen geluiden toe, met het antwoord en twee hints.', 'Ze worden bewaard, dus je kunt ze vooraf klaarzetten.']],
+      ['Goed om te weten', ['De geluiden komen van Freesound, via ESC-50. Alle makers staan in /geluiden/bronnen.txt.', SHARE, STOP]],
+    ],
+  },
   party: {
     goal: 'Haal als eerste team alle 5 de kleuren en win daarna de eindopdracht.',
     parts: [

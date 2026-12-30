@@ -156,7 +156,7 @@ const STYLE = {
   aaaa0103: ['bingo', '#ffc04d', '#7fe08a'],
 };
 
-export const editionName = (sku) => (sku === 'own' ? 'Eigen afspeellijst' : sku === 'risk' ? 'Kaartspel zonder muziek' : sku === 'party' ? 'Bordspel voor teams' : GAMESET_NAMES[sku]) || `Editie ${sku}`;
+export const editionName = (sku) => (sku === 'own' ? 'Eigen afspeellijst' : sku === 'risk' ? 'Kaartspel zonder muziek' : sku === 'party' ? 'Bordspel voor teams' : sku === 'sound' ? 'Geluiden' : GAMESET_NAMES[sku]) || `Editie ${sku}`;
 
 export function EditionIcon({ sku }) {
   return (

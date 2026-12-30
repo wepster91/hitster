@@ -127,7 +127,7 @@ export function addAnswer(code, { player, round, value } = {}) {
   const { mode, cat, mic, placing, revealed, players, winner, turn, out, phase } = game.state;
   if (!Number.isInteger(player) || player < 0 || player >= players.length || typeof round !== 'string' || round.length > 60 || typeof value !== 'string' || !value.trim() || value.length > (mode === 'top' ? 300 : 80)) return 400;
   const running = !revealed && (winner ?? null) === null;
-  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'buzz' ? running && !!game.state.open : mode === 'top' ? running && (phase === 'ask' || phase === 'fact') : (mode === 'beat' || mode === 'near') && running;
+  const open = mode === 'bingo' ? !!cat && !revealed : mode === 'mic' ? running && !!mic && !placing : mode === 'buzz' ? running && !!game.state.open : mode === 'top' ? running && (phase === 'ask' || phase === 'fact') : mode === 'sound' ? running && phase === 'ask' && game.state.plays > 0 && player !== turn : (mode === 'beat' || mode === 'near') && running;
   if (!open) return 409;
   // Snelste vinger: per poging telt alleen de eerste druk die hier binnenkomt.
   if (mode === 'buzz' && (player === turn || out?.includes(player) || Object.entries(game.answers || {}).some(([i, a]) => a.round === round && Number(i) !== player))) return 409;
@@ -160,7 +160,7 @@ export function listGames() {
       players: players.map((p) => ({
         name: String(p?.name ?? ''),
         era: p?.era ?? null,
-        score: (['guess', 'beat', 'near', 'buzz', 'top', 'risk', 'party'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
+        score: (['guess', 'beat', 'near', 'buzz', 'top', 'risk', 'party', 'sound'].includes(mode) ? p?.score : mode === 'bingo' ? p?.crosses?.length : p?.timeline?.length) || 0,
       })),
       devices: new Set([...(listeners.get(code) || [])].map((l) => l.client)).size,
       age: Math.max(0, Date.now() - game.updated),

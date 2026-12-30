@@ -878,3 +878,53 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); bo
 .picker .games li { position: relative; }
 .picker .games li > .info.info { position: absolute; top: 10px; right: 10px; display: block; width: 36px; min-height: 0; height: 36px; padding: 0; border: 2px solid #17121f; border-radius: 50%; background: rgba(255, 255, 255, .55); color: #17121f; font: italic 700 20px/1 Georgia, serif; text-align: center; }
 .picker li .game-tile.game-tile strong { padding-right: 34px; }
+
+/* Wat hoor je? */
+.sound-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; margin: 0; padding: 0; }
+.sound-steps li { display: grid; justify-items: center; padding: 7px 4px; border: 2px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--muted); }
+.sound-steps strong { font-size: 20px; line-height: 1.1; }
+.sound-steps li.on { border-color: var(--yellow); background: var(--yellow); color: #14101f; }
+.sound-steps li.past { opacity: .4; }
+.sound-wave { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 48px; }
+.sound-wave i { width: 6px; height: calc(var(--h) * 100%); border-radius: 3px; background: currentColor; transform: scaleY(.25); }
+.sound-wave.on i { animation: swave .55s ease-in-out infinite alternate; }
+@keyframes swave { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.sound-play { display: grid; justify-items: center; gap: 8px; width: 100%; padding: 18px; border: 0; border-radius: 18px; background: linear-gradient(90deg, #4fc3ff, #7ff0b4); color: #06222b; font-size: 19px; }
+.sound-play:disabled { opacity: .75; }
+.sound-hint { width: 100%; margin: 0; padding: 13px 16px; border-left: 5px solid var(--yellow); border-radius: 10px; background: var(--panel); font-size: 18px; text-align: left; }
+.sound-hint small { display: block; color: var(--yellow); }
+.sound-answer { display: grid; gap: 4px; width: 100%; padding: 18px 16px; border-radius: 16px; background: #fbf8ef; color: #17121f; text-align: center; }
+.sound-answer strong { font-size: 27px; line-height: 1.2; overflow-wrap: anywhere; }
+.sound-answer.secret { padding: 11px 16px; }
+.sound-answer.secret strong { font-size: 21px; }
+.sound-tried { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.sound-tried span { padding: 4px 11px; border-radius: 99px; background: #3a2130; color: #ffb8c6; font-size: 15px; text-decoration: line-through; overflow-wrap: anywhere; }
+.sound-check { list-style: none; display: grid; gap: 8px; width: 100%; margin: 0; padding: 0; }
+.sound-check li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 12px; border-radius: 12px; background: var(--panel); text-align: left; }
+.sound-check span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.sound-check small { color: var(--muted); }
+.sound-check strong { font-size: 18px; }
+.sound-check button { flex: none; min-width: 96px; min-height: 46px; border: 0; border-radius: 10px; color: #06120c; font-size: 16px; }
+.sound-check button.yes { background: #22e08a; }
+.sound-check button.no { background: #ff7d8b; }
+.board.sound .board-card { display: grid; gap: 16px; align-content: start; justify-items: center; }
+.board.sound .sound-wave { height: 120px; gap: 11px; color: #6fe0d0; }
+.board.sound .sound-wave i { width: 14px; border-radius: 7px; }
+.board.sound .sound-hint { font-size: clamp(20px, 2vw, 30px); }
+.board.sound .sound-answer strong { font-size: clamp(30px, 3.6vw, 54px); }
+.own-goal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.own-goal button { min-height: 46px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); }
+.own-goal button[aria-pressed='true'] { border-color: var(--yellow); background: var(--yellow); color: #14101f; }
+.own-sounds ul { list-style: none; display: grid; gap: 6px; margin: 10px 0; padding: 0; }
+.own-sounds li { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; border-radius: 10px; background: var(--panel); overflow-wrap: anywhere; }
+.own-sounds li button { width: 44px; height: 44px; border: 0; background: none; color: var(--text); font-size: 17px; }
+.own-use { display: flex; align-items: center; gap: 10px; }
+.own-use input { width: 22px; height: 22px; }
+.own-add { display: grid; gap: 10px; }
+.own-add audio { width: 100%; }
+.own-take { display: flex; flex-wrap: wrap; gap: 8px; }
+.own-take > * { flex: 1 1 130px; }
+.own-take .file { display: grid; place-items: center; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: center; }
+.own-take .file:focus-within { outline: 3px solid var(--yellow); }
+.own-take .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .sound-wave.on i { animation: none; transform: scaleY(.8); } }
