@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import { joinBingo } from './bingo.js';
 import { isQuiz, joinQuiz, ownPhones } from './quiz.js';
-import { joinTop } from './top.js';
+import { TOP_SKU, joinTop } from './top.js';
 import { BEAT_CARDS, BEAT_CATS } from './beat-cards.js';
 import { MIN_BEAT, OWN, again, beatRound, isFree, joinBeat, chooseBest, judged, nextRound, otherSong, pickers, picksOf, setPick, showCards, skipJury } from './beat.js';
 import { saveDeck } from './deck.js';
@@ -13,7 +13,7 @@ import { Celebration, useCelebration } from './fireworks.jsx';
 import { MAX_PLAYERS, MODES, wasEnded } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { stopClip } from './clip.js';
-import { ClipButton, CodeButton, Cue, Ended, HowToPlay, Share, Solution, useCards, usesClip } from './shared.jsx';
+import { ClipButton, CodeButton, Cue, Ended, HowToPlay, Share, Solution, useCards, usesClip, TopNotice } from './shared.jsx';
 import { useSync } from './sync.js';
 
 const winText = (g) => `Gewonnen rondes: ${g.players[g.winner].score}`;
@@ -167,6 +167,7 @@ export function BeatSetup({ sku, names: last, hasGame, saved, onSave, onBack, on
           {MODES.beat.name} <InfoButton mode="beat" />
         </h1>
         <p className="muted beat-music">Muziek: {editionName(sku)}</p>
+        {sku === TOP_SKU && <TopNotice />}
         <HowToPlay lead={lead} onChange={setLead} leader="De jury" />
         <fieldset>
           <legend>Spelers (minstens {MIN_BEAT})</legend>

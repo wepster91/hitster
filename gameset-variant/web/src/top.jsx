@@ -8,7 +8,7 @@ import { Celebration } from './fireworks.jsx';
 import { MODES } from './game.js';
 import { InfoButton } from './rules.jsx';
 import { MAX_PLAYERS, isFree } from './seats.js';
-import { ClipButton, CodeButton, Cue, Share, Solution, usesClip } from './shared.jsx';
+import { ClipButton, CodeButton, Cue, Share, Solution, TopNotice, usesClip } from './shared.jsx';
 import { FIELDS, MIN_TOP, TOP_DECADES, TOP_SECONDS, againTop, backToCheck, enoughTop, markPoints, nextTop, otherTopSong, revealFact, revealTop, skipTop, startTop, toFact, toggleMark, topGuesses, topPlayers, topRound, topVotes } from './top.js';
 
 const names = (g, list) => list.map((i) => g.players[i].name).join(', ').replace(/, ([^,]*)$/, ' en $1');
@@ -41,6 +41,7 @@ export function TopSetup({ saved, names: last, onBack, onStart }) {
           {MODES.top.name} <InfoButton mode="top" />
         </h1>
         <p className="muted beat-music">Raad artiest, titel, decennium en of het nummer in de Top 100 staat. Daarna volgt een stelling: waar of niet waar?</p>
+        <TopNotice />
         <fieldset>
           <legend>Spelers of teams</legend>
           <p className="muted small">Eén telefoon per speler of team. Namen mag je leeg laten: iedereen vult na het scannen zijn eigen naam in.</p>

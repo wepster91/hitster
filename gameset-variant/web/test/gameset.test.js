@@ -45,3 +45,12 @@ test('SKU uit bestandsnaam', () => {
   assert.equal(normalizeSku(' AAAA0078 '), 'aaaa0078');
   assert.equal(normalizeSku('78'), null);
 });
+
+test('top 2000: QR-code naar de echte kaart, anders naar Spotify', async () => {
+  const { cueCode, parseSongsJson: parse } = await import('../src/gameset.js');
+  const id = 'A'.repeat(22);
+  const { songs } = parse(JSON.stringify([{ card_number: '00001', spotify: id, title: 'X', artists: ['Y'], hitster: 'aaaa0078/00225' }, { card_number: '00002', spotify: 'B'.repeat(22), title: 'Z', artists: ['Y'] }]), 'top2000');
+  assert.deepEqual(cueCode(songs[0]), { kind: 'hitster', link: 'http://www.hitstergame.com/nl/aaaa0078/00225' });
+  assert.deepEqual(cueCode(songs[1]), { kind: 'spotify', link: `https://open.spotify.com/track/${'B'.repeat(22)}` });
+  assert.equal(cueCode({ sku: 'aaaa0001', cardNumber: '00003' }).link, 'http://www.hitstergame.com/nl/aaaa0001/00003');
+});

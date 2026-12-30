@@ -37,3 +37,19 @@ test('elk nummer heeft een stelling, ongeveer half waar en half niet waar', () =
   assert.ok(share > 0.4 && share < 0.6, String(share));
   assert.equal(topFact(99999), null);
 });
+
+test('aanvullen: eigen kaart gaat voor, anders het Spotify-nummer', async () => {
+  const { combine } = await import('../src/top2000.js');
+  const cards = [{ ...card('a'.repeat(22), 'One', 'U2'), sku: 'aaaa0001', card_number: '7' }, { ...card('b'.repeat(22), 'Andere spelling', 'Queen'), sku: 'aaaa0001', card_number: '8' }];
+  const got = combine([row(1, 'One', 'U2'), row(2, 'Lied', 'Zanger'), row(3, 'Titel', 'Queen'), row(4, 'Weg', 'Niemand')], cards, { 1: 'c'.repeat(22), 2: 'd'.repeat(22), 3: 'b'.repeat(22) });
+  assert.deepEqual(got.map((s) => [s.pos, s.card.spotify[0], !!s.card.sku]), [[1, 'a', true], [2, 'd', false], [3, 'b', true]]);
+});
+
+test('links koppelen op naam, en op plek als titel of artiest klopt', async () => {
+  const { assign, trackIds } = await import('../tools/top2000-spotify.js');
+  const [a, b, c, d] = ['a', 'b', 'c', 'd'].map((x) => x.repeat(22));
+  assert.deepEqual(trackIds(`https://open.spotify.com/track/${a}\r\nhttps://open.spotify.com/intl-nl/track/${b}?si=1\nspotify:track:${a}`), [a, b, a]);
+  const list = [row(1, 'Eerste', 'Ada'), row(2, 'Tweede', 'Bob'), row(3, 'Lied (Live)', 'Cor'), row(4, 'Vierde', 'Dirk')];
+  const names = { [a]: { title: 'Tweede - Remaster', artist: 'Bob' }, [b]: { title: 'Eerste', artist: 'Ada' }, [c]: { title: 'Lied', artist: 'Cor' }, [d]: { title: 'Heel iets anders', artist: 'Iemand' } };
+  assert.deepEqual(assign(list, [a, b, c, d], names), { 1: b, 2: a, 3: c });
+});

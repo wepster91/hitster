@@ -141,7 +141,7 @@ const RULES = {
         ],
       ],
       ['Eindspurt', ['Heeft iemand driekwart van de punten, bijvoorbeeld 30 van de 40, dan telt voor iedereen alles dubbel.', 'Staan er aan het eind meer gelijk bovenaan, dan speel je nog een ronde.']],
-      ['Handig om te weten', ['Het gaat om de lijst van 2026, met de jaartallen van NPO Radio 2. Van de 2000 nummers doen de nummers mee waarvan in de edities een kaart zit.', 'Reageert de speler met de muziek niet? Tik onderaan op reageert niet, dan neemt de volgende het over.', SHARE, STOP]],
+      ['Handig om te weten', ['Het gaat om de lijst van 2026, met de jaartallen van NPO Radio 2. Speel je met de QR-code, dan staat erboven of het een Hitster-code of een Spotify-code is.', 'Reageert de speler met de muziek niet? Tik onderaan op reageert niet, dan neemt de volgende het over.', SHARE, STOP]],
     ],
   },
   near: {

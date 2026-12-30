@@ -10,7 +10,7 @@ import { admin, requireAdmin, setupCode } from './admin.js';
 import { allow, tooMany } from './limit.js';
 import { previewFor } from './previews.js';
 import { reportProblem } from './problems.js';
-import { TOP_SKU, topFact, topGameset } from './top2000.js';
+import { TOP_SKU, topCard, topFact, topGameset, topSummary } from './top2000.js';
 import { SPOTIFY_ID, cardFor, getGameset, listGamesets, storeYears, yearFor } from './gamesets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -128,7 +128,7 @@ app.post(
 );
 
 // ---------- mobiele speelpagina ----------
-app.get('/api/gamesets', wrap(async (_req, res) => res.json(listGamesets())));
+app.get('/api/gamesets', wrap(async (_req, res) => res.json([topSummary(), ...listGamesets()])));
 
 app.get(
   '/api/gamesets/:sku',
@@ -151,8 +151,9 @@ app.post(
     if (!SPOTIFY_ID.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
     if (!allow('year', req, 120, 60_000)) return tooMany(res);
     // Titel en artiest uit de kaartlijst zelf, niet uit het verzoek.
-    const card = cardFor(req.params.id);
+    const card = cardFor(req.params.id) || topCard(req.params.id);
     if (!card) return res.status(404).json({ error: 'Deze kaart zit in geen enkele editie' });
+    if (card.year) return res.json({ year: card.year, source: 'Top 2000' });
     res.json(await yearFor(card.spotify, card.title, card.artists?.[0] || ''));
   }),
 );
@@ -163,7 +164,7 @@ app.get(
   wrap(async (req, res) => {
     if (!SPOTIFY_ID.test(req.params.id)) return res.status(400).json({ error: 'Ongeldig track-id' });
     if (!allow('preview', req, 120, 60_000)) return tooMany(res);
-    const card = cardFor(req.params.id);
+    const card = cardFor(req.params.id) || topCard(req.params.id);
     const url = card && (await previewFor(card));
     if (!url) return res.status(404).json({ error: 'Van dit nummer is geen fragment' });
     res.set('Cache-Control', 'no-store').json({ url });

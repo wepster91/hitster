@@ -4,11 +4,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listGamesets, readGameset } from './gamesets.js';
+import { SPOTIFY_ID, listGamesets, readGameset } from './gamesets.js';
 import { WEETJES } from './weetjes.js';
 
 export const TOP_SKU = 'top2000';
-const FILE = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'top2000.json');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FILE = path.join(root, 'top2000.json');
+export const EXTRA = process.env.TOP2000_SPOTIFY || path.join(root, 'top2000-spotify.json');
 const VERSION = /\b(live|unplugged|acoustic|akoestisch\w*|orchestral|remix|mix|karaoke|instrumental)\b/i;
 
 const plain = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/ß/g, 'ss').replace(/&/g, ' and ');
@@ -19,6 +21,9 @@ export const artistKeys = (s) => {
   const parts = plain(s).split(/\s*(?:,|\/(?!dc)|\band\b|\bft\b\.?|\bfeat\b\.?|\bfeaturing\b|\bvs\b\.?|\bmet\b|\ben\b|\bwith\b|\bx\b)\s*/);
   return [...new Set([...parts, plain(s).replace(/ and /g, ' ')].map(squash).filter(Boolean))];
 };
+// Artiesten in de lijst van 2026 waarvan geen enkele editie het type kent; de rest daarvan is een groep.
+const SOLO = new Set("2Pac|Alan Walker|Amanda Marshall|Andrea Bocelli|B.B. King|Barbara Pravi|Barry Ryan|Ben Howard|Bente|Beth Hart|Black|Bonnie Raitt|Carole King|Cat Stevens|Chappell Roan|Chris Stapleton|Chris de Burgh|DJ Paul Elstak|Damien Rice|Daniël Lohues|Danny Vera|Dean Lewis|Djo|Duncan Browne|Eddie Vedder|Ede Staal|Eefje de Visser|Ella Langley|Elvis Costello|Etta James|Eva Cassidy|Fish|Floor Jansen|Frank Ocean|Froukje|Gigi D'agostino|Gilbert Bécaud|Gracie Abrams|Gé Reinders|Harrie Jekkers|Iggy Pop|Jackson Browne|James Taylor|Jamie Miller|Janis Ian|Jason Paige|Jean Michel Jarre|Jeff Buckley|Jim Croce|Joe Jackson|John Farnham|John Hiatt|Jonathan Jeremiah|Joni Mitchell|Julio Iglesias|Karin Bloemen|Kenny Rogers|Kim Wilde|LP|Lee Towers|Leonard Cohen|Lex Uiting|Lisa Lois|Ludovico Einaudi|Luke Combs|Maarten van Roozendaal|Marc Cohn|Marco Borsato|Mark Knopfler|Melanie|Melissa Etheridge|Michael Kiwanuka|Natasha Bedingfield|Nina Hagen|Norah Jones|Olivia Dean|Otis Redding|Paolo Conte|Paolo Nutini|Paul Kalkbrenner|Paul Weller|Rag'n'Bone Man|Ralph McTell|Robert Long|Robert Miles|Rufus Wainwright|Rutger van Barneveld|Sam Fender|Sienna Spiro|Snowy White|Sophie Straat|Spinvis|Stevie Ray Vaughan|Sting|Tanita Tikaram|Tom Petty|Tom Waits|Tori Amos|Typhoon|Vance Joy|Willie Nelson|Xavier Rudd|YUNGBLUD|Yann Tiersen|Zach Bryan|Zucchero".split('|').map((a) => artistKeys(a).at(-1)));
+const UNSURE = new Set(['Hiigo', 'Kyteman', 'Novastar', 'Is Ook Schitterend'].map((a) => artistKeys(a).at(-1)));
 const cleanTitle = (s) => s.replace(/\s*\((albumversie|album version|single version|singleversie)\)/i, '');
 
 /** Lijst en kaarten koppelen: zelfde titel, de hoofdartiest doet mee en geen live- of remixversie door elkaar. */
@@ -45,27 +50,89 @@ export function matchCards(list, cards) {
   return out;
 }
 
-let cache = null;
-function data() {
-  const sets = listGamesets();
-  const key = sets.map((g) => `${g.sku}:${g.count}`).join();
-  if (cache?.key === key) return cache;
+/** Spotify-nummers voor plekken zonder Hitster-kaart, gemaakt door tools/top2000-spotify.js: plek -> id. */
+export function readExtra(file = EXTRA) {
+  try {
+    const { ids } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Object.fromEntries(Object.entries(ids || {}).filter(([pos, id]) => /^\d{1,4}$/.test(pos) && SPOTIFY_ID.test(id)));
+  } catch {
+    return {}; // nog niet aangevuld
+  }
+}
+
+export function readList() {
   const raw = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-  const list = raw.list.map(([pos, title, artist, year]) => ({ pos, title: cleanTitle(title), artist, year, keys: artistKeys(artist) }));
-  const cards = [...new Map(sets.flatMap((g) => readGameset(g.sku)).map((c) => [c.spotify, c])).values()];
-  cache = { key, year: raw.year, list, songs: matchCards(list, cards) };
+  return { year: raw.year, list: raw.list.map(([pos, title, artist, year]) => ({ pos, title: cleanTitle(title), artist, year, keys: artistKeys(artist) })) };
+}
+/** Alle kaarten van de edities, elk Spotify-nummer één keer. */
+export const editionCards = () => [...new Map(listGamesets().flatMap(({ sku }) => readGameset(sku).map((c) => [c.spotify, { ...c, sku }]))).values()];
+
+/** Lijst + kaarten + aanvulling. Een nummer met een Hitster-kaart houdt altijd die kaart. */
+export function combine(list, cards, extra) {
+  const matched = new Map(matchCards(list, cards).map((s) => [s.pos, s]));
+  const byId = new Map(cards.map((c) => [c.spotify, c]));
+  const used = new Set([...matched.values()].map((s) => s.card.spotify));
+  return list.flatMap((s) => {
+    if (matched.has(s.pos)) return [matched.get(s.pos)];
+    const id = extra[s.pos];
+    if (!id || used.has(id)) return [];
+    used.add(id);
+    return [{ ...s, card: byId.get(id) || { spotify: id, title: s.title, artists: [s.artist] } }];
+  });
+}
+
+/** Solo of groep bij artiesten zonder kaart; null = niet zeker, dan beoordelen de spelers het zelf. */
+function typeOf(song, known, year) {
+  if (song.card.artist_type) return song.card.artist_type;
+  if (song.keys.length > 2) return 'group'; // samenwerking
+  const key = song.keys.at(-1);
+  if (known.has(key)) return known.get(key);
+  if (SOLO.has(key)) return 'solo';
+  return year === 2026 && !UNSURE.has(key) ? 'group' : null; // voor deze lijst zijn alle namen nagelopen
+}
+
+let cache = null;
+const stamp = (file) => {
+  try {
+    return fs.statSync(file).mtimeMs;
+  } catch {
+    return 0;
+  }
+};
+function data() {
+  const key = [stamp(FILE), stamp(EXTRA), ...listGamesets().map((g) => `${g.sku}:${g.count}`)].join();
+  if (cache?.key === key) return cache;
+  const { year, list } = readList();
+  const cards = editionCards();
+  const known = new Map();
+  for (const c of cards) if (c.artist_type && c.artists?.length === 1) known.set(artistKeys(c.artists[0]).at(-1), c.artist_type);
+  const songs = combine(list, cards, readExtra()).map((s) => ({ ...s, type: typeOf(s, known, year) }));
+  cache = { key, year, list, songs, byId: new Map(songs.map((s) => [s.card.spotify, s])) };
   return cache;
 }
 
-/** Zelfde vorm als een editie: het kaartnummer is de plek in de lijst. */
+/** Zelfde vorm als een editie: het kaartnummer is de plek in de lijst. hitster = echte kaart (editie/nummer). */
 export function topGameset() {
   const { year, songs } = data();
   return {
     sku: TOP_SKU,
     list: year,
-    cards: songs.map((s) => ({ card_number: String(s.pos).padStart(5, '0'), spotify: s.card.spotify, title: s.title, artists: [s.artist] })),
+    cards: songs.map((s) => ({ card_number: String(s.pos).padStart(5, '0'), spotify: s.card.spotify, title: s.title, artists: [s.artist], ...(s.card.sku ? { hitster: `${s.card.sku}/${String(s.card.card_number).padStart(5, '0')}` } : {}) })),
     years: Object.fromEntries(songs.map((s) => [s.card.spotify, s.year])),
+    types: Object.fromEntries(songs.filter((s) => s.type).map((s) => [s.card.spotify, s.type])),
   };
+}
+
+/** Voor de lijst met edities: hoeveel nummers, en hoeveel daarvan een echte Hitster-code hebben. */
+export function topSummary() {
+  const { songs, year } = data();
+  return { sku: TOP_SKU, count: songs.length, hitster: songs.filter((s) => s.card.sku).length, list: year };
+}
+
+/** Kaart bij een Spotify-nummer dat alleen in de Top 2000 zit. */
+export function topCard(id) {
+  const s = data().byId.get(id);
+  return s ? { spotify: id, title: s.title, artists: [s.artist], year: s.year } : null;
 }
 
 const pick = (list, rnd) => list[Math.floor(rnd() * list.length)];

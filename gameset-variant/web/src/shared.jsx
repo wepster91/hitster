@@ -6,7 +6,7 @@ import { stopClip, useClip } from './clip.js';
 import { OWN } from './beat.js';
 import { DEFAULT_SETTINGS } from './settings.js';
 import { hexToRgb, yearColor } from './render.js';
-import { hitsterLink, parseSongsJson, searchArtist } from './gameset.js';
+import { cueCode, parseSongsJson, searchArtist } from './gameset.js';
 
 const YEAR_RANGE = Array.from({ length: 71 }, (_, i) => 1955 + i);
 
@@ -193,7 +193,51 @@ function savedSound(phone) {
 export const usesClip = (phone) => savedSound(phone) === 'clip';
 
 /** Zo hoor je het nummer: QR-code scannen, of een fragment in de browser. */
+/** Top 2000: niet elk nummer heeft een Hitster-kaart, dus boven de code staat waarmee je hem scant. */
+function CodeKind({ kind }) {
+  return kind === 'hitster' ? (
+    <p className="code-kind">
+      <strong>Hitster-code</strong> Scan met de Hitster-app
+    </p>
+  ) : (
+    <p className="code-kind spotify">
+      <strong>Spotify-code</strong> Scan met de camera, niet met de Hitster-app
+    </p>
+  );
+}
+
+/** Melding vooraf bij het kiezen van de Top 2000. */
+export function TopNotice() {
+  const [info, setInfo] = useState(null);
+  useEffect(() => {
+    let off = false;
+    api
+      .gamesets()
+      .then((sets) => !off && setInfo(sets.find((s) => s.sku === 'top2000')))
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, []);
+  const others = info ? info.count - info.hitster : null;
+  if (others === 0)
+    return (
+      <div className="notice top-notice">
+        <strong>{info.count} nummers uit de Top 2000</strong>
+        <p>Dit zijn de nummers met een echte Hitster-kaart, dus alle QR-codes werken met de Hitster-app.</p>
+      </div>
+    );
+  return (
+    <div className="notice top-notice warn">
+      <strong>Niet alle QR-codes werken met de Hitster-app</strong>
+      <p>{info ? `Van de ${info.count} nummers hebben er ${info.hitster} een Hitster-code. De andere ${others}` : 'Nummers zonder Hitster-kaart'} hebben een Spotify-code: scan die met de camera van je telefoon. Boven elke code staat welke het is.</p>
+      <p>Let op: Spotify laat de titel en artiest zien. Laat iemand scannen die niet meeraadt, of kies Fragment.</p>
+    </div>
+  );
+}
+
 export function Cue({ song, onPlay, phone = false }) {
+  const code = cueCode(song);
   const [sound, setSound] = useState(() => savedSound(phone));
   function choose(v) {
     setSound(v);
@@ -209,9 +253,12 @@ export function Cue({ song, onPlay, phone = false }) {
       {sound === 'clip' ? (
         <Clip song={song} onPlay={onPlay} />
       ) : (
-        <div className="face front">
-          <Qr link={hitsterLink(song)} />
-        </div>
+        <>
+          {song.sku === 'top2000' && <CodeKind kind={code.kind} />}
+          <div className="face front">
+            <Qr link={code.link} />
+          </div>
+        </>
       )}
       <div className="cue-pick" role="group" aria-label="Muziek afspelen via">
         <button type="button" aria-pressed={sound === 'qr'} onClick={() => choose('qr')}>

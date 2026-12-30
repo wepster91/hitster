@@ -8,7 +8,7 @@ import { parseSongsJson } from './gameset.js';
 import { OWN, createBeat } from './beat.js';
 import { BeatBoard, BeatPhone, BeatPlay, BeatSeat, BeatSetup, act } from './beat.jsx';
 import { takesPart } from './seats.js';
-import { ClipButton, CodeButton, Cue, Ended, HowToPlay, JoinForm, LeaveDialog, Share, usesClip, Solution, useCards, yearStyle } from './shared.jsx';
+import { ClipButton, CodeButton, Cue, Ended, HowToPlay, JoinForm, LeaveDialog, Share, usesClip, Solution, useCards, yearStyle, TopNotice } from './shared.jsx';
 import { loadDeck, newDeck, saveDeck } from './deck.js';
 import {
   againBingo,
@@ -320,7 +320,8 @@ function Setup({ sku, hasGame, onBack, onStart }) {
       </button>
       <form onSubmit={start}>
         <h1>{nameOf(sku)}</h1>
-        <fieldset>
+        {sku === TOP_SKU && <TopNotice />}
+          <fieldset>
           <legend>Wat wil je spelen?</legend>
           {Object.entries(MODES).filter(([k]) => k !== 'beat' && k !== 'top').map(([k, m]) => (
             <div key={k} className="option-row">

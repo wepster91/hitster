@@ -5,6 +5,7 @@ import { sanitizeName } from './sanitize.js';
 const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;
 
 export const GAMESET_NAMES = {
+  top2000: 'Top 2000',
   aaaa0001: 'Standaard',
   aaaa0002: 'Standard (Duits)',
   aaaa0006: 'Guilty Pleasures',
@@ -36,9 +37,16 @@ export function skuFromFilename(name = '') {
 export const normalizeSku = (v) => (/^\s*[a-z]{4}\d{4}\s*$/i.test(v || '') ? v.trim().toLowerCase() : null);
 
 /** De link die op een echte kaart staat; null als editie of nummer ontbreekt. */
-export function hitsterLink({ sku, cardNumber }) {
+export function hitsterLink({ sku, cardNumber, hitster }) {
+  if (sku === 'top2000') return hitster ? `http://www.hitstergame.com/nl/${hitster}` : null; // geen eigen editie
   if (!sku || !cardNumber) return null;
   return `http://www.hitstergame.com/nl/${sku}/${cardNumber}`;
+}
+
+/** Wat de QR-code opent: de echte Hitster-kaart, of anders het nummer in Spotify. */
+export function cueCode(song) {
+  const link = hitsterLink(song);
+  return link ? { kind: 'hitster', link } : { kind: 'spotify', link: song.link };
 }
 
 /** Artiest voor opzoekacties: alleen de hoofdartiest, tenzij de tekst is aangepast. */
@@ -66,6 +74,7 @@ function gamesetSong(r, sku) {
     spotifyId,
     sku,
     cardNumber,
+    ...(/^[a-z]{4}\d{4}\/\d{5}$/.test(r.hitster || '') ? { hitster: r.hitster } : {}),
     link: `https://open.spotify.com/track/${spotifyId}`,
     name: sanitizeName(title) || title,
     originalName: title,
