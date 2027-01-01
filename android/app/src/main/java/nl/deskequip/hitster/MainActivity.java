@@ -1,12 +1,15 @@
 package nl.deskequip.hitster;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.net.http.SslCertificate;
 import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
@@ -15,6 +18,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -26,21 +30,28 @@ import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 
+import java.security.MessageDigest;
 import java.util.Locale;
 
 /** Toont de speelpagina van de Hitster-server schermvullend. Het spel zelf draait op de server. */
 public class MainActivity extends Activity {
     private static final String KEY_URL = "url";
+    private static final String KEY_CERTIFICATE = "certificaat:";
+    private static final String OLD_DEFAULT = "http://deskequip.nl:3001/speel"; // tot en met versie 1.2
+    private static final int ASK_MICROPHONE = 1;
     private static final String ACTION_ADDRESS = "nl.deskequip.hitster.ADDRESS";
 
     private WebView web;
     private SharedPreferences prefs;
     private AlertDialog dialog;
+    private boolean refused; // certificaat afgewezen: de melding daarover staat er al
+    private PermissionRequest microphone; // wacht op een antwoord van de speler
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences("hitster", MODE_PRIVATE);
+        if (OLD_DEFAULT.equals(prefs.getString(KEY_URL, null))) prefs.edit().remove(KEY_URL).apply();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
@@ -51,11 +62,11 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setTextZoom(100);
-        web.setWebChromeClient(new WebChromeClient()); // nodig voor alert() en confirm()
+        web.setWebChromeClient(new Chrome());
         web.setWebViewClient(new Client());
         setContentView(web);
 
-        if (state == null || web.restoreState(state) == null) web.loadUrl(address());
+        if (state == null || web.restoreState(state) == null) load(address());
         handle(getIntent());
     }
 
@@ -140,7 +151,7 @@ public class MainActivity extends Activity {
         box.addView(field);
         show(new AlertDialog.Builder(this)
                 .setTitle("Adres van de Hitster-server")
-                .setMessage("Bijvoorbeeld deskequip.nl:3001, of thuis 192.168.2.38:3001")
+                .setMessage("Bijvoorbeeld deskequip.nl:3443, of thuis 192.168.2.5:3443. Kantelen en de microfoon werken alleen via https, dus niet op poort 3001.")
                 .setView(box)
                 .setPositiveButton("Opslaan", (d, w) -> {
                     String url = normalize(field.getText().toString());
@@ -163,6 +174,11 @@ public class MainActivity extends Activity {
 
     private void open(String url) {
         web.clearHistory();
+        load(url);
+    }
+
+    private void load(String url) {
+        refused = false;
         web.loadUrl(url);
     }
 
@@ -172,10 +188,10 @@ public class MainActivity extends Activity {
         if (t.isEmpty() || t.contains(" ")) return null;
         if (!t.contains("://")) {
             String host = t.split("[:/]", 2)[0];
-            boolean local = host.matches("\\d{1,3}(\\.\\d{1,3}){3}") || !host.contains(".") || host.endsWith(".local") || host.endsWith(".lan");
-            // Een eigen poort, zoals deskequip.nl:3001, is de Hitster-server zelf en die kent geen https.
-            if (t.matches("[^/]*:\\d+(/.*)?") && !t.matches("[^/]*:443(/.*)?")) local = true;
-            t = (local ? "http://" : "https://") + t;
+            // Poort 3443 is het spel via https, 3001 hetzelfde spel via http.
+            boolean port = t.matches("[^/]*:\\d+(/.*)?");
+            boolean plain = port ? !t.matches("[^/]*:(443|3443|8101)(/.*)?") : isHome(host) || !host.contains(".");
+            t = (plain ? "http://" : "https://") + t;
         }
         Uri uri = Uri.parse(t);
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
@@ -185,14 +201,72 @@ public class MainActivity extends Activity {
         return uri.toString();
     }
 
+    /** Een adres in het eigen netwerk. Alleen daar mag een eigen certificaat, want een officieel bestaat er niet voor. */
+    static boolean isHome(String host) {
+        return host != null && (host.matches("(10|127)(\\.\\d{1,3}){3}|192\\.168(\\.\\d{1,3}){2}|172\\.(1[6-9]|2\\d|3[01])(\\.\\d{1,3}){2}") || host.endsWith(".local") || host.endsWith(".lan"));
+    }
+
+    private boolean isServer(Uri page) {
+        Uri home = Uri.parse(address());
+        return page != null && "https".equals(page.getScheme()) && home.getHost() != null && home.getHost().equalsIgnoreCase(page.getHost());
+    }
+
+    /** SHA-256 van het certificaat, of null als het niet te lezen is. */
+    private static String fingerprint(SslCertificate certificate) {
+        try {
+            byte[] data = SslCertificate.saveState(certificate).getByteArray("x509-certificate");
+            StringBuilder text = new StringBuilder();
+            for (byte b : MessageDigest.getInstance("SHA-256").digest(data)) text.append(String.format(Locale.ROOT, "%02X", b));
+            return text.toString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != ASK_MICROPHONE || microphone == null) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) allowMicrophone(microphone);
+        else microphone.deny();
+        microphone = null;
+    }
+
+    private static void allowMicrophone(PermissionRequest request) {
+        request.grant(new String[] {PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+    }
+
     private void failed(String why) {
         show(new AlertDialog.Builder(this)
                 .setTitle("Geen verbinding met het spel")
                 .setMessage(why + "\n\n" + address() + "\n\nStaat de server aan en klopt het adres?")
                 .setCancelable(false)
-                .setPositiveButton("Opnieuw", (d, w) -> web.loadUrl(address()))
+                .setPositiveButton("Opnieuw", (d, w) -> load(address()))
                 .setNeutralButton(R.string.change_address, (d, w) -> askAddress())
                 .setNegativeButton("Sluiten", (d, w) -> finish()));
+    }
+
+    /** Ook nodig voor alert() en confirm(). De microfoon is voor zingen, blazen en eigen geluiden opnemen. */
+    private class Chrome extends WebChromeClient {
+        @Override
+        public void onPermissionRequest(PermissionRequest request) {
+            boolean audio = false;
+            for (String wanted : request.getResources()) audio |= PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(wanted);
+            if (!audio || !isServer(request.getOrigin())) {
+                request.deny();
+            } else if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                allowMicrophone(request);
+            } else {
+                if (microphone != null) microphone.deny();
+                microphone = request;
+                requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, ASK_MICROPHONE);
+            }
+        }
+
+        @Override
+        public void onPermissionRequestCanceled(PermissionRequest request) {
+            if (request == microphone) microphone = null;
+        }
     }
 
     private class Client extends WebViewClient {
@@ -214,7 +288,7 @@ public class MainActivity extends Activity {
 
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-            if (request.isForMainFrame()) failed(String.valueOf(error.getDescription()));
+            if (request.isForMainFrame() && !refused) failed(String.valueOf(error.getDescription()));
         }
 
         @Override
@@ -224,8 +298,40 @@ public class MainActivity extends Activity {
 
         @Override
         public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
-            handler.cancel();
-            failed("Het certificaat van de site is niet geldig.");
+            Uri page = Uri.parse(error.getUrl());
+            String mark = fingerprint(error.getCertificate());
+            if (!isServer(page) || !isHome(page.getHost()) || mark == null) {
+                refused = true;
+                handler.cancel();
+                failed("Het certificaat van de site is niet geldig.");
+                return;
+            }
+            String key = KEY_CERTIFICATE + page.getAuthority();
+            String known = prefs.getString(key, null);
+            if (mark.equals(known)) {
+                handler.proceed();
+                return;
+            }
+            // Het eigen certificaat van de thuisserver: één keer bevestigen, daarna alleen nog precies dit certificaat.
+            show(new AlertDialog.Builder(MainActivity.this)
+                    .setTitle(known == null ? "Is dit je eigen server?" : "Het certificaat is veranderd")
+                    .setMessage(page.getAuthority() + " heeft een eigen certificaat. Ga alleen verder op je eigen wifi"
+                            + (known == null ? "." : " en als de server kortgeleden is bijgewerkt.") + "\n\nKenmerk: " + mark.substring(0, 16))
+                    .setCancelable(false)
+                    .setPositiveButton("Vertrouwen", (d, w) -> {
+                        prefs.edit().putString(key, mark).apply();
+                        handler.proceed();
+                    })
+                    .setNeutralButton(R.string.change_address, (d, w) -> {
+                        refused = true;
+                        handler.cancel();
+                        askAddress();
+                    })
+                    .setNegativeButton("Sluiten", (d, w) -> {
+                        refused = true;
+                        handler.cancel();
+                        finish();
+                    }));
         }
     }
 }

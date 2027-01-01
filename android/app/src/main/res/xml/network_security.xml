@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- De Hitster-server op poort 3001 werkt via http, thuis en op deskequip.nl. -->
+<!-- Standaard gaat alles via https (poort 3443). Wie zelf poort 3001 invult, speelt via http. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true" />
 </network-security-config>
